@@ -1,0 +1,11 @@
+{
+  "stage": "Additive documentation/coverage finalization after core build; event and feature files unchanged",
+  "report_tool_sha256": "cd01ad52e2a155db32a9068f2f12bdd3068dc9ac2a0581a081b9e923ed0e6bec",
+  "original_core_checksum_manifest_sha256": "6cad7ea58a7ff054cd75056bc3710e30f300706b17434617b65ccfd6023f18cb",
+  "additional_checks": [
+    "feature null counts by schema/config",
+    "policy spec equality across 24 runs",
+    "sample replay coverage",
+    "one-case deterministic rebuild"
+  ]
+}

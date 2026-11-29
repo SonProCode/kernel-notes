@@ -1,0 +1,121 @@
+{
+  "case_id": "r1-s4-control",
+  "coverage": {
+    "bytes_enriched_from_raw": 118091,
+    "evaluation_events": 51310,
+    "tcp_send_bytes_present": 118091,
+    "tcp_send_total": 118091
+  },
+  "elapsed_seconds": 37.501,
+  "evaluation_end_ns": 1795631746493267000,
+  "evaluation_labels": {
+    "normal": 51076,
+    "unknown": 234
+  },
+  "evaluation_start_ns": 1795631416491733000,
+  "events": {
+    "process_exec": 244,
+    "process_exit": 247,
+    "tcp_connect_attempt": 129,
+    "tcp_send": 118091
+  },
+  "historical_member_hashes_verified": true,
+  "idle_windows_materialized": false,
+  "labels": {
+    "normal": 51076,
+    "unknown": 67635
+  },
+  "loss_counter_deltas": {
+    "lab-w1/tetragon_events_export_failed_total": 0.0,
+    "lab-w1/tetragon_export_ratelimit_events_dropped_total": 0.0,
+    "lab-w1/tetragon_observer_ringbuf_events_lost_total": 0.0,
+    "lab-w1/tetragon_observer_ringbuf_queue_events_lost_total": 0.0,
+    "lab-w2/tetragon_events_export_failed_total": 0.0,
+    "lab-w2/tetragon_export_ratelimit_events_dropped_total": 0.0,
+    "lab-w2/tetragon_observer_ringbuf_events_lost_total": 0.0,
+    "lab-w2/tetragon_observer_ringbuf_queue_events_lost_total": 0.0
+  },
+  "qa_boundary_windows": 8,
+  "qa_windows_independently_replayed": 88,
+  "raw_only_events": {},
+  "raw_supported_events": {
+    "process_exec": 244,
+    "process_exit": 247,
+    "tcp_connect_attempt": 129,
+    "tcp_send": 118091
+  },
+  "raw_unselected_events": {},
+  "rss_peak_sampled_mib": 155.89,
+  "run_id": "s0-s4-control-20261125T182317Z-2540872",
+  "service_mapping_before_after_stable": true,
+  "source_schemas": {
+    "5": 118711
+  },
+  "split": "train",
+  "windows": {
+    "R10": {
+      "common_support_labels": {
+        "normal": 367,
+        "unknown": 20
+      },
+      "event_memberships": 499546,
+      "labels": {
+        "normal": 3927,
+        "unknown": 233
+      },
+      "mixed_label_rows": 10,
+      "mixed_phase_rows": 213,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 4160
+    },
+    "R30": {
+      "common_support_labels": {
+        "normal": 365,
+        "unknown": 22
+      },
+      "event_memberships": 1401897,
+      "labels": {
+        "normal": 3667,
+        "unknown": 233
+      },
+      "mixed_label_rows": 50,
+      "mixed_phase_rows": 733,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 3900
+    },
+    "R5": {
+      "common_support_labels": {
+        "normal": 368,
+        "unknown": 19
+      },
+      "event_memberships": 252851,
+      "labels": {
+        "normal": 3801,
+        "unknown": 214
+      },
+      "mixed_label_rows": 0,
+      "mixed_phase_rows": 87,
+      "omitted_empty_grid_points": 210,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 4015
+    },
+    "T10": {
+      "common_support_labels": {
+        "normal": 367,
+        "unknown": 20
+      },
+      "event_memberships": 50051,
+      "labels": {
+        "normal": 392,
+        "unknown": 24
+      },
+      "mixed_label_rows": 2,
+      "mixed_phase_rows": 24,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 416
+    }
+  }
+}

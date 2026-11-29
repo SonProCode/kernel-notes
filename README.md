@@ -52,3 +52,7 @@ Các trang lab được build trực tiếp từ README trong thư mục Testbed
 - [S5 gửi dữ liệu giả và đối chiếu ba nguồn bằng chứng](https://sonprocode.github.io/kernel-notes/23-s5-gui-du-lieu-gia.html)
 - [S0–S5, kết quả hậu kiểm và đối chứng](https://sonprocode.github.io/kernel-notes/24-soat-xet-s0-s5-doi-chung.html)
 - [Đo lặp S0–S5](https://sonprocode.github.io/kernel-notes/25-do-lap-s0-s5.html)
+- [GĐ5: chuẩn bị dữ liệu và tự kiểm một mẫu](https://sonprocode.github.io/kernel-notes/26-gd5-chuan-bi-du-lieu.html)
+- [Căn cứ nghiên cứu để chọn cửa sổ](https://sonprocode.github.io/kernel-notes/27-nghien-cuu-cua-so.html)
+
+Pipeline GĐ5 ở `Testbed_Online_Boutique/data-prep/`. Dataset đầy đủ được phát hành qua [GitHub Release GĐ5](https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130), kèm SHA-256; repository giữ mã, báo cáo và preview nhẹ trong `data-prep/published/`. Dữ liệu GĐ4 lịch sử được bảo toàn. Phần chuẩn bị chưa huấn luyện/chấm điểm detector.

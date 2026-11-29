@@ -1,0 +1,719 @@
+{
+  "feature_coverage": {
+    "bytes_enriched_from_raw": 2410073,
+    "evaluation_events": 1549839,
+    "tcp_send_bytes_present": 3074828,
+    "tcp_send_total": 3074828
+  },
+  "feature_nulls_by_source_schema_config": {
+    "4/R10": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 63354
+    },
+    "4/R30": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 60806
+    },
+    "4/R5": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 61469
+    },
+    "4/T10": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 6345
+    },
+    "5/R10": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 25025
+    },
+    "5/R30": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 23465
+    },
+    "5/R5": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 24281
+    },
+    "5/T10": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 2496
+    },
+    "6/R10": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 22672
+    },
+    "6/R30": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 21112
+    },
+    "6/R5": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 22008
+    },
+    "6/T10": {
+      "nulls": {
+        "bytes_requested_rate": 0,
+        "bytes_requested_sum": 0,
+        "distinct_destination_ips": 0,
+        "distinct_destination_ports": 0,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 0,
+        "exec_rate": 0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 0,
+        "tcp_send_rate": 0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "rows": 2275
+    }
+  },
+  "main_event_labels": {
+    "attack": 6038,
+    "normal": 1274208,
+    "unknown": 1805055
+  },
+  "main_events_all_phases": 3085301,
+  "main_run_count": 24,
+  "policy_spec_audit": {
+    "all_policies_same_spec_across_24_runs": true,
+    "policy_spec_fingerprints": {
+      "boutique-file-read": {
+        "68a3633a2985b159bc0d9a82dba535675a75497a5ea424f45bf5fb9dd1c7d465": [
+          "r1-s1-action/before",
+          "r1-s1-action/after",
+          "r1-s4-control/before",
+          "r1-s4-control/after",
+          "r1-s4-action/before",
+          "r1-s4-action/after",
+          "r1-s2-action/before",
+          "r1-s2-action/after",
+          "r1-s0-action/before",
+          "r1-s0-action/after",
+          "r1-s5-control/before",
+          "r1-s5-control/after",
+          "r1-s5-action/before",
+          "r1-s5-action/after",
+          "r1-s3-action/before",
+          "r1-s3-action/after",
+          "r2-s0-action/before",
+          "r2-s0-action/after",
+          "r2-s3-action/before",
+          "r2-s3-action/after",
+          "r2-s4-action/before",
+          "r2-s4-action/after",
+          "r2-s4-control/before",
+          "r2-s4-control/after",
+          "r2-s1-action/before",
+          "r2-s1-action/after",
+          "r2-s5-action/before",
+          "r2-s5-action/after",
+          "r2-s5-control/before",
+          "r2-s5-control/after",
+          "r2-s2-action/before",
+          "r2-s2-action/after",
+          "r3-s1-action/before",
+          "r3-s1-action/after",
+          "r3-s4-control/before",
+          "r3-s4-control/after",
+          "r3-s4-action/before",
+          "r3-s4-action/after",
+          "r3-s5-control/before",
+          "r3-s5-control/after",
+          "r3-s5-action/before",
+          "r3-s5-action/after",
+          "r3-s2-action/before",
+          "r3-s2-action/after",
+          "r3-s3-action/before",
+          "r3-s3-action/after",
+          "r3-s0-action/before",
+          "r3-s0-action/after"
+        ]
+      },
+      "boutique-tcp-connect": {
+        "37cf7eb3ea0d3871dfd32735a362480ba5c5a8dec53c35123ee83822c0392e19": [
+          "r1-s1-action/before",
+          "r1-s1-action/after",
+          "r1-s4-control/before",
+          "r1-s4-control/after",
+          "r1-s4-action/before",
+          "r1-s4-action/after",
+          "r1-s2-action/before",
+          "r1-s2-action/after",
+          "r1-s0-action/before",
+          "r1-s0-action/after",
+          "r1-s5-control/before",
+          "r1-s5-control/after",
+          "r1-s5-action/before",
+          "r1-s5-action/after",
+          "r1-s3-action/before",
+          "r1-s3-action/after",
+          "r2-s0-action/before",
+          "r2-s0-action/after",
+          "r2-s3-action/before",
+          "r2-s3-action/after",
+          "r2-s4-action/before",
+          "r2-s4-action/after",
+          "r2-s4-control/before",
+          "r2-s4-control/after",
+          "r2-s1-action/before",
+          "r2-s1-action/after",
+          "r2-s5-action/before",
+          "r2-s5-action/after",
+          "r2-s5-control/before",
+          "r2-s5-control/after",
+          "r2-s2-action/before",
+          "r2-s2-action/after",
+          "r3-s1-action/before",
+          "r3-s1-action/after",
+          "r3-s4-control/before",
+          "r3-s4-control/after",
+          "r3-s4-action/before",
+          "r3-s4-action/after",
+          "r3-s5-control/before",
+          "r3-s5-control/after",
+          "r3-s5-action/before",
+          "r3-s5-action/after",
+          "r3-s2-action/before",
+          "r3-s2-action/after",
+          "r3-s3-action/before",
+          "r3-s3-action/after",
+          "r3-s0-action/before",
+          "r3-s0-action/after"
+        ]
+      }
+    }
+  },
+  "qa_boundary_examples": 168,
+  "qa_independent_replays": 2497,
+  "qa_sampled_windows_by_family_variant_label": {
+    "S0/action/normal": 120,
+    "S1/action/attack": 96,
+    "S1/action/normal": 120,
+    "S1/action/unknown": 145,
+    "S2/action/attack": 110,
+    "S2/action/normal": 120,
+    "S2/action/unknown": 142,
+    "S3/action/attack": 102,
+    "S3/action/normal": 120,
+    "S3/action/unknown": 143,
+    "S4/action/attack": 120,
+    "S4/action/normal": 120,
+    "S4/action/unknown": 143,
+    "S4/control/normal": 136,
+    "S4/control/unknown": 125,
+    "S5/action/attack": 111,
+    "S5/action/normal": 120,
+    "S5/action/unknown": 143,
+    "S5/control/normal": 137,
+    "S5/control/unknown": 124
+  },
+  "quality_report": {
+    "checked_rows": {
+      "R10": 111051,
+      "R30": 105383,
+      "R5": 107758,
+      "T10": 11116
+    },
+    "detector_trained": false,
+    "elapsed_seconds": 1011.489,
+    "events": {
+      "file_read_permission": 18,
+      "process_exec": 2936,
+      "process_exit": 3018,
+      "tcp_connect_attempt": 4501,
+      "tcp_send": 3074828
+    },
+    "feature_count": 25,
+    "fpr_scope": "Event-bearing eligible windows only; not all operating time",
+    "full_cohort": true,
+    "ground_truth_separate": true,
+    "idle_windows_materialized": false,
+    "labels": {
+      "attack": 6038,
+      "normal": 1274208,
+      "unknown": 1805055
+    },
+    "original_inputs_unchanged": true,
+    "original_member_hashes_verified": true,
+    "passed": true,
+    "raw_only_events": {},
+    "raw_only_requires_feature_gate": false,
+    "rss_peak_sampled_mib": 202.07,
+    "run_count": 24,
+    "scope": "Data preparation integrity; not detector performance",
+    "test_detector_scores_computed": false,
+    "thresholds_chosen": false
+  },
+  "read_only_inspection": {
+    "bytes_requested_sum": 85,
+    "event_types": {
+      "process_exec": 5,
+      "process_exit": 2,
+      "tcp_connect_attempt": 1,
+      "tcp_send": 1
+    },
+    "events": 9,
+    "labels": {
+      "attack": 4,
+      "unknown": 5
+    },
+    "passed": true,
+    "preview_is_truncated": true
+  },
+  "reproducibility": {
+    "files": [
+      {
+        "path": "canonical/s3-20261128T041858Z-2966962.ndjson.gz",
+        "same_sha256": true,
+        "sha256": "6dd4bfe4c72ed7fae8792656da93e32c853c7c1cc6caf50930129b2f1fc7ae65"
+      },
+      {
+        "path": "ground-truth/events/s3-20261128T041858Z-2966962.ndjson.gz",
+        "same_sha256": true,
+        "sha256": "b8bec7be35b8c8aaf6064bc3a0c3a9013c222477191633c1cb615d0f216f0a5d"
+      },
+      {
+        "path": "windows/T10/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "2d33cf89616e1c7f80591afb1d22e49b222966701b077766de02fdf09f1e57fc"
+      },
+      {
+        "path": "ground-truth/windows/T10/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "6e75727b147d72bbe4f316946d56c8a14982d723aaed19429d3e23a44075d7e6"
+      },
+      {
+        "path": "exploratory/edges/T10/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "2c4929cbd6faefaad97e460dba449a24f039cc93dd35b29ca675ca14d03e8a0f"
+      },
+      {
+        "path": "windows/R5/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "daedd1edc7052ac146915eec20ce582ff53cef9cf9670917023033daaef57bd8"
+      },
+      {
+        "path": "ground-truth/windows/R5/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "287de70819ebd4492e2600c04beff33baa24dba275360ec6d2ff46a851c9caa6"
+      },
+      {
+        "path": "exploratory/edges/R5/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "7c0db56e7023b44b5df00a2ca5676afdf44198f4be937aea0d327398b6b4719b"
+      },
+      {
+        "path": "windows/R10/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "4e57f51d408f9493def47116ae63575f9b96352d68a1461e9680b5499a97ae65"
+      },
+      {
+        "path": "ground-truth/windows/R10/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "b5167e0e192cec08a33cf25d11297926281289588f0c227954b07bb1d3853d14"
+      },
+      {
+        "path": "exploratory/edges/R10/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "a9fb85a716a1470bd7e69c9bb4feaf1f044126809e8a7c0c875bfe1cd497ccc9"
+      },
+      {
+        "path": "windows/R30/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "8c19ed80746b22dc421072291d56fc9949043fc9fbd75a28c5b1eb66cb801422"
+      },
+      {
+        "path": "ground-truth/windows/R30/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "9601eaf005b73040343a3ba4a9eb246c07a2e26e9ddeac2577d2cbd9c21b32b9"
+      },
+      {
+        "path": "exploratory/edges/R30/train/s3-20261128T041858Z-2966962.parquet",
+        "same_sha256": true,
+        "sha256": "45942f624a97c353df03ff0646d7d33db2971a390313cfc69b3de921a0532367"
+      },
+      {
+        "path": "previews/s3-20261128T041858Z-2966962.json",
+        "same_sha256": true,
+        "sha256": "25c61d5d800e207cb1332d9a58171da20757b92407a251dc3ca972b545d4adf0"
+      }
+    ],
+    "passed": true,
+    "run_id": "s3-20261128T041858Z-2966962",
+    "scope": "Same core code/config/environment, independently rebuilt one S3 case; not a repeated rebuild of all 24 cases"
+  },
+  "source_schemas": {
+    "4": 1587864,
+    "5": 829075,
+    "6": 668362
+  },
+  "unit_tests": {
+    "command": "python -m unittest -v test_prepare.py",
+    "errors": 0,
+    "evidence_note": "Observed successful console run immediately before full build; command available for independent rerun",
+    "failures": 0,
+    "tests": 14
+  },
+  "windows": {
+    "R10": {
+      "by_split": {
+        "test": 37021,
+        "train": 37009,
+        "validation": 37021
+      },
+      "common_support_rows": 10477,
+      "labels": {
+        "attack": 894,
+        "normal": 94374,
+        "unknown": 15783
+      },
+      "mixed_label_rows": 3757,
+      "omitted_empty_grid_points": 2135
+    },
+    "R30": {
+      "by_split": {
+        "test": 35132,
+        "train": 35119,
+        "validation": 35132
+      },
+      "common_support_rows": 10477,
+      "labels": {
+        "attack": 1297,
+        "normal": 84894,
+        "unknown": 19192
+      },
+      "mixed_label_rows": 11179,
+      "omitted_empty_grid_points": 1623
+    },
+    "R5": {
+      "by_split": {
+        "test": 36053,
+        "train": 35986,
+        "validation": 35719
+      },
+      "common_support_rows": 10477,
+      "labels": {
+        "attack": 789,
+        "normal": 92648,
+        "unknown": 14321
+      },
+      "mixed_label_rows": 1851,
+      "omitted_empty_grid_points": 6973
+    },
+    "T10": {
+      "by_split": {
+        "test": 3703,
+        "train": 3700,
+        "validation": 3713
+      },
+      "common_support_rows": 10477,
+      "labels": {
+        "attack": 89,
+        "normal": 9466,
+        "unknown": 1561
+      },
+      "mixed_label_rows": 329,
+      "omitted_empty_grid_points": 213
+    }
+  }
+}

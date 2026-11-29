@@ -1,0 +1,21 @@
+protocol_id: gd5-prep-v1
+approved_date_vietnam: '2026-11-30'
+batch: batch-repeats-20261128T035224Z-2912209
+expected_cases: 24
+expected_events: 3085301
+expected_labels: {normal: 1274208, attack: 6038, unknown: 1805055}
+split_by_round: {1: train, 2: validation, 3: test}
+windows:
+  T10: {history_seconds: 10, step_seconds: 10}
+  R5: {history_seconds: 5, step_seconds: 1}
+  R10: {history_seconds: 10, step_seconds: 1}
+  R30: {history_seconds: 30, step_seconds: 1}
+interval: '[end-history, end)'
+grid: UTC_epoch
+empty_windows: omit_unproven_idle_and_report
+window_labels: attack_if_any_else_unknown_if_any_else_normal
+unknown: preserve
+train_baseline: train_normal_only_no_detection_thresholds
+auxiliary_admin_run: s0-s5-control-20261125T115338Z-2022595
+peak_rss_limit_mib: 1024
+qa_seed: 20261130

@@ -1,0 +1,14 @@
+{
+  "core_pipeline": {
+    "preparation-protocol.yaml": "399e714196edb6eeb4801101979534cd05d33b7a16f230a18ce20544f92cf6c6",
+    "prepare.py": "b81dd585ffb851c0a01a22478a4f54160406a36ee4f8d32daae9f03127b5a352",
+    "requirements.txt": "637555bf1ed171680982ce30dd6c08638e9c31d1363e3f37d26a96bfc9f484bf",
+    "test_prepare.py": "354da57237f8fe5eec04890b43217c193491e6a265c9a1837aa7c5ac71ec4198"
+  },
+  "fit_allowed": false,
+  "helper_sha256": "c58b0cc8274f0ac8aa621ccf9532a26fd69ce0decbc7ec79e9c37bfe0032f64f",
+  "legacy_historical_integrity_report_present": false,
+  "main_cohort_member": false,
+  "original_run_path": "runs/s0-s5-control-20261125T115338Z-2022595",
+  "test_is_blind": false
+}

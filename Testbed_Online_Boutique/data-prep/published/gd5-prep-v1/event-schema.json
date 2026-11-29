@@ -1,0 +1,18 @@
+{
+  "canonical_schema_version": 1,
+  "event_types": [
+    "tcp_connect_attempt",
+    "tcp_send",
+    "process_exec",
+    "process_exit",
+    "file_read_permission"
+  ],
+  "labels": "Separate sidecar joined by normalized_line/raw reference",
+  "raw_mapping": "Exactly one normalized row to unique raw_file/raw_line; raw-only quarantined",
+  "source_versions": [
+    4,
+    5,
+    6
+  ],
+  "timestamp_unit": "UTC epoch nanoseconds int64"
+}

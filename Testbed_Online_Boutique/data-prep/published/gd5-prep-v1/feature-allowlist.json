@@ -1,0 +1,41 @@
+{
+  "exploratory_excluded_from_primary": [
+    "declared_edge_deviation_count",
+    "declared_edge_eligible_count"
+  ],
+  "metadata": [
+    "sample_id",
+    "run_id",
+    "pod_uid",
+    "start_ns",
+    "end_ns"
+  ],
+  "never_fit_whole_table": true,
+  "primary": [
+    "event_count",
+    "tcp_attempt_count",
+    "tcp_attempt_rate",
+    "tcp_send_count",
+    "tcp_send_rate",
+    "bytes_requested_sum",
+    "bytes_requested_rate",
+    "distinct_destination_ips",
+    "distinct_destination_ports",
+    "distinct_destination_services",
+    "service_destination_count",
+    "node_destination_count",
+    "other_destination_count",
+    "unresolved_destination_count",
+    "process_exec_count",
+    "process_exit_count",
+    "exec_rate",
+    "distinct_exec_binaries",
+    "shell_exec_count",
+    "network_tool_exec_count",
+    "sensitive_file_permission_count",
+    "file_return_allowed_count",
+    "file_return_denied_count",
+    "tcp_socket_missing_count",
+    "tcp_send_bytes_missing_count"
+  ]
+}

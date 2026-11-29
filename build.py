@@ -34,6 +34,8 @@ ARTICLES = [
     ("23-s5-gui-du-lieu-gia", "S5 · Gửi dữ liệu giả ra endpoint lab", "Đối chiếu payload 64 KiB qua client, receiver ngoài mạng Pod và log Tetragon.", "GĐ4 · S5", "network"),
     ("24-soat-xet-s0-s5-doi-chung", "S0–S5 · Kiểm chứng và đối chứng", "Đọc kết quả 16 pilot, sáu lượt bổ sung và phân biệt dữ liệu hợp lệ với kết luận thực nghiệm.", "GĐ4 · Đối chứng", "chart"),
     ("25-do-lap-s0-s5", "Kết quả đo lặp S0–S5", "24 case qua hậu kiểm, sáu cặp đối chứng và hướng dẫn đọc dữ liệu, latency, nhãn.", "GĐ4 · Đo lặp", "chart"),
+    ("26-gd5-chuan-bi-du-lieu", "GĐ5 · Từ log đến dữ liệu detector", "Giữ từng sự kiện, tạo lịch sử 5/10/30 giây, tách nhãn và tự kiểm lại một mẫu.", "GĐ5 · Dữ liệu", "pulse"),
+    ("27-nghien-cuu-cua-so", "Chọn cửa sổ dựa trên nghiên cứu", "Đọc GATAKU, ReplicaWatcher và PROCATCH để phân biệt lịch sử thống kê với thời điểm phát hiện.", "R23 · R24 · Nghiên cứu", "scope"),
 ]
 WEEKS = [
     (0, 3, "Nền tảng bảo mật", "Hiểu hệ thống, danh tính và đường đi của một cuộc tấn công."),
@@ -88,6 +90,8 @@ def layout(title, body, meta="Học bảo mật Kubernetes và eBPF từ đầu 
 </div></header><main id="main">{body}</main><footer class="shell footer"><a class="logo" href="./">{icon("layers")} Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>"""
 
 LAB_SOURCES = {
+    "26-gd5-chuan-bi-du-lieu": "Testbed_Online_Boutique/data-prep/README.md",
+    "27-nghien-cuu-cua-so": "plans/research/GD5-WINDOW-LITERATURE.md",
     "25-do-lap-s0-s5": "Testbed_Online_Boutique/experiments/REPEATS.md",
     "24-soat-xet-s0-s5-doi-chung": "Testbed_Online_Boutique/experiments/S0-S5-REVIEW.md",
     "23-s5-gui-du-lieu-gia": "Testbed_Online_Boutique/experiments/S5.md",
@@ -108,6 +112,8 @@ def read(slug):
         return (CONTENT/f"{slug}.md").read_text(encoding="utf-8-sig")
     source = LAB_SOURCES[slug]
     text = (ROOT/source).read_text(encoding="utf-8-sig")
+    if slug == "26-gd5-chuan-bi-du-lieu":
+        text += "\n\n" + (ROOT/"Testbed_Online_Boutique/data-prep/RESULTS.md").read_text(encoding="utf-8").replace("# Kết quả", "## Kết quả", 1)
     if slug == "25-do-lap-s0-s5":
         text += "\n\n" + (ROOT/"Testbed_Online_Boutique/experiments/REPEATS-RESULTS.md").read_text(encoding="utf-8").replace("# Trạng thái", "## Trạng thái", 1)
         text += "\n\n" + (ROOT/"Testbed_Online_Boutique/experiments/REPEATS-FINAL.md").read_text(encoding="utf-8").replace("# Kết quả", "## Kết quả", 1)
@@ -142,6 +148,8 @@ def read(slug):
             return match[0]
         location = posixpath.normpath(posixpath.join(posixpath.dirname(source), target))
         document, separator, anchor = location.partition("#")
+        if document == "Testbed_Online_Boutique/data-prep/RESULTS.md":
+            return "](26-gd5-chuan-bi-du-lieu.html#ket-qua-chuan-bi-du-lieu-gd5)"
         if document == "Testbed_Online_Boutique/experiments/REPEATS-RESULTS.md":
             return "](25-do-lap-s0-s5.html)"
         if document == "Testbed_Online_Boutique/experiments/REPEATS-FINAL.md":

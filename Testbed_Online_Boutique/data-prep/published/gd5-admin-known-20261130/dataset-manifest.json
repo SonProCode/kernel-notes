@@ -1,0 +1,68 @@
+{
+  "events": 10435,
+  "independent_blind_evaluation": false,
+  "labels": {
+    "normal": 5931,
+    "unknown": 4504
+  },
+  "main_cohort_member": false,
+  "run_id": "s0-s5-control-20261125T115338Z-2022595",
+  "source_archive_sha256": "558947c71a413623effe02c37f2265f3b616d2b0afba15497068895f375ca2f4",
+  "status": "prepared_auxiliary_only",
+  "used_for_threshold_selection": false,
+  "used_for_training": false,
+  "windows": {
+    "R10": {
+      "common_support_labels": {},
+      "event_memberships": 45564,
+      "labels": {
+        "normal": 333,
+        "unknown": 18
+      },
+      "mixed_label_rows": 10,
+      "mixed_phase_rows": 215,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 351
+    },
+    "R30": {
+      "common_support_labels": {},
+      "event_memberships": 34869,
+      "labels": {
+        "normal": 84,
+        "unknown": 7
+      },
+      "mixed_label_rows": 7,
+      "mixed_phase_rows": 91,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 91
+    },
+    "R5": {
+      "common_support_labels": {},
+      "event_memberships": 26370,
+      "labels": {
+        "normal": 379,
+        "unknown": 16
+      },
+      "mixed_label_rows": 1,
+      "mixed_phase_rows": 94,
+      "omitted_empty_grid_points": 21,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 395
+    },
+    "T10": {
+      "common_support_labels": {},
+      "event_memberships": 3633,
+      "labels": {
+        "normal": 25,
+        "unknown": 1
+      },
+      "mixed_label_rows": 1,
+      "mixed_phase_rows": 23,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 26
+    }
+  }
+}

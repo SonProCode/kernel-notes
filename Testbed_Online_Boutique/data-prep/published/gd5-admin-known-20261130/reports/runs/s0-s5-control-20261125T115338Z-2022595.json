@@ -1,0 +1,111 @@
+{
+  "case_id": "auxiliary-admin-known",
+  "coverage": {
+    "bytes_enriched_from_raw": 0,
+    "evaluation_events": 5955,
+    "tcp_send_bytes_present": 10364,
+    "tcp_send_total": 10364
+  },
+  "elapsed_seconds": 4.811,
+  "evaluation_end_ns": 1795607688576200000,
+  "evaluation_labels": {
+    "normal": 5931,
+    "unknown": 24
+  },
+  "evaluation_start_ns": 1795607651712447000,
+  "events": {
+    "process_exec": 24,
+    "process_exit": 27,
+    "tcp_connect_attempt": 20,
+    "tcp_send": 10364
+  },
+  "historical_member_hashes_verified": false,
+  "idle_windows_materialized": false,
+  "labels": {
+    "normal": 5931,
+    "unknown": 4504
+  },
+  "legacy_limitation": "Original auxiliary pilot has no historical archive-integrity.json; posthoc hashes are not collection-time attestation",
+  "loss_counter_deltas": {
+    "lab-w1/tetragon_events_export_failed_total": 0.0,
+    "lab-w1/tetragon_export_ratelimit_events_dropped_total": 0.0,
+    "lab-w1/tetragon_observer_ringbuf_events_lost_total": 0.0,
+    "lab-w1/tetragon_observer_ringbuf_queue_events_lost_total": 0.0,
+    "lab-w2/tetragon_events_export_failed_total": 0.0,
+    "lab-w2/tetragon_export_ratelimit_events_dropped_total": 0.0,
+    "lab-w2/tetragon_observer_ringbuf_events_lost_total": 0.0,
+    "lab-w2/tetragon_observer_ringbuf_queue_events_lost_total": 0.0
+  },
+  "posthoc_member_hashes_verified": true,
+  "qa_boundary_windows": 8,
+  "qa_windows_independently_replayed": 76,
+  "raw_only_events": {},
+  "raw_supported_events": {
+    "process_exec": 24,
+    "process_exit": 27,
+    "tcp_connect_attempt": 20,
+    "tcp_send": 10364
+  },
+  "raw_unselected_events": {},
+  "rss_peak_sampled_mib": 65.15,
+  "run_id": "s0-s5-control-20261125T115338Z-2022595",
+  "service_mapping_before_after_stable": true,
+  "source_schemas": {
+    "6": 10435
+  },
+  "split": "auxiliary",
+  "windows": {
+    "R10": {
+      "common_support_labels": {},
+      "event_memberships": 45564,
+      "labels": {
+        "normal": 333,
+        "unknown": 18
+      },
+      "mixed_label_rows": 10,
+      "mixed_phase_rows": 215,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 351
+    },
+    "R30": {
+      "common_support_labels": {},
+      "event_memberships": 34869,
+      "labels": {
+        "normal": 84,
+        "unknown": 7
+      },
+      "mixed_label_rows": 7,
+      "mixed_phase_rows": 91,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 91
+    },
+    "R5": {
+      "common_support_labels": {},
+      "event_memberships": 26370,
+      "labels": {
+        "normal": 379,
+        "unknown": 16
+      },
+      "mixed_label_rows": 1,
+      "mixed_phase_rows": 94,
+      "omitted_empty_grid_points": 21,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 395
+    },
+    "T10": {
+      "common_support_labels": {},
+      "event_memberships": 3633,
+      "labels": {
+        "normal": 25,
+        "unknown": 1
+      },
+      "mixed_label_rows": 1,
+      "mixed_phase_rows": 23,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 26
+    }
+  }
+}

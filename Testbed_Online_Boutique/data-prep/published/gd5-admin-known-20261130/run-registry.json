@@ -1,0 +1,10 @@
+[
+  {
+    "case_id": "auxiliary-admin-known",
+    "family": "S0-admin-known",
+    "round": null,
+    "run_id": "s0-s5-control-20261125T115338Z-2022595",
+    "split": "auxiliary",
+    "variant": "known_authorized_admin"
+  }
+]

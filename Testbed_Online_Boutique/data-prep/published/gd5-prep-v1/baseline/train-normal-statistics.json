@@ -1,0 +1,974 @@
+{
+  "R10": {
+    "detection_thresholds_chosen": false,
+    "features": {
+      "bytes_requested_rate": {
+        "max": 47578.8,
+        "median": 380.65,
+        "min": 12.8,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 24906.03499999999,
+        "p99": 32594.619000000002
+      },
+      "bytes_requested_sum": {
+        "max": 475788,
+        "median": 3806.5,
+        "min": 128,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 249060.3499999999,
+        "p99": 325946.19
+      },
+      "distinct_destination_ips": {
+        "max": 11,
+        "median": 3.0,
+        "min": 1,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 10.0,
+        "p99": 11.0
+      },
+      "distinct_destination_ports": {
+        "max": 22,
+        "median": 4.0,
+        "min": 1,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 20.0,
+        "p99": 21.0
+      },
+      "distinct_destination_services": {
+        "max": 7,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 7.0,
+        "p99": 7.0
+      },
+      "distinct_exec_binaries": {
+        "max": 2,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "event_count": {
+        "max": 1039,
+        "median": 41.0,
+        "min": 5,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 591.0,
+        "p99": 749.4300000000003
+      },
+      "exec_rate": {
+        "max": 0.4,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_allowed_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_denied_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "network_tool_exec_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "node_destination_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "other_destination_count": {
+        "max": 568,
+        "median": 38.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 309.0,
+        "p99": 392.4300000000003
+      },
+      "process_exec_count": {
+        "max": 4,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "process_exit_count": {
+        "max": 4,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "sensitive_file_permission_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "service_destination_count": {
+        "max": 899,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 518.0,
+        "p99": 655.4300000000003
+      },
+      "shell_exec_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_count": {
+        "max": 2,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_rate": {
+        "max": 0.2,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_bytes_missing_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_count": {
+        "max": 1039,
+        "median": 41.0,
+        "min": 1,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 591.0,
+        "p99": 749.4300000000003
+      },
+      "tcp_send_rate": {
+        "max": 103.9,
+        "median": 4.1,
+        "min": 0.1,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 59.1,
+        "p99": 74.94300000000004
+      },
+      "tcp_socket_missing_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "unresolved_destination_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 31458,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "fit_label": "normal",
+    "fit_run_ids": [
+      "s0-20261125T190326Z-2620476",
+      "s0-s4-control-20261125T182317Z-2540872",
+      "s0-s5-control-20261128T035230Z-2912483",
+      "s1-20261125T181115Z-2520089",
+      "s2-20261125T185037Z-2598301",
+      "s3-20261128T041858Z-2966962",
+      "s4-20261125T183702Z-2569785",
+      "s5-20261128T040558Z-2939902"
+    ],
+    "fit_split": "train",
+    "rows": 31458
+  },
+  "R30": {
+    "detection_thresholds_chosen": false,
+    "features": {
+      "bytes_requested_rate": {
+        "max": 36259.0,
+        "median": 390.9,
+        "min": 17.066666666666666,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 25640.159999999978,
+        "p99": 29793.129999999997
+      },
+      "bytes_requested_sum": {
+        "max": 1087770,
+        "median": 11727.0,
+        "min": 512,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 769204.7999999995,
+        "p99": 893793.8999999999
+      },
+      "distinct_destination_ips": {
+        "max": 11,
+        "median": 3.0,
+        "min": 1,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 10.0,
+        "p99": 11.0
+      },
+      "distinct_destination_ports": {
+        "max": 30,
+        "median": 9.0,
+        "min": 1,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 25.0,
+        "p99": 30.0
+      },
+      "distinct_destination_services": {
+        "max": 7,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 7.0,
+        "p99": 7.0
+      },
+      "distinct_exec_binaries": {
+        "max": 2,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "event_count": {
+        "max": 2488,
+        "median": 117.0,
+        "min": 20,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 1818.1499999999978,
+        "p99": 2079.029999999999
+      },
+      "exec_rate": {
+        "max": 0.3333333333333333,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_allowed_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_denied_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "network_tool_exec_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "node_destination_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "other_destination_count": {
+        "max": 1297,
+        "median": 111.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 918.0,
+        "p99": 1068.0299999999988
+      },
+      "process_exec_count": {
+        "max": 10,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "process_exit_count": {
+        "max": 10,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 1.0
+      },
+      "sensitive_file_permission_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "service_destination_count": {
+        "max": 2174,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 1592.0,
+        "p99": 1819.0
+      },
+      "shell_exec_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_count": {
+        "max": 5,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_rate": {
+        "max": 0.16666666666666666,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_bytes_missing_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_count": {
+        "max": 2488,
+        "median": 117.0,
+        "min": 4,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 1818.1499999999978,
+        "p99": 2079.029999999999
+      },
+      "tcp_send_rate": {
+        "max": 82.93333333333334,
+        "median": 3.9,
+        "min": 0.13333333333333333,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 60.60499999999993,
+        "p99": 69.30099999999996
+      },
+      "tcp_socket_missing_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "unresolved_destination_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 28298,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "fit_label": "normal",
+    "fit_run_ids": [
+      "s0-20261125T190326Z-2620476",
+      "s0-s4-control-20261125T182317Z-2540872",
+      "s0-s5-control-20261128T035230Z-2912483",
+      "s1-20261125T181115Z-2520089",
+      "s2-20261125T185037Z-2598301",
+      "s3-20261128T041858Z-2966962",
+      "s4-20261125T183702Z-2569785",
+      "s5-20261128T040558Z-2939902"
+    ],
+    "fit_split": "train",
+    "rows": 28298
+  },
+  "R5": {
+    "detection_thresholds_chosen": false,
+    "features": {
+      "bytes_requested_rate": {
+        "max": 63756.8,
+        "median": 384.6,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 24292.96,
+        "p99": 36045.542
+      },
+      "bytes_requested_sum": {
+        "max": 318784,
+        "median": 1923.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 121464.79999999999,
+        "p99": 180227.71
+      },
+      "distinct_destination_ips": {
+        "max": 11,
+        "median": 2.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 9.0,
+        "p99": 10.0
+      },
+      "distinct_destination_ports": {
+        "max": 21,
+        "median": 3.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 15.0,
+        "p99": 17.0
+      },
+      "distinct_destination_services": {
+        "max": 7,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 6.0,
+        "p99": 7.0
+      },
+      "distinct_exec_binaries": {
+        "max": 2,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "event_count": {
+        "max": 695,
+        "median": 24.0,
+        "min": 1,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 292.0,
+        "p99": 414.0
+      },
+      "exec_rate": {
+        "max": 0.4,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_allowed_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_denied_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "network_tool_exec_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "node_destination_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "other_destination_count": {
+        "max": 384,
+        "median": 20.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 162.0,
+        "p99": 219.0
+      },
+      "process_exec_count": {
+        "max": 2,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "process_exit_count": {
+        "max": 2,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "sensitive_file_permission_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "service_destination_count": {
+        "max": 599,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 254.0,
+        "p99": 362.0
+      },
+      "shell_exec_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_count": {
+        "max": 1,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_rate": {
+        "max": 0.2,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_bytes_missing_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_count": {
+        "max": 695,
+        "median": 24.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 292.0,
+        "p99": 414.0
+      },
+      "tcp_send_rate": {
+        "max": 139.0,
+        "median": 4.8,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 58.4,
+        "p99": 82.8
+      },
+      "tcp_socket_missing_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "unresolved_destination_count": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 30930,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "fit_label": "normal",
+    "fit_run_ids": [
+      "s0-20261125T190326Z-2620476",
+      "s0-s4-control-20261125T182317Z-2540872",
+      "s0-s5-control-20261128T035230Z-2912483",
+      "s1-20261125T181115Z-2520089",
+      "s2-20261125T185037Z-2598301",
+      "s3-20261128T041858Z-2966962",
+      "s4-20261125T183702Z-2569785",
+      "s5-20261128T040558Z-2939902"
+    ],
+    "fit_split": "train",
+    "rows": 30930
+  },
+  "T10": {
+    "detection_thresholds_chosen": false,
+    "features": {
+      "bytes_requested_rate": {
+        "max": 42330.5,
+        "median": 383.4,
+        "min": 12.8,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 25037.55999999999,
+        "p99": 32179.675999999992
+      },
+      "bytes_requested_sum": {
+        "max": 423305,
+        "median": 3834,
+        "min": 128,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 250375.59999999992,
+        "p99": 321796.7599999999
+      },
+      "distinct_destination_ips": {
+        "max": 11,
+        "median": 3,
+        "min": 1,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 10.0,
+        "p99": 11.0
+      },
+      "distinct_destination_ports": {
+        "max": 22,
+        "median": 4,
+        "min": 1,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 20.0,
+        "p99": 21.0
+      },
+      "distinct_destination_services": {
+        "max": 7,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 7.0,
+        "p99": 7.0
+      },
+      "distinct_exec_binaries": {
+        "max": 2,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "event_count": {
+        "max": 932,
+        "median": 40,
+        "min": 5,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 598.5999999999995,
+        "p99": 740.56
+      },
+      "exec_rate": {
+        "max": 0.4,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_allowed_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "file_return_denied_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "network_tool_exec_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "node_destination_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "other_destination_count": {
+        "max": 504,
+        "median": 38,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 312.0,
+        "p99": 394.67999999999984
+      },
+      "process_exec_count": {
+        "max": 4,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "process_exit_count": {
+        "max": 4,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "sensitive_file_permission_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "service_destination_count": {
+        "max": 807,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 525.0,
+        "p99": 649.0
+      },
+      "shell_exec_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_count": {
+        "max": 2,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_attempt_rate": {
+        "max": 0.2,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_bytes_missing_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "tcp_send_count": {
+        "max": 932,
+        "median": 40,
+        "min": 1,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 598.5999999999995,
+        "p99": 740.56
+      },
+      "tcp_send_rate": {
+        "max": 93.2,
+        "median": 4.0,
+        "min": 0.1,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 59.85999999999994,
+        "p99": 74.05599999999998
+      },
+      "tcp_socket_missing_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "unresolved_destination_count": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "missing": 0,
+        "non_null": 3145,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "fit_label": "normal",
+    "fit_run_ids": [
+      "s0-20261125T190326Z-2620476",
+      "s0-s4-control-20261125T182317Z-2540872",
+      "s0-s5-control-20261128T035230Z-2912483",
+      "s1-20261125T181115Z-2520089",
+      "s2-20261125T185037Z-2598301",
+      "s3-20261128T041858Z-2966962",
+      "s4-20261125T183702Z-2569785",
+      "s5-20261128T040558Z-2939902"
+    ],
+    "fit_split": "train",
+    "rows": 3145
+  }
+}

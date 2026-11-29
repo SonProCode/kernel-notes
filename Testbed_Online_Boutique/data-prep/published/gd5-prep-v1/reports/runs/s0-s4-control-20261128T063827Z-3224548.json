@@ -1,0 +1,121 @@
+{
+  "case_id": "r3-s4-control",
+  "coverage": {
+    "bytes_enriched_from_raw": 121890,
+    "evaluation_events": 56323,
+    "tcp_send_bytes_present": 121890,
+    "tcp_send_total": 121890
+  },
+  "elapsed_seconds": 38.145,
+  "evaluation_end_ns": 1795848658178920000,
+  "evaluation_labels": {
+    "normal": 56089,
+    "unknown": 234
+  },
+  "evaluation_start_ns": 1795848328177272000,
+  "events": {
+    "process_exec": 246,
+    "process_exit": 250,
+    "tcp_connect_attempt": 130,
+    "tcp_send": 121890
+  },
+  "historical_member_hashes_verified": true,
+  "idle_windows_materialized": false,
+  "labels": {
+    "normal": 56089,
+    "unknown": 66427
+  },
+  "loss_counter_deltas": {
+    "lab-w1/tetragon_events_export_failed_total": 0.0,
+    "lab-w1/tetragon_export_ratelimit_events_dropped_total": 0.0,
+    "lab-w1/tetragon_observer_ringbuf_events_lost_total": 0.0,
+    "lab-w1/tetragon_observer_ringbuf_queue_events_lost_total": 0.0,
+    "lab-w2/tetragon_events_export_failed_total": 0.0,
+    "lab-w2/tetragon_export_ratelimit_events_dropped_total": 0.0,
+    "lab-w2/tetragon_observer_ringbuf_events_lost_total": 0.0,
+    "lab-w2/tetragon_observer_ringbuf_queue_events_lost_total": 0.0
+  },
+  "qa_boundary_windows": 8,
+  "qa_windows_independently_replayed": 87,
+  "raw_only_events": {},
+  "raw_supported_events": {
+    "process_exec": 246,
+    "process_exit": 250,
+    "tcp_connect_attempt": 130,
+    "tcp_send": 121890
+  },
+  "raw_unselected_events": {},
+  "rss_peak_sampled_mib": 188.04,
+  "run_id": "s0-s4-control-20261128T063827Z-3224548",
+  "service_mapping_before_after_stable": true,
+  "source_schemas": {
+    "5": 122516
+  },
+  "split": "test",
+  "windows": {
+    "R10": {
+      "common_support_labels": {
+        "normal": 368,
+        "unknown": 19
+      },
+      "event_memberships": 544393,
+      "labels": {
+        "normal": 3927,
+        "unknown": 233
+      },
+      "mixed_label_rows": 10,
+      "mixed_phase_rows": 206,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 4160
+    },
+    "R30": {
+      "common_support_labels": {
+        "normal": 366,
+        "unknown": 21
+      },
+      "event_memberships": 1511540,
+      "labels": {
+        "normal": 3667,
+        "unknown": 233
+      },
+      "mixed_label_rows": 50,
+      "mixed_phase_rows": 726,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 3900
+    },
+    "R5": {
+      "common_support_labels": {
+        "normal": 369,
+        "unknown": 18
+      },
+      "event_memberships": 277519,
+      "labels": {
+        "normal": 3866,
+        "unknown": 216
+      },
+      "mixed_label_rows": 0,
+      "mixed_phase_rows": 85,
+      "omitted_empty_grid_points": 143,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 4082
+    },
+    "T10": {
+      "common_support_labels": {
+        "normal": 368,
+        "unknown": 19
+      },
+      "event_memberships": 54227,
+      "labels": {
+        "normal": 393,
+        "unknown": 23
+      },
+      "mixed_label_rows": 1,
+      "mixed_phase_rows": 22,
+      "omitted_empty_grid_points": 0,
+      "pod_uids_with_evaluation_events": 13,
+      "rows": 416
+    }
+  }
+}

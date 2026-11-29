@@ -1,0 +1,5151 @@
+{
+  "events": [
+    {
+      "canonical": {
+        "arguments": null,
+        "binary": "/src/checkoutservice",
+        "bytes_requested": 15,
+        "bytes_requested_source": "raw_int_arg",
+        "canonical_schema_version": 1,
+        "container": "server",
+        "container_id": "containerd://a2417639d6ef4c026c919d6d962016fadb24499a94b6ac9392aa2495b1d15aef",
+        "container_pid": 1,
+        "cwd": "/src",
+        "declared_edge_deviation": false,
+        "declared_edge_eligible": false,
+        "destination_class": "other",
+        "destination_service": null,
+        "event_type": "tcp_send",
+        "exec_id": "bGFiLXcxOjEzNjMwNTAwMDAwMDA6NjIzMQ==",
+        "file_path": null,
+        "function": "tcp_sendmsg",
+        "kernel_return": null,
+        "namespace": "boutique",
+        "node": "lab-w1",
+        "normalized_line": 1,
+        "parent_exec_id": "bGFiLXcxOjEzNDQ3NzAwMDAwMDA6NTc1Nw==",
+        "pid": 6231,
+        "pod": "checkoutservice-c857746d6-l72w2",
+        "pod_uid": "e4e44658-c525-47ea-ae2b-4e8803cbebf8",
+        "policy": "boutique-tcp-connect",
+        "raw_file": "raw/lab-w1.ndjson",
+        "raw_line": 1,
+        "run_id": "s0-s5-control-20261128T070454Z-3280659",
+        "socket": {
+          "dst_ip": "10.42.1.1",
+          "dst_port": 56992,
+          "src_ip": "10.42.1.9",
+          "src_port": 5050
+        },
+        "source_schema_version": 6,
+        "source_service_role": "checkoutservice",
+        "timestamp_ns": 1795849496795517642,
+        "timestamp_original": "2026-11-28T07:04:56.795517642Z",
+        "timestamp_utc": "2026-11-28T07:04:56.795517642Z",
+        "workload": "checkoutservice"
+      },
+      "ground_truth": {
+        "evidence": null,
+        "label": "unknown",
+        "label_version": "v6",
+        "normalized_line": 1,
+        "operation_id": null,
+        "phase": "setup",
+        "raw_file": "raw/lab-w1.ndjson",
+        "raw_line": 1,
+        "scenario_id": "S0",
+        "source_schema_version": 6
+      }
+    },
+    {
+      "canonical": {
+        "arguments": null,
+        "binary": "/src/checkoutservice",
+        "bytes_requested": 9,
+        "bytes_requested_source": "raw_int_arg",
+        "canonical_schema_version": 1,
+        "container": "server",
+        "container_id": "containerd://a2417639d6ef4c026c919d6d962016fadb24499a94b6ac9392aa2495b1d15aef",
+        "container_pid": 1,
+        "cwd": "/src",
+        "declared_edge_deviation": false,
+        "declared_edge_eligible": false,
+        "destination_class": "other",
+        "destination_service": null,
+        "event_type": "tcp_send",
+        "exec_id": "bGFiLXcxOjEzNjMwNTAwMDAwMDA6NjIzMQ==",
+        "file_path": null,
+        "function": "tcp_sendmsg",
+        "kernel_return": null,
+        "namespace": "boutique",
+        "node": "lab-w1",
+        "normalized_line": 2,
+        "parent_exec_id": "bGFiLXcxOjEzNDQ3NzAwMDAwMDA6NTc1Nw==",
+        "pid": 6231,
+        "pod": "checkoutservice-c857746d6-l72w2",
+        "pod_uid": "e4e44658-c525-47ea-ae2b-4e8803cbebf8",
+        "policy": "boutique-tcp-connect",
+        "raw_file": "raw/lab-w1.ndjson",
+        "raw_line": 2,
+        "run_id": "s0-s5-control-20261128T070454Z-3280659",
+        "socket": {
+          "dst_ip": "10.42.1.1",
+          "dst_port": 56992,
+          "src_ip": "10.42.1.9",
+          "src_port": 5050
+        },
+        "source_schema_version": 6,
+        "source_service_role": "checkoutservice",
+        "timestamp_ns": 1795849496795652442,
+        "timestamp_original": "2026-11-28T07:04:56.795652442Z",
+        "timestamp_utc": "2026-11-28T07:04:56.795652442Z",
+        "workload": "checkoutservice"
+      },
+      "ground_truth": {
+        "evidence": null,
+        "label": "unknown",
+        "label_version": "v6",
+        "normalized_line": 2,
+        "operation_id": null,
+        "phase": "setup",
+        "raw_file": "raw/lab-w1.ndjson",
+        "raw_line": 2,
+        "scenario_id": "S0",
+        "source_schema_version": 6
+      }
+    }
+  ],
+  "windows": [
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:14:59.000000000Z",
+      "features": {
+        "bytes_requested_rate": 82.8,
+        "bytes_requested_sum": 414,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 2,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 12,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 12,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 12,
+        "tcp_send_rate": 2.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          42334
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          42382
+        ]
+      ],
+      "first_event_ns": 1795850095483520996,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 12,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850096389046471,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "c9e1820b-5907-4d46-bd8e-1e76661464bd",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "c4836b8163870d2b6b94531f7688b060",
+      "start_utc": "2026-11-28T07:14:54.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:15:27.000000000Z",
+      "features": {
+        "bytes_requested_rate": 863.2,
+        "bytes_requested_sum": 4316,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 104,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 104,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 104,
+        "tcp_send_rate": 20.8,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          44169
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          44505
+        ]
+      ],
+      "first_event_ns": 1795850122018119000,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 104,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850126639130317,
+      "phase_counts": {
+        "recovery": 104
+      },
+      "pod_uid": "8ab7cb8f-b111-4517-b041-684aefc1b2af",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "162238428fc24a60b7892dc439c0a985",
+      "start_utc": "2026-11-28T07:15:22.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:12:40.000000000Z",
+      "features": {
+        "bytes_requested_rate": 267.0,
+        "bytes_requested_sum": 1335,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 18,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 18,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 18,
+        "tcp_send_rate": 3.6,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          38175
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          38461
+        ]
+      ],
+      "first_event_ns": 1795849955053013810,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 18,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849959790780185,
+      "phase_counts": {
+        "pre_attack": 18
+      },
+      "pod_uid": "5dd4a844-850f-4fb5-bc53-8f041878866f",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "99127acaa253265e0eb0b938c74d5957",
+      "start_utc": "2026-11-28T07:12:35.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:12:03.000000000Z",
+      "features": {
+        "bytes_requested_rate": 113.8,
+        "bytes_requested_sum": 569,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 12,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 12,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 12,
+        "tcp_send_rate": 2.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          29510
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          29659
+        ]
+      ],
+      "first_event_ns": 1795849920184777474,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 12,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849921270717414,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "d1584920-71c9-4269-8741-ee81c56f0ba7",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "d1480b0a1602149f1a1a4d9720609550",
+      "start_utc": "2026-11-28T07:11:58.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:16:43.000000000Z",
+      "features": {
+        "bytes_requested_rate": 525.8,
+        "bytes_requested_sum": 2629,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 12,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 12,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 12,
+        "tcp_send_rate": 2.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          59026
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          59384
+        ]
+      ],
+      "first_event_ns": 1795850198466020528,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 12,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850202574407497,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "6012d25b-bb16-45f5-9d5c-112eae7c8f63",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "28154cb9d5456d131f13900c626cc32c",
+      "start_utc": "2026-11-28T07:16:38.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:16:14.000000000Z",
+      "features": {
+        "bytes_requested_rate": 97.6,
+        "bytes_requested_sum": 488,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 2,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 10,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 10,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 10,
+        "tcp_send_rate": 2.0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          47619
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          47743
+        ]
+      ],
+      "first_event_ns": 1795850170184650318,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 10,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850171268353109,
+      "phase_counts": {
+        "recovery": 10
+      },
+      "pod_uid": "d1584920-71c9-4269-8741-ee81c56f0ba7",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "57e30d1320ae801371c8ea2418f60934",
+      "start_utc": "2026-11-28T07:16:09.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:14:40.000000000Z",
+      "features": {
+        "bytes_requested_rate": 278.2,
+        "bytes_requested_sum": 1391,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 4,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 27,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 18,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 9,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 27,
+        "tcp_send_rate": 5.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          41169
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          41317
+        ]
+      ],
+      "first_event_ns": 1795850075491221199,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 27,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850079944672871,
+      "phase_counts": {
+        "measurement": 27
+      },
+      "pod_uid": "9cfe11ca-451f-459b-92b9-ac1ffd69b511",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "f5f514357982c8d15ef9d5da1a832885",
+      "start_utc": "2026-11-28T07:14:35.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:46.000000000Z",
+      "features": {
+        "bytes_requested_rate": 775.6,
+        "bytes_requested_sum": 3878,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 63,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 41,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 22,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 63,
+        "tcp_send_rate": 12.6,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          43534
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44038
+        ]
+      ],
+      "first_event_ns": 1795850021361954758,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 63,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850025643130191,
+      "phase_counts": {
+        "pre_attack": 63
+      },
+      "pod_uid": "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "330988b820e1d8d9b087fac47e04b2d2",
+      "start_utc": "2026-11-28T07:13:41.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:15:28.000000000Z",
+      "features": {
+        "bytes_requested_rate": 125.4,
+        "bytes_requested_sum": 627,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 11,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 11,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 11,
+        "tcp_send_rate": 2.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          52475
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          52784
+        ]
+      ],
+      "first_event_ns": 1795850123754055119,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 11,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850127893726868,
+      "phase_counts": {
+        "recovery": 11
+      },
+      "pod_uid": "e51dba7c-2a6c-41f4-8bf4-4706950198f1",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "4698b6eedc932402a93ddc1fd018981b",
+      "start_utc": "2026-11-28T07:15:23.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:28.000000000Z",
+      "features": {
+        "bytes_requested_rate": 481.8,
+        "bytes_requested_sum": 2409,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 4,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 40,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 28,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 12,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 40,
+        "tcp_send_rate": 8.0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          42089
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          42427
+        ]
+      ],
+      "first_event_ns": 1795850003857509991,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 40,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850007744877096,
+      "phase_counts": {
+        "pre_attack": 40
+      },
+      "pod_uid": "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "45667913c997c80acae3a1be053c294e",
+      "start_utc": "2026-11-28T07:13:23.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:13:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 268.0,
+        "bytes_requested_sum": 2680,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 34,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 34,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 34,
+        "tcp_send_rate": 3.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44019
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44783
+        ]
+      ],
+      "first_event_ns": 1795850025428033498,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 34,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850034977716601,
+      "phase_counts": {
+        "measurement": 4,
+        "pre_attack": 30
+      },
+      "pod_uid": "5dd4a844-850f-4fb5-bc53-8f041878866f",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "e11573098dba4efd665f06ef3befd141",
+      "start_utc": "2026-11-28T07:13:45.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:13:28.000000000Z",
+      "features": {
+        "bytes_requested_rate": 53.1,
+        "bytes_requested_sum": 531,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 15,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 15,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 15,
+        "tcp_send_rate": 1.5,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          35410
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          35683
+        ]
+      ],
+      "first_event_ns": 1795850000173134029,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 15,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850006390228987,
+      "phase_counts": {
+        "pre_attack": 15
+      },
+      "pod_uid": "c9e1820b-5907-4d46-bd8e-1e76661464bd",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "62f6992ad57b8da24c8cabf2e28c0a3f",
+      "start_utc": "2026-11-28T07:13:18.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:13:29.000000000Z",
+      "features": {
+        "bytes_requested_rate": 245.6,
+        "bytes_requested_sum": 2456,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 40,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 40,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 40,
+        "tcp_send_rate": 4.0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          41792
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          42477
+        ]
+      ],
+      "first_event_ns": 1795849999102184049,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 40,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850008754380331,
+      "phase_counts": {
+        "pre_attack": 40
+      },
+      "pod_uid": "5dd4a844-850f-4fb5-bc53-8f041878866f",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "1c931e04b25eaeb2da39f8a8c2914e9c",
+      "start_utc": "2026-11-28T07:13:19.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:16:15.000000000Z",
+      "features": {
+        "bytes_requested_rate": 1238.6,
+        "bytes_requested_sum": 12386,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 4,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 329,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 329,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 329,
+        "tcp_send_rate": 32.9,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          47166
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          48063
+        ]
+      ],
+      "first_event_ns": 1795850165557599003,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 329,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850174968975465,
+      "phase_counts": {
+        "recovery": 329
+      },
+      "pod_uid": "8ab7cb8f-b111-4517-b041-684aefc1b2af",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "4e6447965182b82c6a9617cc60bd10c9",
+      "start_utc": "2026-11-28T07:16:05.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:56.000000000Z",
+      "features": {
+        "bytes_requested_rate": 28.6,
+        "bytes_requested_sum": 286,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 10,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 9,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 1,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 10,
+        "tcp_send_rate": 1.0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          49555
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          49596
+        ]
+      ],
+      "first_event_ns": 1795850086191677443,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 10,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850087325796425,
+      "phase_counts": {
+        "measurement": 10
+      },
+      "pod_uid": "e4e44658-c525-47ea-ae2b-4e8803cbebf8",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "47012be5e5ca9fa1d41a6c15ba57f546",
+      "start_utc": "2026-11-28T07:14:46.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:29.000000000Z",
+      "features": {
+        "bytes_requested_rate": 167.1,
+        "bytes_requested_sum": 1671,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 45,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 45,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 45,
+        "tcp_send_rate": 4.5,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          39743
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          40500
+        ]
+      ],
+      "first_event_ns": 1795850059090174168,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 45,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850067333781658,
+      "phase_counts": {
+        "measurement": 45
+      },
+      "pod_uid": "8840078b-43b0-41f5-97aa-a0a88725c220",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "8cd45f520e13fc662378bc6a0d4ab296",
+      "start_utc": "2026-11-28T07:14:19.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:25.000000000Z",
+      "features": {
+        "bytes_requested_rate": 129.6,
+        "bytes_requested_sum": 1296,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 36,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 36,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 36,
+        "tcp_send_rate": 3.6,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          39624
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          40122
+        ]
+      ],
+      "first_event_ns": 1795850057111379870,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 36,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850063084950142,
+      "phase_counts": {
+        "measurement": 36
+      },
+      "pod_uid": "8840078b-43b0-41f5-97aa-a0a88725c220",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "5b77b8dd6195824e3f0eb0247dea0681",
+      "start_utc": "2026-11-28T07:14:15.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:54.000000000Z",
+      "features": {
+        "bytes_requested_rate": 41.4,
+        "bytes_requested_sum": 414,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 2,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 12,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 12,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 12,
+        "tcp_send_rate": 1.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          41752
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          41847
+        ]
+      ],
+      "first_event_ns": 1795850085483447244,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 12,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850086390227965,
+      "phase_counts": {
+        "measurement": 12
+      },
+      "pod_uid": "c9e1820b-5907-4d46-bd8e-1e76661464bd",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "4ad6568c59de399e792215701c42324d",
+      "start_utc": "2026-11-28T07:14:44.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:39.000000000Z",
+      "features": {
+        "bytes_requested_rate": 524.2,
+        "bytes_requested_sum": 5242,
+        "distinct_destination_ips": 4,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 81,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 54,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 27,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 81,
+        "tcp_send_rate": 8.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          48151
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          48893
+        ]
+      ],
+      "first_event_ns": 1795850069113190213,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 81,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850078811335124,
+      "phase_counts": {
+        "measurement": 81
+      },
+      "pod_uid": "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "16b7129f5067bffde175d1af4d38d1d5",
+      "start_utc": "2026-11-28T07:14:29.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:15:27.000000000Z",
+      "features": {
+        "bytes_requested_rate": 6066.2,
+        "bytes_requested_sum": 60662,
+        "distinct_destination_ips": 4,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 318,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 318,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 318,
+        "tcp_send_rate": 31.8,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          43833
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          44523
+        ]
+      ],
+      "first_event_ns": 1795850117052270136,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 318,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850126771798062,
+      "phase_counts": {
+        "recovery": 318
+      },
+      "pod_uid": "547bbbac-77a5-42eb-8230-e9bc6a67d315",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "2e7adb5d62c53e3d8af6aa8647b23613",
+      "start_utc": "2026-11-28T07:15:17.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:12:10.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21891.5,
+        "bytes_requested_sum": 218915,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 21,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 505,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 66,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 439,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 505,
+        "tcp_send_rate": 50.5,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          34891
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          35585
+        ]
+      ],
+      "first_event_ns": 1795849920033978329,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 505,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849929105954050,
+      "phase_counts": {
+        "pre_attack": 505
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "2edee358068e5448ffde6cc414081326",
+      "start_utc": "2026-11-28T07:12:00.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:14:00.000000000Z",
+      "features": {
+        "bytes_requested_rate": 107.4,
+        "bytes_requested_sum": 1074,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 23,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 23,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 23,
+        "tcp_send_rate": 2.3,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          37522
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          38082
+        ]
+      ],
+      "first_event_ns": 1795850030184688988,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 23,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850037194493968,
+      "phase_counts": {
+        "measurement": 13,
+        "pre_attack": 10
+      },
+      "pod_uid": "d1584920-71c9-4269-8741-ee81c56f0ba7",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "9abc132b83cbab69d85f1bb842fcfa27",
+      "start_utc": "2026-11-28T07:13:50.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:12:30.000000000Z",
+      "features": {
+        "bytes_requested_rate": 307.9,
+        "bytes_requested_sum": 3079,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 3,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 48,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 48,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 48,
+        "tcp_send_rate": 4.8,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          36366
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          37410
+        ]
+      ],
+      "first_event_ns": 1795849940053336611,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 48,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849949713036868,
+      "phase_counts": {
+        "pre_attack": 48
+      },
+      "pod_uid": "5dd4a844-850f-4fb5-bc53-8f041878866f",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "b691637d375927244a0157a74345332e",
+      "start_utc": "2026-11-28T07:12:20.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:15:20.000000000Z",
+      "features": {
+        "bytes_requested_rate": 115.5,
+        "bytes_requested_sum": 1155,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 24,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 24,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 24,
+        "tcp_send_rate": 2.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          43276
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          44022
+        ]
+      ],
+      "first_event_ns": 1795850110185110401,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 24,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850118769242102,
+      "phase_counts": {
+        "recovery": 24
+      },
+      "pod_uid": "d1584920-71c9-4269-8741-ee81c56f0ba7",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "db24ef5413d3de9a5b22b6b874b2ae1a",
+      "start_utc": "2026-11-28T07:15:10.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:16:30.000000000Z",
+      "features": {
+        "bytes_requested_rate": 166.7,
+        "bytes_requested_sum": 1667,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 49,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 49,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 49,
+        "tcp_send_rate": 4.9,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          48522
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          49389
+        ]
+      ],
+      "first_event_ns": 1795850181050561476,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 49,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850189949173255,
+      "phase_counts": {
+        "recovery": 49
+      },
+      "pod_uid": "8840078b-43b0-41f5-97aa-a0a88725c220",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "58a3529845e1f5cff755a11259fd3059",
+      "start_utc": "2026-11-28T07:16:20.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:12:30.000000000Z",
+      "features": {
+        "bytes_requested_rate": 613.7,
+        "bytes_requested_sum": 6137,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 6,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 114,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 67,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 47,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 114,
+        "tcp_send_rate": 11.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          30759
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          31593
+        ]
+      ],
+      "first_event_ns": 1795849940048176642,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 114,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849949574676133,
+      "phase_counts": {
+        "pre_attack": 114
+      },
+      "pod_uid": "9cfe11ca-451f-459b-92b9-ac1ffd69b511",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "f44ded24c6d635b3240c40a3e84022e2",
+      "start_utc": "2026-11-28T07:12:20.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:50.000000000Z",
+      "features": {
+        "bytes_requested_rate": 1042.0,
+        "bytes_requested_sum": 10420,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 4,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 256,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 256,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 256,
+        "tcp_send_rate": 25.6,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          36779
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          37492
+        ]
+      ],
+      "first_event_ns": 1795850021362661329,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 256,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850029999828578,
+      "phase_counts": {
+        "pre_attack": 256
+      },
+      "pod_uid": "8ab7cb8f-b111-4517-b041-684aefc1b2af",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "b474ea3c93d4510f60d9f44d887bb28b",
+      "start_utc": "2026-11-28T07:13:40.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:20.000000000Z",
+      "features": {
+        "bytes_requested_rate": 35354.4,
+        "bytes_requested_sum": 353544,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 22,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 826,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 103,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 723,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 826,
+        "tcp_send_rate": 82.6,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40705
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          41828
+        ]
+      ],
+      "first_event_ns": 1795849990000334850,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 826,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849999562165007,
+      "phase_counts": {
+        "pre_attack": 826
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "2f37ebf44667fd1315b572890b856a02",
+      "start_utc": "2026-11-28T07:13:10.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:50.000000000Z",
+      "features": {
+        "bytes_requested_rate": 110.3,
+        "bytes_requested_sum": 1103,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 31,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 31,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 31,
+        "tcp_send_rate": 3.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          36825
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          37490
+        ]
+      ],
+      "first_event_ns": 1795850022111048384,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 31,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850029998622817,
+      "phase_counts": {
+        "pre_attack": 31
+      },
+      "pod_uid": "8840078b-43b0-41f5-97aa-a0a88725c220",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "1d8107c1eaa89ec3ce97c465fca6dcda",
+      "start_utc": "2026-11-28T07:13:40.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:14:30.000000000Z",
+      "features": {
+        "bytes_requested_rate": 300.9,
+        "bytes_requested_sum": 3009,
+        "distinct_destination_ips": 8,
+        "distinct_destination_ports": 8,
+        "distinct_destination_services": 6,
+        "distinct_exec_binaries": 0,
+        "event_count": 51,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 13,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 38,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 51,
+        "tcp_send_rate": 5.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          47383
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          48258
+        ]
+      ],
+      "first_event_ns": 1795850062671048519,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 51,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850069190861129,
+      "phase_counts": {
+        "measurement": 51
+      },
+      "pod_uid": "e4e44658-c525-47ea-ae2b-4e8803cbebf8",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "eb3f08c780f0d8cca5854a0fa3e863bb",
+      "start_utc": "2026-11-28T07:14:20.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:16:07.000000000Z",
+      "features": {
+        "bytes_requested_rate": 266.2,
+        "bytes_requested_sum": 7986,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 5,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 122,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 122,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 122,
+        "tcp_send_rate": 4.066666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          53590
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          55852
+        ]
+      ],
+      "first_event_ns": 1795850137004024762,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 122,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850164048402397,
+      "phase_counts": {
+        "recovery": 122
+      },
+      "pod_uid": "5dd4a844-850f-4fb5-bc53-8f041878866f",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "5fa292d6f93f42bcecf1cf5429b19e31",
+      "start_utc": "2026-11-28T07:15:37.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:14:22.000000000Z",
+      "features": {
+        "bytes_requested_rate": 158.63333333333333,
+        "bytes_requested_sum": 4759,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 2,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 95,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 95,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 95,
+        "tcp_send_rate": 3.1666666666666665,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44539
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          47279
+        ]
+      ],
+      "first_event_ns": 1795850032166591563,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 95,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850061768807485,
+      "phase_counts": {
+        "measurement": 88,
+        "pre_attack": 7
+      },
+      "pod_uid": "e51dba7c-2a6c-41f4-8bf4-4706950198f1",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "dcb9bba31c2d5c1ab1cfcbc1f924071f",
+      "start_utc": "2026-11-28T07:13:52.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:16:33.000000000Z",
+      "features": {
+        "bytes_requested_rate": 7096.6,
+        "bytes_requested_sum": 212898,
+        "distinct_destination_ips": 4,
+        "distinct_destination_ports": 9,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 1112,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 1112,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1112,
+        "tcp_send_rate": 37.06666666666667,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          47047
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          49550
+        ]
+      ],
+      "first_event_ns": 1795850163385739345,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 1112,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850192952576504,
+      "phase_counts": {
+        "recovery": 1112
+      },
+      "pod_uid": "547bbbac-77a5-42eb-8230-e9bc6a67d315",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "9bbf6ead9ad7c3d52912ae64ba5c28ce",
+      "start_utc": "2026-11-28T07:16:03.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:23.000000000Z",
+      "features": {
+        "bytes_requested_rate": 860.3,
+        "bytes_requested_sum": 25809,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 8,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 609,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 609,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 609,
+        "tcp_send_rate": 20.3,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          33484
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          35550
+        ]
+      ],
+      "first_event_ns": 1795849973125455599,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 609,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850002961027559,
+      "phase_counts": {
+        "pre_attack": 609
+      },
+      "pod_uid": "8ab7cb8f-b111-4517-b041-684aefc1b2af",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "4c56b66c437d61bf896402f0aaaee595",
+      "start_utc": "2026-11-28T07:12:53.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:15:03.000000000Z",
+      "features": {
+        "bytes_requested_rate": 104.7,
+        "bytes_requested_sum": 3141,
+        "distinct_destination_ips": 2,
+        "distinct_destination_ports": 13,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 67,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 67,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 67,
+        "tcp_send_rate": 2.2333333333333334,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          41116
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          42719
+        ]
+      ],
+      "first_event_ns": 1795850075184838729,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 67,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850101268838424,
+      "phase_counts": {
+        "measurement": 44,
+        "recovery": 23
+      },
+      "pod_uid": "d1584920-71c9-4269-8741-ee81c56f0ba7",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "e604623d4c8a97d029472491378b82b2",
+      "start_utc": "2026-11-28T07:14:33.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:16:19.000000000Z",
+      "features": {
+        "bytes_requested_rate": 138.06666666666666,
+        "bytes_requested_sum": 4142,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 11,
+        "distinct_destination_services": 0,
+        "distinct_exec_binaries": 0,
+        "event_count": 111,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 111,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 0,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 111,
+        "tcp_send_rate": 3.7,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          46043
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          48418
+        ]
+      ],
+      "first_event_ns": 1795850149663864409,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 111,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850178498874133,
+      "phase_counts": {
+        "recovery": 111
+      },
+      "pod_uid": "8840078b-43b0-41f5-97aa-a0a88725c220",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "05436aeba0b7db73bc4ddbbc7ef3e8dd",
+      "start_utc": "2026-11-28T07:15:49.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:12:36.000000000Z",
+      "features": {
+        "bytes_requested_rate": 635.6333333333333,
+        "bytes_requested_sum": 19069,
+        "distinct_destination_ips": 4,
+        "distinct_destination_ports": 9,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 312,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 206,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 106,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 312,
+        "tcp_send_rate": 10.4,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          35291
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          38231
+        ]
+      ],
+      "first_event_ns": 1795849926172688996,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 312,
+        "unknown": 0
+      },
+      "last_event_ns": 1795849955794691476,
+      "phase_counts": {
+        "pre_attack": 312
+      },
+      "pod_uid": "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "8aefd7cd238a1629456023c43de9f69f",
+      "start_utc": "2026-11-28T07:12:06.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:14:52.000000000Z",
+      "features": {
+        "bytes_requested_rate": 600.7666666666667,
+        "bytes_requested_sum": 18023,
+        "distinct_destination_ips": 4,
+        "distinct_destination_ports": 9,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 284,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 188,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 96,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 284,
+        "tcp_send_rate": 9.466666666666667,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          47312
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          49883
+        ]
+      ],
+      "first_event_ns": 1795850062609817874,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 284,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850091099855764,
+      "phase_counts": {
+        "measurement": 284
+      },
+      "pod_uid": "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "7a32f9609f31e1e3f7432e84c43ef9ae",
+      "start_utc": "2026-11-28T07:14:22.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:14:47.000000000Z",
+      "features": {
+        "bytes_requested_rate": 554.1666666666666,
+        "bytes_requested_sum": 16625,
+        "distinct_destination_ips": 3,
+        "distinct_destination_ports": 14,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 305,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 181,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 124,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 305,
+        "tcp_send_rate": 10.166666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w2.ndjson",
+          39638
+        ],
+        [
+          "raw/lab-w2.ndjson",
+          41855
+        ]
+      ],
+      "first_event_ns": 1795850057151413794,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 305,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850086819487532,
+      "phase_counts": {
+        "measurement": 305
+      },
+      "pod_uid": "9cfe11ca-451f-459b-92b9-ac1ffd69b511",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "ac78955133a2bbd31f0dbd25a54b9ccd",
+      "start_utc": "2026-11-28T07:14:17.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:14:11.000000000Z",
+      "features": {
+        "bytes_requested_rate": 342.06666666666666,
+        "bytes_requested_sum": 10262,
+        "distinct_destination_ips": 8,
+        "distinct_destination_ports": 12,
+        "distinct_destination_services": 6,
+        "distinct_exec_binaries": 0,
+        "event_count": 185,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 41,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 144,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 185,
+        "tcp_send_rate": 6.166666666666667,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44067
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          46380
+        ]
+      ],
+      "first_event_ns": 1795850026191716651,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 185,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850049495750341,
+      "phase_counts": {
+        "measurement": 142,
+        "pre_attack": 43
+      },
+      "pod_uid": "e4e44658-c525-47ea-ae2b-4e8803cbebf8",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "8ff17d08bca18399f7ab0b6836659f90",
+      "start_utc": "2026-11-28T07:13:41.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:10.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40521
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          40527
+        ]
+      ],
+      "first_event_ns": 1795849985181930005,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795849985774417894,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "890927b3f4b5221cf815ba3d63869a70",
+      "start_utc": "2026-11-28T07:13:05.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:53.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 3,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 1,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44362
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44365
+        ]
+      ],
+      "first_event_ns": 1795850028559804449,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 3
+      },
+      "last_event_ns": 1795850028571833456,
+      "phase_counts": {
+        "pre_attack": 3
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "c05f012228791e764f6a9992bf206b88",
+      "start_utc": "2026-11-28T07:13:48.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:15:21.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          52154
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          52189
+        ]
+      ],
+      "first_event_ns": 1795850119258174430,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850119874358054,
+      "phase_counts": {
+        "recovery": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "83b1b9a0d03a3f3e3c335e31d867ce8d",
+      "start_utc": "2026-11-28T07:15:16.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:31.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          42689
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          42696
+        ]
+      ],
+      "first_event_ns": 1795850009603644149,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850010169780141,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "f5548f265633c3be5e104aeec0f64290",
+      "start_utc": "2026-11-28T07:13:26.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:14:57.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          50054
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50122
+        ]
+      ],
+      "first_event_ns": 1795850094829398248,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850095450739951,
+      "phase_counts": {
+        "recovery": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "024f2e3604e06072cf7af885efa471ac",
+      "start_utc": "2026-11-28T07:14:52.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:15:06.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 0,
+        "event_count": 3,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 0,
+        "process_exit_count": 1,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          50593
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50611
+        ]
+      ],
+      "first_event_ns": 1795850101491138705,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 3
+      },
+      "last_event_ns": 1795850101557358079,
+      "phase_counts": {
+        "recovery": 3
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "1d3f2b8d7e75c1a5fe176f46c0f677bd",
+      "start_utc": "2026-11-28T07:15:01.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:50.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44359
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44365
+        ]
+      ],
+      "first_event_ns": 1795850027965508575,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850028571833456,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "26a3a48d20d87348900786b4051fc800",
+      "start_utc": "2026-11-28T07:13:45.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:16:54.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          60129
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          60135
+        ]
+      ],
+      "first_event_ns": 1795850211241303284,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850211857284169,
+      "phase_counts": {
+        "recovery": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "3100edf214e9999225c543131ce9a728",
+      "start_utc": "2026-11-28T07:16:49.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:12:09.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          35221
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          35286
+        ]
+      ],
+      "first_event_ns": 1795849924077766676,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795849924682636203,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "863a04f60db6fd169ee7da177882fe82",
+      "start_utc": "2026-11-28T07:12:04.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:37.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          43132
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          43146
+        ]
+      ],
+      "first_event_ns": 1795850015633581823,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850016266785036,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "25eb273adc0570c0661f3bf76d7a1e4a",
+      "start_utc": "2026-11-28T07:13:32.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:12:10.000000000Z",
+      "features": {
+        "bytes_requested_rate": 12.8,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.2,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.1,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          35221
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          35286
+        ]
+      ],
+      "first_event_ns": 1795849924077766676,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795849924682636203,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "a4f86b8b54db3ef7edba91078d078030",
+      "start_utc": "2026-11-28T07:12:00.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:12:20.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          35586
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          36093
+        ]
+      ],
+      "first_event_ns": 1795849930169391288,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795849936883173736,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "4e93f29a2b56eab09f8ded084b9fe7aa",
+      "start_utc": "2026-11-28T07:12:10.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:15:40.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          53065
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          53638
+        ]
+      ],
+      "first_event_ns": 1795850131407151416,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850138068266043,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "ae47f08ed7f23aab8c842d87a4e097ad",
+      "start_utc": "2026-11-28T07:15:30.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:50.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          43591
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44365
+        ]
+      ],
+      "first_event_ns": 1795850021790823870,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850028571833456,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "5a1561782ded7b605f3b31cf368d0c8d",
+      "start_utc": "2026-11-28T07:13:40.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:12:50.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          38463
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          39012
+        ]
+      ],
+      "first_event_ns": 1795849960613863553,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795849967568350395,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "7163056989106a80df0e3cba4912a8f8",
+      "start_utc": "2026-11-28T07:12:40.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:00.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          39625
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          40164
+        ]
+      ],
+      "first_event_ns": 1795849973031754656,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795849979667512451,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "df9fa08f10ea618a26eadc8409f976ee",
+      "start_utc": "2026-11-28T07:12:50.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:16:10.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          55673
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          56339
+        ]
+      ],
+      "first_event_ns": 1795850162204369144,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850168970348544,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "0e0a08b5a9a83476b639893078ff5e6a",
+      "start_utc": "2026-11-28T07:16:00.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:20.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40811
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          41699
+        ]
+      ],
+      "first_event_ns": 1795849991223454615,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795849997994209338,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "8fd832315b0297b56d1fe2b3a4be5576",
+      "start_utc": "2026-11-28T07:13:10.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:15:10.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          50513
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50851
+        ]
+      ],
+      "first_event_ns": 1795850100930040864,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850107658763380,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "f2299e612743e93c773b9aef7f5fbe61",
+      "start_utc": "2026-11-28T07:15:00.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:13:40.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 9,
+        "exec_rate": 0.2,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 3,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          42693
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          43146
+        ]
+      ],
+      "first_event_ns": 1795850010155229589,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 9
+      },
+      "last_event_ns": 1795850016266785036,
+      "phase_counts": {
+        "pre_attack": 9
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "f22ce1b35c15e85189a23e7b42c3a49c",
+      "start_utc": "2026-11-28T07:13:30.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:12:59.000000000Z",
+      "features": {
+        "bytes_requested_rate": 12.8,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.2,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.1,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          39625
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          39631
+        ]
+      ],
+      "first_event_ns": 1795849973031754656,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795849973584913534,
+      "phase_counts": {
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "c4703f3c87e5a6ffca161b8503dba61d",
+      "start_utc": "2026-11-28T07:12:49.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:13:50.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          43591
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44365
+        ]
+      ],
+      "first_event_ns": 1795850021790823870,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850028571833456,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "262eee1c9967857f4c92a20443762eef",
+      "start_utc": "2026-11-28T07:13:40.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:13:12.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40521
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          40854
+        ]
+      ],
+      "first_event_ns": 1795849985181930005,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795849991886844100,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "7c02c406719db699b645f6e03a7f80b2",
+      "start_utc": "2026-11-28T07:13:02.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:15:16.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          50845
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          51535
+        ]
+      ],
+      "first_event_ns": 1795850107028807953,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850113755106257,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "83569e75f50e18aff17a368b2fdd0107",
+      "start_utc": "2026-11-28T07:15:06.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:16:37.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 9,
+        "exec_rate": 0.2,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 3,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          58371
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          58703
+        ]
+      ],
+      "first_event_ns": 1795850187452115466,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 9
+      },
+      "last_event_ns": 1795850193565708175,
+      "phase_counts": {
+        "recovery": 9
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "53f712e7bcb64ff419860c68d75aa791",
+      "start_utc": "2026-11-28T07:16:27.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:15:04.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          50054
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50611
+        ]
+      ],
+      "first_event_ns": 1795850094829398248,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850101557358079,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "f2e53b55b488925263e25e1f5989fdd0",
+      "start_utc": "2026-11-28T07:14:54.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:12:11.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          35221
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          35657
+        ]
+      ],
+      "first_event_ns": 1795849924077766676,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795849930772407246,
+      "phase_counts": {
+        "pre_attack": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "8b0941b62d748972788a67b90c1bdd55",
+      "start_utc": "2026-11-28T07:12:01.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:15:12.000000000Z",
+      "features": {
+        "bytes_requested_rate": 12.8,
+        "bytes_requested_sum": 128,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 6,
+        "exec_rate": 0.2,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 2,
+        "process_exit_count": 2,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 2,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 1,
+        "tcp_attempt_rate": 0.1,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1,
+        "tcp_send_rate": 0.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          50845
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50851
+        ]
+      ],
+      "first_event_ns": 1795850107028807953,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850107658763380,
+      "phase_counts": {
+        "recovery": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "bb98b8edaa02eafad313af4a8a749d78",
+      "start_utc": "2026-11-28T07:15:02.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:15:41.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          53065
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          53638
+        ]
+      ],
+      "first_event_ns": 1795850131407151416,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 12
+      },
+      "last_event_ns": 1795850138068266043,
+      "phase_counts": {
+        "recovery": 12
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "5189c97e1d819c39d7ece0dd6a116cfd",
+      "start_utc": "2026-11-28T07:15:31.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:56.000000000Z",
+      "features": {
+        "bytes_requested_rate": 25.6,
+        "bytes_requested_sum": 256,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 12,
+        "exec_rate": 0.4,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 4,
+        "process_exit_count": 4,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 4,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 2,
+        "tcp_attempt_rate": 0.2,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 2,
+        "tcp_send_rate": 0.2,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          49597
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50122
+        ]
+      ],
+      "first_event_ns": 1795850088740880371,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 6,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850095450739951,
+      "phase_counts": {
+        "measurement": 6,
+        "recovery": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "8c5acf4d8c9d0a3f2dedb38b508031f7",
+      "start_utc": "2026-11-28T07:14:46.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:14:14.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44359
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          46588
+        ]
+      ],
+      "first_event_ns": 1795850027965508575,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 24,
+        "unknown": 6
+      },
+      "last_event_ns": 1795850052955228716,
+      "phase_counts": {
+        "measurement": 24,
+        "pre_attack": 6
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "53e24e00f7cf340c55699ee69d3234a6",
+      "start_utc": "2026-11-28T07:13:44.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:39.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40811
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          43146
+        ]
+      ],
+      "first_event_ns": 1795849991223454615,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795850016266785036,
+      "phase_counts": {
+        "pre_attack": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "71981141e6327b5ebf7b0c8b884fd246",
+      "start_utc": "2026-11-28T07:13:09.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:16:38.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          56333
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          58703
+        ]
+      ],
+      "first_event_ns": 1795850168338983573,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795850193565708175,
+      "phase_counts": {
+        "recovery": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "b91f9aba41d0f4f3912e94c30aa6b36e",
+      "start_utc": "2026-11-28T07:16:08.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:05.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 27,
+        "exec_rate": 0.26666666666666666,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 8,
+        "process_exit_count": 9,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          38180
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          40164
+        ]
+      ],
+      "first_event_ns": 1795849955150557402,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 27
+      },
+      "last_event_ns": 1795849979667512451,
+      "phase_counts": {
+        "pre_attack": 27
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "c009099fd604153398e9472e94031fe4",
+      "start_utc": "2026-11-28T07:12:35.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:16:35.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          56333
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          58703
+        ]
+      ],
+      "first_event_ns": 1795850168338983573,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795850193565708175,
+      "phase_counts": {
+        "recovery": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "522cd29382da440957ef74e74125a11e",
+      "start_utc": "2026-11-28T07:16:05.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:35.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40521
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          42696
+        ]
+      ],
+      "first_event_ns": 1795849985181930005,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795850010169780141,
+      "phase_counts": {
+        "pre_attack": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "06b80d196e502d6df65c5f4de6821b6d",
+      "start_utc": "2026-11-28T07:13:05.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:46.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          41693
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          43679
+        ]
+      ],
+      "first_event_ns": 1795849997424197380,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795850022465560872,
+      "phase_counts": {
+        "pre_attack": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "ff17ae8ab1d9db0ad251e1f9e5d762c6",
+      "start_utc": "2026-11-28T07:13:16.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:16:01.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          53065
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          55211
+        ]
+      ],
+      "first_event_ns": 1795850131407151416,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795850156687013243,
+      "phase_counts": {
+        "recovery": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "3df1319f0ca33198fe11c9353345ef57",
+      "start_utc": "2026-11-28T07:15:31.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:01.000000000Z",
+      "features": {
+        "bytes_requested_rate": 21.333333333333332,
+        "bytes_requested_sum": 640,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 30,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 10,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 10,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 5,
+        "tcp_attempt_rate": 0.16666666666666666,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 5,
+        "tcp_send_rate": 0.16666666666666666,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          38069
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          40164
+        ]
+      ],
+      "first_event_ns": 1795849954518265659,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 30
+      },
+      "last_event_ns": 1795849979667512451,
+      "phase_counts": {
+        "pre_attack": 30
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "0f050f5d7e1bafed8b674a83f7345414",
+      "start_utc": "2026-11-28T07:12:31.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:30.000000000Z",
+      "features": {
+        "bytes_requested_rate": 17.066666666666666,
+        "bytes_requested_sum": 512,
+        "distinct_destination_ips": 1,
+        "distinct_destination_ports": 1,
+        "distinct_destination_services": 1,
+        "distinct_exec_binaries": 2,
+        "event_count": 27,
+        "exec_rate": 0.3333333333333333,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 0,
+        "process_exec_count": 10,
+        "process_exit_count": 9,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 8,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 4,
+        "tcp_attempt_rate": 0.13333333333333333,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 4,
+        "tcp_send_rate": 0.13333333333333333,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          40521
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          42691
+        ]
+      ],
+      "first_event_ns": 1795849985181930005,
+      "independent_naive_replay_passed": true,
+      "label": "unknown",
+      "label_counts": {
+        "attack": 0,
+        "normal": 0,
+        "unknown": 27
+      },
+      "last_event_ns": 1795850009614745085,
+      "phase_counts": {
+        "pre_attack": 27
+      },
+      "pod_uid": "3b6200ff-47ed-4a55-916b-f8b533b71e0a",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "3b3d67531e158a205465ff7eac99fb08",
+      "start_utc": "2026-11-28T07:13:00.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:13:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 23996.2,
+        "bytes_requested_sum": 119981,
+        "distinct_destination_ips": 10,
+        "distinct_destination_ports": 17,
+        "distinct_destination_services": 6,
+        "distinct_exec_binaries": 0,
+        "event_count": 285,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 39,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 246,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 285,
+        "tcp_send_rate": 57.0,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44432
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44813
+        ]
+      ],
+      "first_event_ns": 1795850030000599394,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 285,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850034999715910,
+      "phase_counts": {
+        "measurement": 66,
+        "pre_attack": 219
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "010e8d861e23901de584a84b0ccd32e1",
+      "start_utc": "2026-11-28T07:13:50.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:13:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 23442.9,
+        "bytes_requested_sum": 234429,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 22,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 586,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 73,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 513,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 586,
+        "tcp_send_rate": 58.6,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          43995
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44813
+        ]
+      ],
+      "first_event_ns": 1795850025407240682,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 586,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850034999715910,
+      "phase_counts": {
+        "measurement": 66,
+        "pre_attack": 520
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "637e1d48e9caacfb3ecd93f2b5a96c6b",
+      "start_utc": "2026-11-28T07:13:45.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:13:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 26787.533333333333,
+        "bytes_requested_sum": 803626,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 30,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 1948,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 244,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 1704,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1948,
+        "tcp_send_rate": 64.93333333333334,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          42154
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          44813
+        ]
+      ],
+      "first_event_ns": 1795850005709879818,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 1948,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850034999715910,
+      "phase_counts": {
+        "measurement": 66,
+        "pre_attack": 1882
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "9de4dded5aa45860ecf7aca36bd746cf",
+      "start_utc": "2026-11-28T07:13:25.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:14:00.000000000Z",
+      "features": {
+        "bytes_requested_rate": 28101.9,
+        "bytes_requested_sum": 281019,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 21,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 633,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 86,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 547,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 633,
+        "tcp_send_rate": 63.3,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          44432
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          45301
+        ]
+      ],
+      "first_event_ns": 1795850030000599394,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 633,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850039778913288,
+      "phase_counts": {
+        "measurement": 414,
+        "pre_attack": 219
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "6d90fcb34c1c78460971974f6941eaaa",
+      "start_utc": "2026-11-28T07:13:50.000000000Z"
+    },
+    {
+      "config": "R5",
+      "end_utc": "2026-11-28T07:14:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 27366.2,
+        "bytes_requested_sum": 136831,
+        "distinct_destination_ips": 9,
+        "distinct_destination_ports": 15,
+        "distinct_destination_services": 6,
+        "distinct_exec_binaries": 0,
+        "event_count": 324,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 39,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 285,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 324,
+        "tcp_send_rate": 64.8,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          49673
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50086
+        ]
+      ],
+      "first_event_ns": 1795850090056158401,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 324,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850094900125582,
+      "phase_counts": {
+        "measurement": 269,
+        "recovery": 55
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "33d819f9737bfd65b41ecb24bc211739",
+      "start_utc": "2026-11-28T07:14:50.000000000Z"
+    },
+    {
+      "config": "R10",
+      "end_utc": "2026-11-28T07:14:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 20081.1,
+        "bytes_requested_sum": 200811,
+        "distinct_destination_ips": 10,
+        "distinct_destination_ports": 20,
+        "distinct_destination_services": 6,
+        "distinct_exec_binaries": 0,
+        "event_count": 479,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 58,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 421,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 479,
+        "tcp_send_rate": 47.9,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          49457
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50086
+        ]
+      ],
+      "first_event_ns": 1795850085602437552,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 479,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850094900125582,
+      "phase_counts": {
+        "measurement": 424,
+        "recovery": 55
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "a442d474b9e8da972da78263e820421e",
+      "start_utc": "2026-11-28T07:14:45.000000000Z"
+    },
+    {
+      "config": "R30",
+      "end_utc": "2026-11-28T07:14:55.000000000Z",
+      "features": {
+        "bytes_requested_rate": 26210.766666666666,
+        "bytes_requested_sum": 786323,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 29,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 1822,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 234,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 1588,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 1822,
+        "tcp_send_rate": 60.733333333333334,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          47584
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50086
+        ]
+      ],
+      "first_event_ns": 1795850065382035079,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 1822,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850094900125582,
+      "phase_counts": {
+        "measurement": 1767,
+        "recovery": 55
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "6096682ca7c37846dc5b76c6e62e56eb",
+      "start_utc": "2026-11-28T07:14:25.000000000Z"
+    },
+    {
+      "config": "T10",
+      "end_utc": "2026-11-28T07:15:00.000000000Z",
+      "features": {
+        "bytes_requested_rate": 22471.1,
+        "bytes_requested_sum": 224711,
+        "distinct_destination_ips": 11,
+        "distinct_destination_ports": 21,
+        "distinct_destination_services": 7,
+        "distinct_exec_binaries": 0,
+        "event_count": 541,
+        "exec_rate": 0.0,
+        "file_return_allowed_count": 0,
+        "file_return_denied_count": 0,
+        "network_tool_exec_count": 0,
+        "node_destination_count": 0,
+        "other_destination_count": 65,
+        "process_exec_count": 0,
+        "process_exit_count": 0,
+        "sensitive_file_permission_count": 0,
+        "service_destination_count": 476,
+        "shell_exec_count": 0,
+        "tcp_attempt_count": 0,
+        "tcp_attempt_rate": 0.0,
+        "tcp_send_bytes_missing_count": 0,
+        "tcp_send_count": 541,
+        "tcp_send_rate": 54.1,
+        "tcp_socket_missing_count": 0,
+        "unresolved_destination_count": 0
+      },
+      "first_and_last_raw_refs_only": [
+        [
+          "raw/lab-w1.ndjson",
+          49673
+        ],
+        [
+          "raw/lab-w1.ndjson",
+          50422
+        ]
+      ],
+      "first_event_ns": 1795850090056158401,
+      "independent_naive_replay_passed": true,
+      "label": "normal",
+      "label_counts": {
+        "attack": 0,
+        "normal": 541,
+        "unknown": 0
+      },
+      "last_event_ns": 1795850099848278201,
+      "phase_counts": {
+        "measurement": 269,
+        "recovery": 272
+      },
+      "pod_uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "sample_id": "3095b0d6e4900676580267cc123c67ad",
+      "start_utc": "2026-11-28T07:14:50.000000000Z"
+    }
+  ]
+}

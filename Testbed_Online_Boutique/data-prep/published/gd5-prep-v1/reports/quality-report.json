@@ -1,0 +1,37 @@
+{
+  "checked_rows": {
+    "R10": 111051,
+    "R30": 105383,
+    "R5": 107758,
+    "T10": 11116
+  },
+  "detector_trained": false,
+  "elapsed_seconds": 1011.489,
+  "events": {
+    "file_read_permission": 18,
+    "process_exec": 2936,
+    "process_exit": 3018,
+    "tcp_connect_attempt": 4501,
+    "tcp_send": 3074828
+  },
+  "feature_count": 25,
+  "fpr_scope": "Event-bearing eligible windows only; not all operating time",
+  "full_cohort": true,
+  "ground_truth_separate": true,
+  "idle_windows_materialized": false,
+  "labels": {
+    "attack": 6038,
+    "normal": 1274208,
+    "unknown": 1805055
+  },
+  "original_inputs_unchanged": true,
+  "original_member_hashes_verified": true,
+  "passed": true,
+  "raw_only_events": {},
+  "raw_only_requires_feature_gate": false,
+  "rss_peak_sampled_mib": 202.07,
+  "run_count": 24,
+  "scope": "Data preparation integrity; not detector performance",
+  "test_detector_scores_computed": false,
+  "thresholds_chosen": false
+}

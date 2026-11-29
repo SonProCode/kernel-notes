@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "558947c71a413623effe02c37f2265f3b616d2b0afba15497068895f375ca2f4",
+  "members": {
+    "labeled-windows.ndjson": "58847c128ad97713c7964ac6f96ffd4d55bcb3d1c741bd13f0a6401ebb368b04",
+    "normalized.ndjson": "180227e43198f05c217f80bc17e6c1c5ffa6ffa10d256652e09196f148e1e3cb",
+    "raw/lab-w1.ndjson": "352d9d365e5536e927d9fdeea6731feeb04c827ad8deb5f7c313f748778132c4",
+    "raw/lab-w1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/lab-w2.ndjson": "b3af6177fbf10f0b15db02c25ebba709992f11cb55d14067785547643d9aac5b",
+    "raw/lab-w2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/label.py": "ed59a91b0ea72a8ce9ad5befaefe205f378929b96762f22c535d4315321d8d90",
+    "source/runner.py": "1a9bd627c78b092d20c057a1747d2b640d8e733f36b2466456ec494f6ccd9c75",
+    "source/s4/locust_wrapper.py": "38d7a50a763d9ad6105f4ba027cc6aa9bf2855f0110771f63b511753af34e6f1",
+    "source/s4_support.py": "9705b602708ecc7f65077826e946f6d745cce329edd2da44bae58882603bbfd5",
+    "source/s4_verify.py": "721152a725e9e5732b7dc0fa50a3f7b1c71ebf2b068342468aa254be579abb2c",
+    "source/s5/client.py": "a86e28266edd9ba4931d3b5699763698b96a197a019012d40c01bd7783135d57",
+    "source/s5/fixture.py": "f4a32f9d516ceb887c547014c3ed081ee82022a689778274088ff1f2c8a6e808",
+    "source/s5/receiver.py": "b248544282716ebee5545c390fb101d57dce7c44dbf8d7b6d9c1ace3fc5c156d",
+    "source/s5_normalize.py": "2d3940f1dcd5a27a2f1017bc0f8117cb359b4b2bb49ac30a6b68cc2b7f76d744",
+    "source/s5_runner.py": "3a0d5c6614d245f23ff647228b331cad8601fbc26d0bcc5079eb68710d498db7",
+    "source/s5_verify.py": "76a199ac20ca414202af3f088c56355d8960fae727e80bf22412337c3d8b8f0f",
+    "source/telemetry/normalize.py": "420edb48cd1643c07c848223537e3b5cadbba61c90a1724fc25036e3abb483ac"
+  },
+  "timing": "computed during GD5 preparation, not historical collection"
+}

@@ -1,0 +1,20 @@
+{
+  "event_count": 3085301,
+  "input_checksums": "input-checksums.json",
+  "labels": {
+    "attack": 6038,
+    "normal": 1274208,
+    "unknown": 1805055
+  },
+  "pipeline_provenance": "pipeline-provenance.json",
+  "protocol_id": "gd5-prep-v1",
+  "quality_report": "reports/quality-report.json",
+  "run_count": 24,
+  "status": "prepared",
+  "window_counts": {
+    "R10": 111051,
+    "R30": 105383,
+    "R5": 107758,
+    "T10": 11116
+  }
+}
