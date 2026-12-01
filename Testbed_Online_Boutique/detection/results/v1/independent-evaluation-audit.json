@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "unit_tests": 7,
+  "checks": {
+    "test_events": {
+      "total": 522924,
+      "tn": 427474,
+      "unknown": 93447,
+      "unknown_alerts": 5,
+      "fn": 1982,
+      "tp": 21
+    },
+    "test_windows": {
+      "total": 36053,
+      "tn": 31035,
+      "unknown": 4755,
+      "unknown_alerts": 177,
+      "fn": 101,
+      "tp": 162
+    },
+    "auxiliary_events": {
+      "total": 5955,
+      "tn": 5930,
+      "unknown": 24,
+      "unknown_alerts": 0,
+      "fp": 1
+    },
+    "auxiliary_windows": {
+      "total": 395,
+      "tn": 379,
+      "unknown": 16,
+      "unknown_alerts": 0
+    }
+  },
+  "locked_sha256": "51a8f71e814182d267548f5201d6fbb7acfddc8d68dc2c5fca064050d0919b3f",
+  "scope": "Recompute metrics from persisted alerts/GT and replay frozen window thresholds; no retuning"
+}

@@ -1,0 +1,269 @@
+{
+  "latency": "Offline event-time offset only; live ingestion and alert latency not measured",
+  "overall": {
+    "f1": 0.020750988142292492,
+    "fn": 1982,
+    "fp": 0,
+    "fpr": 0.0,
+    "precision": 1.0,
+    "recall": 0.010484273589615577,
+    "tn": 427474,
+    "total": 522924,
+    "tp": 21,
+    "unknown": 93447,
+    "unknown_alerts": 5
+  },
+  "per_rule": {
+    "declared_service_edge": {
+      "f1": 0.0,
+      "fn": 2003,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 427474,
+      "total": 522924,
+      "tp": 0,
+      "unknown": 93447,
+      "unknown_alerts": 0
+    },
+    "network_tool_exec": {
+      "f1": 0.011910669975186104,
+      "fn": 1991,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.005991013479780329,
+      "tn": 427474,
+      "total": 522924,
+      "tp": 12,
+      "unknown": 93447,
+      "unknown_alerts": 0
+    },
+    "sensitive_file_permission": {
+      "f1": 0.005973120955699353,
+      "fn": 1997,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.0029955067398901645,
+      "tn": 427474,
+      "total": 522924,
+      "tp": 6,
+      "unknown": 93447,
+      "unknown_alerts": 0
+    },
+    "shell_exec": {
+      "f1": 0.0029910269192422734,
+      "fn": 2000,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.0014977533699450823,
+      "tn": 427474,
+      "total": 522924,
+      "tp": 3,
+      "unknown": 93447,
+      "unknown_alerts": 0
+    },
+    "unseen_exec_binary": {
+      "f1": 0.014866204162537165,
+      "fn": 1988,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.0074887668497254116,
+      "tn": 427474,
+      "total": 522924,
+      "tp": 15,
+      "unknown": 93447,
+      "unknown_alerts": 5
+    }
+  },
+  "runs": [
+    {
+      "attack_run_detected": false,
+      "event_time_offset_seconds": null,
+      "family": "S1",
+      "metrics": {
+        "f1": 0.0,
+        "fn": 22,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 37587,
+        "total": 39688,
+        "tp": 0,
+        "unknown": 2079,
+        "unknown_alerts": 0
+      },
+      "rules": {},
+      "run_id": "s1-20261128T062636Z-3204135",
+      "unknown_role_service_events_abstained": 688,
+      "variant": "action"
+    },
+    {
+      "attack_run_detected": null,
+      "event_time_offset_seconds": null,
+      "family": "S4",
+      "metrics": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": null,
+        "tn": 56089,
+        "total": 56323,
+        "tp": 0,
+        "unknown": 234,
+        "unknown_alerts": 0
+      },
+      "rules": {},
+      "run_id": "s0-s4-control-20261128T063827Z-3224548",
+      "unknown_role_service_events_abstained": 1075,
+      "variant": "control"
+    },
+    {
+      "attack_run_detected": false,
+      "event_time_offset_seconds": null,
+      "family": "S4",
+      "metrics": {
+        "f1": 0.0,
+        "fn": 1728,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 36108,
+        "total": 95631,
+        "tp": 0,
+        "unknown": 57795,
+        "unknown_alerts": 1
+      },
+      "rules": {
+        "unseen_exec_binary": 1
+      },
+      "run_id": "s4-20261128T065136Z-3252515",
+      "unknown_role_service_events_abstained": 2714,
+      "variant": "action"
+    },
+    {
+      "attack_run_detected": null,
+      "event_time_offset_seconds": null,
+      "family": "S5",
+      "metrics": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": null,
+        "tn": 47325,
+        "total": 47559,
+        "tp": 0,
+        "unknown": 234,
+        "unknown_alerts": 0
+      },
+      "rules": {},
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "unknown_role_service_events_abstained": 919,
+      "variant": "control"
+    },
+    {
+      "attack_run_detected": false,
+      "event_time_offset_seconds": null,
+      "family": "S5",
+      "metrics": {
+        "f1": 0.0,
+        "fn": 180,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 37078,
+        "total": 47410,
+        "tp": 0,
+        "unknown": 10152,
+        "unknown_alerts": 1
+      },
+      "rules": {
+        "unseen_exec_binary": 1
+      },
+      "run_id": "s5-20261128T071737Z-3307619",
+      "unknown_role_service_events_abstained": 917,
+      "variant": "action"
+    },
+    {
+      "attack_run_detected": false,
+      "event_time_offset_seconds": null,
+      "family": "S2",
+      "metrics": {
+        "f1": 0.0,
+        "fn": 34,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 37257,
+        "total": 46691,
+        "tp": 0,
+        "unknown": 9400,
+        "unknown_alerts": 0
+      },
+      "rules": {},
+      "run_id": "s2-20261128T073020Z-3334713",
+      "unknown_role_service_events_abstained": 867,
+      "variant": "action"
+    },
+    {
+      "attack_run_detected": true,
+      "event_time_offset_seconds": 0.0,
+      "family": "S3",
+      "metrics": {
+        "f1": 0.7,
+        "fn": 18,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 0.5384615384615384,
+        "tn": 35596,
+        "total": 49188,
+        "tp": 21,
+        "unknown": 13553,
+        "unknown_alerts": 3
+      },
+      "rules": {
+        "network_tool_exec": 12,
+        "sensitive_file_permission": 6,
+        "shell_exec": 3,
+        "unseen_exec_binary": 18
+      },
+      "run_id": "s3-20261128T074305Z-3356835",
+      "unknown_role_service_events_abstained": 867,
+      "variant": "action"
+    },
+    {
+      "attack_run_detected": null,
+      "event_time_offset_seconds": null,
+      "family": "S0",
+      "metrics": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": null,
+        "tn": 140434,
+        "total": 140434,
+        "tp": 0
+      },
+      "rules": {},
+      "run_id": "s0-20261128T075615Z-3379497",
+      "unknown_role_service_events_abstained": 2433,
+      "variant": "action"
+    }
+  ],
+  "unit": "kernel event; no alert deduplication"
+}

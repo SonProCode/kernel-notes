@@ -1,0 +1,445 @@
+{
+  "allowed_edges": [
+    [
+      "cartservice",
+      "redis-cart"
+    ],
+    [
+      "checkoutservice",
+      "cartservice"
+    ],
+    [
+      "checkoutservice",
+      "currencyservice"
+    ],
+    [
+      "checkoutservice",
+      "emailservice"
+    ],
+    [
+      "checkoutservice",
+      "paymentservice"
+    ],
+    [
+      "checkoutservice",
+      "productcatalogservice"
+    ],
+    [
+      "checkoutservice",
+      "shippingservice"
+    ],
+    [
+      "frontend",
+      "adservice"
+    ],
+    [
+      "frontend",
+      "cartservice"
+    ],
+    [
+      "frontend",
+      "checkoutservice"
+    ],
+    [
+      "frontend",
+      "currencyservice"
+    ],
+    [
+      "frontend",
+      "productcatalogservice"
+    ],
+    [
+      "frontend",
+      "recommendationservice"
+    ],
+    [
+      "frontend",
+      "shippingservice"
+    ],
+    [
+      "loadgenerator",
+      "frontend"
+    ],
+    [
+      "recommendationservice",
+      "productcatalogservice"
+    ]
+  ],
+  "candidates": [
+    {
+      "candidate_id": "T10-p99-x1",
+      "config": "T10",
+      "multiplier": 1.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 32179.675999999992,
+        "distinct_destination_ports": 21.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 74.05599999999998
+      }
+    },
+    {
+      "candidate_id": "T10-p99-x2",
+      "config": "T10",
+      "multiplier": 2.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 64359.351999999984,
+        "distinct_destination_ports": 42.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 148.11199999999997
+      }
+    },
+    {
+      "candidate_id": "T10-p99-x4",
+      "config": "T10",
+      "multiplier": 4.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 128718.70399999997,
+        "distinct_destination_ports": 84.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 296.22399999999993
+      }
+    },
+    {
+      "candidate_id": "T10-max-x1",
+      "config": "T10",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 42330.5,
+        "distinct_destination_ports": 22.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 93.2
+      }
+    },
+    {
+      "candidate_id": "T10-max-x2",
+      "config": "T10",
+      "multiplier": 2.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 84661.0,
+        "distinct_destination_ports": 44.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 186.4
+      }
+    },
+    {
+      "candidate_id": "T10-max-x4",
+      "config": "T10",
+      "multiplier": 4.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 169322.0,
+        "distinct_destination_ports": 88.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 372.8
+      }
+    },
+    {
+      "candidate_id": "R5-p99-x1",
+      "config": "R5",
+      "multiplier": 1.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 36045.542,
+        "distinct_destination_ports": 17.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 82.8
+      }
+    },
+    {
+      "candidate_id": "R5-p99-x2",
+      "config": "R5",
+      "multiplier": 2.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 72091.084,
+        "distinct_destination_ports": 34.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 165.6
+      }
+    },
+    {
+      "candidate_id": "R5-p99-x4",
+      "config": "R5",
+      "multiplier": 4.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 144182.168,
+        "distinct_destination_ports": 68.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 331.2
+      }
+    },
+    {
+      "candidate_id": "R5-max-x1",
+      "config": "R5",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 63756.8,
+        "distinct_destination_ports": 21.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 139.0
+      }
+    },
+    {
+      "candidate_id": "R5-max-x2",
+      "config": "R5",
+      "multiplier": 2.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 127513.6,
+        "distinct_destination_ports": 42.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 278.0
+      }
+    },
+    {
+      "candidate_id": "R5-max-x4",
+      "config": "R5",
+      "multiplier": 4.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 255027.2,
+        "distinct_destination_ports": 84.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 556.0
+      }
+    },
+    {
+      "candidate_id": "R10-p99-x1",
+      "config": "R10",
+      "multiplier": 1.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 32594.619000000002,
+        "distinct_destination_ports": 21.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 74.94300000000004
+      }
+    },
+    {
+      "candidate_id": "R10-p99-x2",
+      "config": "R10",
+      "multiplier": 2.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 65189.238000000005,
+        "distinct_destination_ports": 42.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 149.88600000000008
+      }
+    },
+    {
+      "candidate_id": "R10-p99-x4",
+      "config": "R10",
+      "multiplier": 4.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 130378.47600000001,
+        "distinct_destination_ports": 84.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 299.77200000000016
+      }
+    },
+    {
+      "candidate_id": "R10-max-x1",
+      "config": "R10",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 47578.8,
+        "distinct_destination_ports": 22.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 103.9
+      }
+    },
+    {
+      "candidate_id": "R10-max-x2",
+      "config": "R10",
+      "multiplier": 2.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 95157.6,
+        "distinct_destination_ports": 44.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 207.8
+      }
+    },
+    {
+      "candidate_id": "R10-max-x4",
+      "config": "R10",
+      "multiplier": 4.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 190315.2,
+        "distinct_destination_ports": 88.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 415.6
+      }
+    },
+    {
+      "candidate_id": "R30-p99-x1",
+      "config": "R30",
+      "multiplier": 1.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 29793.129999999997,
+        "distinct_destination_ports": 30.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 69.30099999999996
+      }
+    },
+    {
+      "candidate_id": "R30-p99-x2",
+      "config": "R30",
+      "multiplier": 2.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 59586.259999999995,
+        "distinct_destination_ports": 60.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 138.60199999999992
+      }
+    },
+    {
+      "candidate_id": "R30-p99-x4",
+      "config": "R30",
+      "multiplier": 4.0,
+      "statistic": "p99",
+      "thresholds": {
+        "bytes_requested_rate": 119172.51999999999,
+        "distinct_destination_ports": 120.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 277.20399999999984
+      }
+    },
+    {
+      "candidate_id": "R30-max-x1",
+      "config": "R30",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 36259.0,
+        "distinct_destination_ports": 30.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 82.93333333333334
+      }
+    },
+    {
+      "candidate_id": "R30-max-x2",
+      "config": "R30",
+      "multiplier": 2.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 72518.0,
+        "distinct_destination_ports": 60.0,
+        "tcp_attempt_rate": 2.0,
+        "tcp_send_rate": 165.86666666666667
+      }
+    },
+    {
+      "candidate_id": "R30-max-x4",
+      "config": "R30",
+      "multiplier": 4.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 145036.0,
+        "distinct_destination_ports": 120.0,
+        "tcp_attempt_rate": 4.0,
+        "tcp_send_rate": 331.73333333333335
+      }
+    }
+  ],
+  "code": {
+    "detect.py": "ffa6da0df60d2f9760a5ec80bd2c75435843227a933cedbbc800e42125d3a036",
+    "protocol.json": "4c8322cff31748a0fd19f7ee12f27ad152db22e215024b53e9c09603e28a7864"
+  },
+  "dataset_manifest_sha256": "a8f3685b7205ae8107617cbefb57b85b36cebfa3a55d6c074b473b422abacb08",
+  "input_hashes": {
+    "canonical/s0-20261125T190326Z-2620476.ndjson.gz": "6a369adbb96b4ef672c435e4c5d0b63445a38737f218af5fd3338bb227d64053",
+    "canonical/s0-s4-control-20261125T182317Z-2540872.ndjson.gz": "f3b931b1479a0fafb5e179229a033dfb3e97483b536bfa073eea25c97a373ca5",
+    "canonical/s0-s5-control-20261128T035230Z-2912483.ndjson.gz": "8495e0e9a2a4180ddeb6966527a953be2440a038cd2343fcc7a3cf4221da4b30",
+    "canonical/s1-20261125T181115Z-2520089.ndjson.gz": "e96bb43212601f8f3543c3f606f54dd402d9868690ea9226ab9f3bbea5ae1058",
+    "canonical/s2-20261125T185037Z-2598301.ndjson.gz": "fd31408df162bb531e8ea84029f5a991f52fd973bfc70d102a9084c31a1a07fc",
+    "canonical/s3-20261128T041858Z-2966962.ndjson.gz": "6dd4bfe4c72ed7fae8792656da93e32c853c7c1cc6caf50930129b2f1fc7ae65",
+    "canonical/s4-20261125T183702Z-2569785.ndjson.gz": "e146a4bc77aada4d8b6ff746608b7cd07e258182cc17e888d4ce6ba3ba1cf7c6",
+    "canonical/s5-20261128T040558Z-2939902.ndjson.gz": "8ef8f900dcbfecc244ad2370824976021e241b8163839401d688d2bce03ef57f",
+    "ground-truth/events/s0-20261125T190326Z-2620476.ndjson.gz": "6964b4e3f7dcad03114f7e46b77e0b97a1dd03f644e5412857c923bec6428af8",
+    "ground-truth/events/s0-s4-control-20261125T182317Z-2540872.ndjson.gz": "6c551d2013f5fefea0cca21fe45e58dc6cd2f45edfe2ad54a20f8f0f6eaa1e59",
+    "ground-truth/events/s0-s5-control-20261128T035230Z-2912483.ndjson.gz": "3d612d707140bfdd7bac92ff987c21e22e41f17ba2c6df4af42ceab8f5857b69",
+    "ground-truth/events/s1-20261125T181115Z-2520089.ndjson.gz": "4b115262a70b832198e3d664cc6bcab1deb64534501501ae0f816c938f1746a0",
+    "ground-truth/events/s2-20261125T185037Z-2598301.ndjson.gz": "790676c280c510a89ed2626ef51203ca0c36b429185ba30e746bdf4f92039ac7",
+    "ground-truth/events/s3-20261128T041858Z-2966962.ndjson.gz": "b8bec7be35b8c8aaf6064bc3a0c3a9013c222477191633c1cb615d0f216f0a5d",
+    "ground-truth/events/s4-20261125T183702Z-2569785.ndjson.gz": "c75847fc5ef36c2c70e009e41d7fd565265c4e6049083d9605bd4b124f99ded5",
+    "ground-truth/events/s5-20261128T040558Z-2939902.ndjson.gz": "d813eed26da13ee6d0f5dda7d29c70eedc16b4b54de737d1930a7fec73f66151"
+  },
+  "note": "Observed exec baseline is incomplete for processes already running before capture; not PROCATCH reproduction",
+  "observed_train_exec_binaries": [
+    "/proc/self/fd/6",
+    "/usr/local/bin/python3"
+  ],
+  "protocol": {
+    "auxiliary": "known-admin only after lock; never fit/select from it",
+    "comparison": "value > max(train statistic, 1.0) * multiplier; OR over four features",
+    "configs": [
+      "T10",
+      "R5",
+      "R10",
+      "R30"
+    ],
+    "dataset": "gd5-prep-v1",
+    "event_rules": [
+      "shell_exec",
+      "network_tool_exec",
+      "unseen_exec_binary",
+      "sensitive_file_permission",
+      "declared_service_edge"
+    ],
+    "features": [
+      "tcp_attempt_rate",
+      "tcp_send_rate",
+      "bytes_requested_rate",
+      "distinct_destination_ports"
+    ],
+    "holdout": "one evaluation after lock; no retuning against test",
+    "if_budget_unmet": "choose lowest FPR; label budget unmet, never claim success",
+    "limitations": [
+      "No API-level authorization from TCP alone",
+      "Metadata cannot establish whether a transferred payload is secret",
+      "Three repeated runs per family; overlapping windows are dependent",
+      "Offline timestamps do not measure live ingestion or alert latency"
+    ],
+    "multipliers": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "protocol_id": "gd5-rule-baseline-v1",
+    "scope": "Offline rule baseline; no enforcement and no cluster changes",
+    "selection": "within FPR budget maximize fraction of attack runs with an attack-labelled alarm; then minimize normal-window FPR, then event-time offset, then prefer fewer updates, then candidate ID",
+    "split_policy": "fit train-normal; choose validation; lock configuration before test",
+    "statistics": [
+      "p99",
+      "max"
+    ],
+    "unknown": "exclude from binary confusion matrix; retain and count alarms",
+    "unknown_source_role": "abstain from declared-edge rule; never infer unauthorized from Pod name or missing role",
+    "validation_normal_window_fpr_budget": 0.01
+  },
+  "train_run_ids": [
+    "s0-20261125T190326Z-2620476",
+    "s0-s4-control-20261125T182317Z-2540872",
+    "s0-s5-control-20261128T035230Z-2912483",
+    "s1-20261125T181115Z-2520089",
+    "s2-20261125T185037Z-2598301",
+    "s3-20261128T041858Z-2966962",
+    "s4-20261125T183702Z-2569785",
+    "s5-20261128T040558Z-2939902"
+  ],
+  "train_statistics_sha256": "7f1340225e69c7b4b02b15cec215a53d5ceedcdc11a46b0bd1dc3fb8aa58e650"
+}

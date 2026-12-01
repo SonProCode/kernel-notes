@@ -1,0 +1,52 @@
+{
+  "attack_run_detection_fraction": null,
+  "candidate": {
+    "candidate_id": "R5-max-x1",
+    "config": "R5",
+    "multiplier": 1.0,
+    "statistic": "max",
+    "thresholds": {
+      "bytes_requested_rate": 63756.8,
+      "distinct_destination_ports": 21.0,
+      "tcp_attempt_rate": 1.0,
+      "tcp_send_rate": 139.0
+    }
+  },
+  "mean_detected_event_time_offset_seconds": null,
+  "overall": {
+    "f1": null,
+    "fn": 0,
+    "fp": 0,
+    "fpr": 0.0,
+    "precision": null,
+    "recall": null,
+    "tn": 379,
+    "total": 395,
+    "tp": 0,
+    "unknown": 16,
+    "unknown_alerts": 0
+  },
+  "runs": [
+    {
+      "attack_run_detected": null,
+      "event_time_offset_seconds": null,
+      "family": "S0-admin-known",
+      "metrics": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": null,
+        "recall": null,
+        "tn": 379,
+        "total": 395,
+        "tp": 0,
+        "unknown": 16,
+        "unknown_alerts": 0
+      },
+      "run_id": "s0-s5-control-20261125T115338Z-2022595",
+      "variant": "known_authorized_admin"
+    }
+  ],
+  "unit": "event-bearing Pod windows; overlapping rows are dependent; no population FPR or live latency claim"
+}

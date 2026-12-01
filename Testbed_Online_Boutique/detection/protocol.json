@@ -1,0 +1,20 @@
+{
+  "protocol_id": "gd5-rule-baseline-v1",
+  "scope": "Offline rule baseline; no enforcement and no cluster changes",
+  "dataset": "gd5-prep-v1",
+  "split_policy": "fit train-normal; choose validation; lock configuration before test",
+  "features": ["tcp_attempt_rate", "tcp_send_rate", "bytes_requested_rate", "distinct_destination_ports"],
+  "configs": ["T10", "R5", "R10", "R30"],
+  "statistics": ["p99", "max"],
+  "multipliers": [1.0, 2.0, 4.0],
+  "comparison": "value > max(train statistic, 1.0) * multiplier; OR over four features",
+  "validation_normal_window_fpr_budget": 0.01,
+  "selection": "within FPR budget maximize fraction of attack runs with an attack-labelled alarm; then minimize normal-window FPR, then event-time offset, then prefer fewer updates, then candidate ID",
+  "if_budget_unmet": "choose lowest FPR; label budget unmet, never claim success",
+  "unknown": "exclude from binary confusion matrix; retain and count alarms",
+  "event_rules": ["shell_exec", "network_tool_exec", "unseen_exec_binary", "sensitive_file_permission", "declared_service_edge"],
+  "unknown_source_role": "abstain from declared-edge rule; never infer unauthorized from Pod name or missing role",
+  "auxiliary": "known-admin only after lock; never fit/select from it",
+  "holdout": "one evaluation after lock; no retuning against test",
+  "limitations": ["No API-level authorization from TCP alone", "Metadata cannot establish whether a transferred payload is secret", "Three repeated runs per family; overlapping windows are dependent", "Offline timestamps do not measure live ingestion or alert latency"]
+}

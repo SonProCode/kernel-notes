@@ -1,0 +1,111 @@
+{
+  "latency": "Offline event-time offset only; live ingestion and alert latency not measured",
+  "overall": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 1,
+    "fpr": 0.0001686056314280897,
+    "precision": 0.0,
+    "recall": null,
+    "tn": 5930,
+    "total": 5955,
+    "tp": 0,
+    "unknown": 24,
+    "unknown_alerts": 0
+  },
+  "per_rule": {
+    "declared_service_edge": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 5931,
+      "total": 5955,
+      "tp": 0,
+      "unknown": 24,
+      "unknown_alerts": 0
+    },
+    "network_tool_exec": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 5931,
+      "total": 5955,
+      "tp": 0,
+      "unknown": 24,
+      "unknown_alerts": 0
+    },
+    "sensitive_file_permission": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 5931,
+      "total": 5955,
+      "tp": 0,
+      "unknown": 24,
+      "unknown_alerts": 0
+    },
+    "shell_exec": {
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 1,
+      "fpr": 0.0001686056314280897,
+      "precision": 0.0,
+      "recall": null,
+      "tn": 5930,
+      "total": 5955,
+      "tp": 0,
+      "unknown": 24,
+      "unknown_alerts": 0
+    },
+    "unseen_exec_binary": {
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 1,
+      "fpr": 0.0001686056314280897,
+      "precision": 0.0,
+      "recall": null,
+      "tn": 5930,
+      "total": 5955,
+      "tp": 0,
+      "unknown": 24,
+      "unknown_alerts": 0
+    }
+  },
+  "runs": [
+    {
+      "attack_run_detected": null,
+      "event_time_offset_seconds": null,
+      "family": "S0-admin-known",
+      "metrics": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 1,
+        "fpr": 0.0001686056314280897,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 5930,
+        "total": 5955,
+        "tp": 0,
+        "unknown": 24,
+        "unknown_alerts": 0
+      },
+      "rules": {
+        "shell_exec": 1,
+        "unseen_exec_binary": 1
+      },
+      "run_id": "s0-s5-control-20261125T115338Z-2022595",
+      "unknown_role_service_events_abstained": 121,
+      "variant": "known_authorized_admin"
+    }
+  ],
+  "unit": "kernel event; no alert deduplication"
+}

@@ -244,3 +244,5 @@ So tái lập bằng nội dung canonical, ground truth và Parquet cùng code/c
 - [Mã chuẩn bị](prepare.py), [kiểm thử](test_prepare.py), [trình xem mẫu](tools/inspect_sample.py).
 
 Sau khi nghiệm thu dataset mới xây luật theo sự kiện và luật thống kê. Sau đó dùng train/validation chọn cấu hình và ngưỡng, rồi mới đánh giá detector trên test. Cửa sổ 10 giây hiện là một ứng viên để đối chiếu, chưa được gọi là tối ưu.
+
+Baseline detector v1 đã được xây và chấm test với cấu hình khóa trước khi chấm; xem [hướng dẫn và phạm vi detector](../detection/README.md). Dataset chuẩn bị v1 được giữ nguyên, kết quả detector nằm ở thư mục riêng.

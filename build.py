@@ -36,6 +36,7 @@ ARTICLES = [
     ("25-do-lap-s0-s5", "Kết quả đo lặp S0–S5", "24 case qua hậu kiểm, sáu cặp đối chứng và hướng dẫn đọc dữ liệu, latency, nhãn.", "GĐ4 · Đo lặp", "chart"),
     ("26-gd5-chuan-bi-du-lieu", "GĐ5 · Từ log đến dữ liệu detector", "Giữ từng sự kiện, tạo lịch sử 5/10/30 giây, tách nhãn và tự kiểm lại một mẫu.", "GĐ5 · Dữ liệu", "pulse"),
     ("27-nghien-cuu-cua-so", "Chọn cửa sổ dựa trên nghiên cứu", "Đọc GATAKU, ReplicaWatcher và PROCATCH để phân biệt lịch sử thống kê với thời điểm phát hiện.", "R23 · R24 · Nghiên cứu", "scope"),
+    ("28-gd5-luat-phat-hien", "GĐ5 · Luật phát hiện và kết quả đầu tiên", "Khóa ngưỡng trước test, đọc cảnh báo, phần phát hiện được và các lượt bỏ sót/báo nhầm.", "GĐ5 · Detector", "shield"),
 ]
 WEEKS = [
     (0, 3, "Nền tảng bảo mật", "Hiểu hệ thống, danh tính và đường đi của một cuộc tấn công."),
@@ -90,6 +91,7 @@ def layout(title, body, meta="Học bảo mật Kubernetes và eBPF từ đầu 
 </div></header><main id="main">{body}</main><footer class="shell footer"><a class="logo" href="./">{icon("layers")} Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>"""
 
 LAB_SOURCES = {
+    "28-gd5-luat-phat-hien": "Testbed_Online_Boutique/detection/README.md",
     "26-gd5-chuan-bi-du-lieu": "Testbed_Online_Boutique/data-prep/README.md",
     "27-nghien-cuu-cua-so": "plans/research/GD5-WINDOW-LITERATURE.md",
     "25-do-lap-s0-s5": "Testbed_Online_Boutique/experiments/REPEATS.md",
@@ -112,6 +114,8 @@ def read(slug):
         return (CONTENT/f"{slug}.md").read_text(encoding="utf-8-sig")
     source = LAB_SOURCES[slug]
     text = (ROOT/source).read_text(encoding="utf-8-sig")
+    if slug == "28-gd5-luat-phat-hien":
+        text += "\n\n" + (ROOT/"Testbed_Online_Boutique/detection/RESULTS.md").read_text(encoding="utf-8").replace("# Kết quả", "## Kết quả", 1)
     if slug == "26-gd5-chuan-bi-du-lieu":
         text += "\n\n" + (ROOT/"Testbed_Online_Boutique/data-prep/RESULTS.md").read_text(encoding="utf-8").replace("# Kết quả", "## Kết quả", 1)
     if slug == "25-do-lap-s0-s5":

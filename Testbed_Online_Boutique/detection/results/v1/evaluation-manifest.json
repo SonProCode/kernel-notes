@@ -1,0 +1,54 @@
+{
+  "code": {
+    "detect.py": "ffa6da0df60d2f9760a5ec80bd2c75435843227a933cedbbc800e42125d3a036",
+    "protocol.json": "4c8322cff31748a0fd19f7ee12f27ad152db22e215024b53e9c09603e28a7864"
+  },
+  "limitations": [
+    "No API-level authorization from TCP alone",
+    "Metadata cannot establish whether a transferred payload is secret",
+    "Three repeated runs per family; overlapping windows are dependent",
+    "Offline timestamps do not measure live ingestion or alert latency"
+  ],
+  "live_deployed": false,
+  "locked_sha256": "51a8f71e814182d267548f5201d6fbb7acfddc8d68dc2c5fca064050d0919b3f",
+  "scores": {
+    "event": {
+      "f1": 0.020750988142292492,
+      "fn": 1982,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.010484273589615577,
+      "tn": 427474,
+      "total": 522924,
+      "tp": 21,
+      "unknown": 93447,
+      "unknown_alerts": 5
+    },
+    "window": {
+      "f1": 0.7623529411764706,
+      "fn": 101,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.6159695817490495,
+      "tn": 31035,
+      "total": 36053,
+      "tp": 162,
+      "unknown": 4755,
+      "unknown_alerts": 177
+    }
+  },
+  "status": "evaluated_once_with_locked_configuration",
+  "test_runs": [
+    "s1-20261128T062636Z-3204135",
+    "s0-s4-control-20261128T063827Z-3224548",
+    "s4-20261128T065136Z-3252515",
+    "s0-s5-control-20261128T070454Z-3280659",
+    "s5-20261128T071737Z-3307619",
+    "s2-20261128T073020Z-3334713",
+    "s3-20261128T074305Z-3356835",
+    "s0-20261128T075615Z-3379497"
+  ],
+  "test_tuned": false
+}

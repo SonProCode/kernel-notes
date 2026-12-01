@@ -1,0 +1,9 @@
+{
+  "core_code": {
+    "detect.py": "ffa6da0df60d2f9760a5ec80bd2c75435843227a933cedbbc800e42125d3a036",
+    "protocol.json": "4c8322cff31748a0fd19f7ee12f27ad152db22e215024b53e9c09603e28a7864"
+  },
+  "dataset_checksums_sha256": "1e8bd2a68743451eabafbe3a3baae7bc070be12d09d7f29af6b84bb0c1c3f2a5",
+  "dataset_manifest_sha256": "a8f3685b7205ae8107617cbefb57b85b36cebfa3a55d6c074b473b422abacb08",
+  "entrypoint_sha256": "c18eddbf45b739ec5ebcd29ecc9b60c3cc359ffd31fe8926940eede3a67f1f0c"
+}

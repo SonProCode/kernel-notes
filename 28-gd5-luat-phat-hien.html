@@ -1,0 +1,301 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GĐ5 · Luật phát hiện và kết quả đầu tiên · Kernel Notes</title><meta name="description" content="Khóa ngưỡng trước test, đọc cảnh báo, phần phát hiện được và các lượt bỏ sót/báo nhầm.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell bar">
+<a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
+<nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
+<a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 27 · LAB THỰC TẾ · GĐ5 · Detector · 12 PHÚT ĐỌC</div>
+<h1>GĐ5 · Luật phát hiện và kết quả đầu tiên</h1><p>Khóa ngưỡng trước test, đọc cảnh báo, phần phát hiện được và các lượt bỏ sót/báo nhầm.</p></header>
+<div class="shell reading"><article class="prose"><p>Bộ này <strong>phân tích offline dữ liệu lab đã hậu kiểm</strong>. Không cài thêm phần mềm trên VM, không tự chặn kết nối, không deploy detector live và không huấn luyện GNN/ML. Mục tiêu là có baseline đơn giản, tái lập được để biết tín hiệu nào đang hữu ích và tín hiệu nào còn thiếu.</p>
+<h2 id="1-hai-nhanh-cung-muc-dich-nhung-don-vi-khac-nhau">1. Hai nhánh cùng mục đích nhưng đơn vị khác nhau</h2>
+<h3 id="luat-theo-su-kien">Luật theo sự kiện</h3>
+<p>Mỗi sự kiện được đưa qua năm luật cố định:</p>
+<table>
+<thead>
+<tr>
+<th>Luật</th>
+<th>Điều kiện quan sát</th>
+<th>Ý nghĩa/giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shell_exec</td>
+<td>process_exec có basename shell trong danh mục</td>
+<td>Shell đáng kiểm tra, có thể là quản trị hợp lệ</td>
+</tr>
+<tr>
+<td>network_tool_exec</td>
+<td>exec curl/wget/nmap/nc…</td>
+<td>Công cụ mạng có thể hợp lệ; không tự chứng minh tấn công</td>
+</tr>
+<tr>
+<td>unseen_exec_binary</td>
+<td>binary chưa có trong các exec normal của train</td>
+<td>Baseline quan sát có thể thiếu ứng dụng đã chạy trước capture; không phải tái lập đầy đủ PROCATCH</td>
+</tr>
+<tr>
+<td>sensitive_file_permission</td>
+<td>hook file_permission có đường dẫn đã theo dõi</td>
+<td>Quan sát permission, không chứng minh đã đọc nội dung hay đánh cắp token</td>
+</tr>
+<tr>
+<td>declared_service_edge</td>
+<td>biết vai trò nguồn và Service đích, cạnh ngoài ma trận khai báo</td>
+<td>Nguồn chưa biết vai trò thì abstain; không kết luận Pod mới/không map được là attacker</td>
+</tr>
+</tbody>
+</table>
+<p>Danh mục shell/công cụ và ma trận giao tiếp là prior cố định. Danh sách binary chỉ học từ exec mang nhãn normal của <strong>train</strong>, trong pha đánh giá hợp lệ. Không đưa tên actor, scenario, receipt hoặc nhãn vào hàm dự đoán.</p>
+<p>Ví dụ: biết nguồn là frontend và đích paymentservice, ma trận chỉ cho checkoutservice gọi payment, thì luật cạnh phát cảnh báo lệch ma trận. Nếu nguồn chưa xác định được vai trò thì ghi số sự kiện thiếu ngữ cảnh, không giả làm frontend để tạo kết quả tốt hơn. Từ TCP cũng không biết chắc đang gọi phương thức Charge.</p>
+<h3 id="luat-thong-ke-theo-cua-so">Luật thống kê theo cửa sổ</h3>
+<p>Nhánh này dùng bốn cột trong 25 feature đã chuẩn bị: tcp_attempt_rate, tcp_send_rate, bytes_requested_rate và distinct_destination_ports. Không đưa nguyên bảng Parquet vào detector; metadata chỉ dùng ghép kết quả.</p>
+<p>Mỗi feature có threshold từ p99 hoặc max của train-normal, nhân với 1/2/4. Công thức cố định trước khi chấm validation: <code>threshold = max(statistic, 1) * multiplier</code>; cảnh báo nếu <strong>lớn hơn</strong>, không phải lớn hơn hoặc bằng. Một feature vượt ngưỡng đã đủ tạo cảnh báo OR.</p>
+<p>Ví dụ threshold tcp_send_rate là 120 event/giây, window có 160 event/giây thì phát tín hiệu tăng hoạt động gửi. Đây là số lần hook tcp_sendmsg, không phải HTTP request/giây hoặc bằng chứng DoS. Byte là lượng yêu cầu gửi, không phải payload đã đến nơi. Cột đa dạng cổng gồm các TCP event, có cả chiều gửi trả lời; chưa phải đặc trưng chỉ riêng connect/scan.</p>
+<h2 id="2-cach-chon-cau-hinh-de-tranh-nhin-dap-an-test">2. Cách chọn cấu hình để tránh nhìn đáp án test</h2>
+<p>Protocol máy đọc được ở <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/protocol.json">protocol.json</a>, được viết trước khi fit. Có <strong>24 ứng viên</strong>: bốn cấu hình T10/R5/R10/R30 × hai statistic × ba multiplier.</p>
+<ol>
+<li><strong>fit:</strong> chỉ dùng tám run train để lập baseline. Các thống kê window train-normal đã được hậu kiểm được dùng lại với hash nguồn. Không lấy threshold từ validation/test.</li>
+<li><strong>select:</strong> chấm tám run validation. Trong các cấu hình có normal-window FPR ≤1%, ưu tiên phát hiện được nhiều run attack hơn; sau đó FPR thấp hơn, thời gian tương đối sớm hơn, ít cập nhật hơn và ID cố định để phá hòa. Nếu không có cấu hình đạt ngân sách thì chọn FPR thấp nhất và ghi rõ chưa đạt, không tự nâng ngân sách.</li>
+<li>Ghi <code>locked.json</code>, chứa cấu hình/ngưỡng và hash của code/model. <strong>Khóa xong mới chạy test.</strong></li>
+<li><strong>test:</strong> chấm tám run test một lần bằng cấu hình khóa; kiểm tập quản trị hợp lệ đã biết riêng sau khóa. Không sửa threshold theo kết quả test.</li>
+</ol>
+<p>Tiêu chí chọn dùng tỷ lệ <strong>run attack có ít nhất một cảnh báo trên window attack</strong> để bớt so sánh các số hàng positive khác nhau do W khác nhau. Đây vẫn chỉ là năm run attack ở validation, có nguy cơ overfit; chưa phải bằng chứng tổng quát. Các cửa sổ chồng lấn không độc lập. Các run lặp ở cùng một cluster và tóm tắt cohort từng được xem nên test không phải blind test.</p>
+<h2 id="3-doc-cac-chi-so-dung-pham-vi">3. Đọc các chỉ số đúng phạm vi</h2>
+<ul>
+<li>TP: cảnh báo trùng sự kiện/window đã xác nhận attack. FP: cảnh báo trên nhãn normal. FN: attack không cảnh báo. Unknown nằm ngoài ma trận nhị phân, vẫn đếm cả số sự kiện/window và cảnh báo unknown.</li>
+<li>Event metrics có mẫu số là các kernel event đủ điều kiện, kể cả nhiều tcp_send. FPR event thấp không có nghĩa FPR trên thao tác quản trị thấp. Không so trực tiếp recall event với recall window.</li>
+<li>Window metrics chỉ trên các hàng có sự kiện đủ điều kiện, không đại diện toàn bộ thời gian vận hành hoặc Pod im lặng.</li>
+<li>Alert log <strong>chưa deduplicate</strong>. Nhiều rule có thể cùng khớp một event; một event có thể làm nhiều cửa sổ trượt cảnh báo. Không gọi số dòng alert là số cuộc tấn công.</li>
+<li><code>attack_run_detected</code> nghĩa là ít nhất một cảnh báo khớp nhãn attack, không phải đã phát hiện đầy đủ mọi operation trong run. Luôn đọc theo từng S1–S5 và đối chứng S4/S5.</li>
+<li><code>event_time_offset_seconds</code> chỉ là thời gian sự kiện tương đối từ bằng chứng attack đầu tiên tới điểm khớp đầu tiên. Replay có dữ liệu đã thu; <strong>không đo độ trễ ingestion/alert của hệ thống live</strong>.</li>
+<li>Ngưỡng 1% là tiêu chí lựa chọn trên validation, không bảo đảm test hoặc production đạt 1%.</li>
+</ul>
+<p>S2 có thể thiếu danh tính nguồn hoặc thông tin L7. S5 attack và truyền hợp lệ có thể có cùng metadata mạng. Detector phải báo các lượt bỏ sót/báo nhầm này, không lấy receipt hay tên script làm feature để che hạn chế.</p>
+<h2 id="4-cach-chay-lai">4. Cách chạy lại</h2>
+<p>Từ thư mục có detection/ và derived/ trên <strong>máy phân tích</strong>, cài dependency và kiểm thử:</p>
+<pre><code class="language-powershell">cd D:\DoAnThacSi\kernel-notes\Testbed_Online_Boutique
+python -m pip install -r detection/requirements.txt
+python -m unittest discover -s detection -p test_detect.py -v
+</code></pre>
+<p>Clone repo có kết quả v1 sẵn nên dùng output mới để giữ kết quả cũ:</p>
+<pre><code class="language-powershell">python detection/run.py fit --output detection/results/reproduction-01
+python detection/run.py select --output detection/results/reproduction-01
+python detection/run.py test --output detection/results/reproduction-01
+</code></pre>
+<p>Trên Linux dùng python3 hoặc Python trong venv tương tự. <code>--dataset</code> cho phép chỉ đường dẫn tới bộ gd5-prep-v1 đã giải nén; tập quản trị bổ sung mặc định ở derived/gd5-admin-known-20261130. Dataset, manifest và code được kiểm hash trước mỗi pha. Đầu vào hash sai hoặc code thay sau khóa làm dừng; không ghi đè output cũ hoặc âm thầm chạy lại test.</p>
+<p>Đợt v1 fit ban đầu được chạy bằng detect.py, sau đó entrypoint run.py kiểm lại hash toàn bộ artifact và nguồn train trước khi tiếp nhận fit để chạy validation. Những lần tái lập dùng run.py ngay từ fit. Không thay giá trị feature hay threshold giữa các entrypoint.</p>
+<h2 id="5-cac-file-can-doc">5. Các file cần đọc</h2>
+<table>
+<thead>
+<tr>
+<th>File ở results/v1/</th>
+<th>Dùng để kiểm gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fitted.json</td>
+<td>Danh sách binary train, prior edges, 24 ứng viên và hash nguồn</td>
+</tr>
+<tr>
+<td>run-provenance.json</td>
+<td>Hash dataset và code ở từng pha</td>
+</tr>
+<tr>
+<td>validation-candidates.json</td>
+<td>Kết quả đủ 24 ứng viên, không chỉ cấu hình được chọn</td>
+</tr>
+<tr>
+<td>locked.json</td>
+<td>Cấu hình khóa trước test và lý do chọn</td>
+</tr>
+<tr>
+<td>validation-events.json</td>
+<td>Kết quả nhánh sự kiện trên validation</td>
+</tr>
+<tr>
+<td>test-events.json, test-windows.json</td>
+<td>Kết quả giữ lại, gồm TP/FP/FN/unknown và từng run</td>
+</tr>
+<tr>
+<td>auxiliary-events.json, auxiliary-windows.json</td>
+<td>Báo nhầm trên bài quản trị hợp lệ đã biết, ngoài test chính</td>
+</tr>
+<tr>
+<td>*-alerts.ndjson.gz</td>
+<td>Từng cảnh báo với tham chiếu về raw hoặc sample_id</td>
+</tr>
+<tr>
+<td>evaluation-manifest.json</td>
+<td>Trạng thái đánh giá, hash khóa và phạm vi</td>
+</tr>
+</tbody>
+</table>
+<p>Một event alert có raw_file/raw_line để tra archive nguồn. Window alert có sample_id; dùng trình xem mẫu của data-prep để đọc lại sự kiện tạo nên window. Các file nhãn chỉ được scorer đọc sau khi rule đã quyết định; predictor chỉ nhận allowlist trường quan sát.</p>
+<p>Đọc <strong>RESULTS.md</strong> cùng thư mục để xem số đo thực tế và hạn chế phát hiện. Đây là baseline đầu tiên; không đồng nghĩa đã hoàn tất mọi mục tiêu phát hiện S1–S5 hoặc policy enforcement của luận văn.</p>
+<h2 id="ket-qua-detector-gd5-v1">Kết quả detector GĐ5 v1</h2>
+<p>Ngày 01/12/2026. <strong>Đã triển khai và đánh giá baseline offline; chưa hoàn tất mục tiêu phát hiện đủ S1–S5.</strong> Có tín hiệu khớp ground truth ở S1/S3/S4/S5 của các run test; <strong>S2 bị bỏ sót</strong>. Không sửa cấu hình sau khi xem test.</p>
+<h2 id="1-cau-hinh-da-khoa-tu-validation">1. Cấu hình đã khóa từ validation</h2>
+<p>Tám run train chỉ dùng học baseline normal. Tám run validation dùng so 24 ứng viên; tám run test chỉ chấm sau khi có locked.json. Tập quản trị hợp lệ được chấm riêng sau khóa, không dùng chọn ngưỡng.</p>
+<p>Ứng viên chọn: <strong>R5-max-x1</strong>: lịch sử 5 giây, cập nhật mỗi giây. Cảnh báo nếu ít nhất một feature <strong>lớn hơn</strong> ngưỡng:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: right;">Ngưỡng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tcp_attempt_rate</td>
+<td style="text-align: right;">1 lần thử/giây</td>
+</tr>
+<tr>
+<td>tcp_send_rate</td>
+<td style="text-align: right;">139 sự kiện/giây</td>
+</tr>
+<tr>
+<td>bytes_requested_rate</td>
+<td style="text-align: right;">63.756,8 byte yêu cầu/giây</td>
+</tr>
+<tr>
+<td>distinct_destination_ports</td>
+<td style="text-align: right;">21 cổng trong lịch sử</td>
+</tr>
+</tbody>
+</table>
+<p>Validation: 161 TP, 103 FN, 0 FP/30.683 normal windows; 96 cảnh báo unknown. Nhánh thống kê có tín hiệu ở ba trong năm run attack validation. Đạt ngân sách FPR validation ≤1% trong phạm vi mẫu có nhãn; không có bảo đảm tương tự cho production.</p>
+<p>Ngưỡng là max train-normal, với floor 1 theo protocol, không phải số được dò từ test. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/locked.json">Khóa cấu hình</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/validation-candidates.json">Đủ 24 ứng viên</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/fitted.json">Model và nguồn train</a>.</p>
+<h2 id="2-ket-qua-test-giu-nguyen-ca-phan-bo-sot">2. Kết quả test — giữ nguyên cả phần bỏ sót</h2>
+<table>
+<thead>
+<tr>
+<th>Nhánh</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">TN</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Unknown được cảnh báo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theo sự kiện</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1.982</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">427.474</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">1,05%</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Theo window R5</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31.035</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">61,60%</td>
+<td style="text-align: right;">177</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hai hàng có đơn vị khác nhau, không cộng TP hoặc so recall trực tiếp.</strong> Nhánh sự kiện chỉ bắt một số hành vi runtime; mẫu số attack có cả nhiều TCP send thuộc S4/S5 nên recall toàn bộ event thấp. Không dùng precision 100% trên tập lab nhỏ để quảng bá detector hoàn hảo. Unknown nằm ngoài ma trận nhị phân; 177 cảnh báo window unknown vẫn cần phân tích, chưa được coi là đúng hoặc sai.</p>
+<h3 id="theo-tung-run-attack-cua-test">Theo từng run attack của test</h3>
+<table>
+<thead>
+<tr>
+<th>Kịch bản</th>
+<th style="text-align: right;">Event TP / attack events</th>
+<th style="text-align: right;">Window TP / attack windows</th>
+<th>Diễn giải</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">12/18</td>
+<td>Tín hiệu thống kê hoạt động mạng</td>
+</tr>
+<tr>
+<td>S2</td>
+<td style="text-align: right;">0/34</td>
+<td style="text-align: right;">0/63</td>
+<td>Bỏ sót; thiếu ngữ cảnh quyền/danh tính nguồn hoặc L7 để kết luận</td>
+</tr>
+<tr>
+<td>S3</td>
+<td style="text-align: right;">21/39</td>
+<td style="text-align: right;">0/24</td>
+<td>Bắt một phần exec shell/công cụ, binary mới và file permission</td>
+</tr>
+<tr>
+<td>S4</td>
+<td style="text-align: right;">0/1.728</td>
+<td style="text-align: right;">94/94</td>
+<td>Tăng hoạt động mạng; có thêm 177 cảnh báo unknown trong run này</td>
+</tr>
+<tr>
+<td>S5</td>
+<td style="text-align: right;">0/180</td>
+<td style="text-align: right;">56/64</td>
+<td>Vượt thống kê gửi; không chứng minh dữ liệu gửi là bí mật</td>
+</tr>
+</tbody>
+</table>
+<p>Hai nhánh bổ trợ nhau có ít nhất một cảnh báo khớp nhãn trong <strong>4/5 run attack của test</strong>. Đây là mô tả theo năm run, không phải “recall 80% trên mọi tấn công”, và không phải một ma trận confusion hợp nhất giữa event/window. Chưa phát hiện mọi operation của các run đã khớp.</p>
+<p>Window khớp đầu tiên cách sự kiện attack đầu tiên khoảng 3,043 giây ở S1, 0,920 giây ở S4, 4,837 giây ở S5. S3 có event khớp tại mốc sự kiện attack đầu tiên. Đây là <strong>offset theo timestamp của dữ liệu offline</strong>, không phải độ trễ hệ thống live bằng 0 hay dưới một giây.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/test-events.json">Kết quả event theo run/rule</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/test-windows.json">Kết quả window theo run</a>.</p>
+<h2 id="3-doi-chung-va-bao-nham">3. Đối chứng và báo nhầm</h2>
+<p>Các phần có nhãn normal trong S0 nghiệp vụ và các cặp đối chứng S4/S5 của test có 0 cảnh báo. Tuy nhiên:</p>
+<ul>
+<li>Tập quản trị hợp lệ đã biết có <strong>1 FP của nhánh sự kiện trên 5.931 normal events</strong>; FPR event khoảng 0,0169%. Một sự kiện quản trị hợp lệ vẫn có thể bị coi là bất thường. Không mở rộng baseline bằng mẫu này sau khi xem kết quả.</li>
+<li>Nhánh window có 0 FP trên 379 normal windows của tập quản trị; 16 window unknown vẫn tách riêng.</li>
+<li>FPR event dùng mẫu số có rất nhiều tcp_send; không đồng nghĩa tỷ lệ báo nhầm trên các lần operator thao tác là 0,0169%.</li>
+<li>Metadata mạng không đủ để phân biệt ý định truyền hợp lệ với lấy cắp dữ liệu trong mọi trường hợp. Tín hiệu S5 hiện tại là vượt baseline, có thể phụ thuộc timing/burst của workload lab; chưa được gọi là nhận diện nội dung exfiltration.</li>
+</ul>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/auxiliary-events.json">Đối chứng quản trị — event</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/auxiliary-windows.json">Đối chứng quản trị — window</a>.</p>
+<h2 id="4-kiem-tra-doc-lap">4. Kiểm tra độc lập</h2>
+<ul>
+<li>Bảy unit test qua: loại metadata đáp án khỏi rule, nguồn role chưa biết phải abstain, binary mới, missing/ngưỡng bằng nhau, unknown không thành normal, mẫu số rỗng không thành 100% và file rule cần path.</li>
+<li>Replay alert đã lưu, ghép lại ground truth riêng để tự đếm TP/FP/TN/FN/unknown của test và quản trị, không gọi hàm score của detector.</li>
+<li>Tính lại quyết định từng test window trực tiếp từ bốn ngưỡng trong khóa; sample_id cảnh báo và chỉ số đều khớp.</li>
+<li>Hash code, fitted model và khóa test khớp; wrapper kiểm checksum dataset trước mỗi pha. Không sửa dữ liệu đã hậu kiểm, chưa chặn hoặc đổi cấu hình cluster.</li>
+</ul>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/independent-evaluation-audit.json">Report kiểm tra độc lập</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/evaluation-manifest.json">Manifest đánh giá</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v1/run-provenance.json">Provenance</a>.</p>
+<h2 id="5-nhung-gi-can-lam-tiep-de-nang-chat-luong">5. Những gì cần làm tiếp để nâng chất lượng</h2>
+<ol>
+<li>Bổ sung cách xác định danh tính/quyền gọi cho S2, ví dụ metadata ServiceAccount/identity được kiểm chứng và policy khai báo rõ. Nếu cần biết phương thức API, bổ sung nguồn L7. Không lấy source role trong receipt làm feature.</li>
+<li>Cải thiện ngữ cảnh của luật runtime để giảm báo nhầm quản trị hợp lệ. Dữ liệu operator hiện đã được xem; những cải tiến dùng nó chỉ là phát triển, không phải blind test.</li>
+<li>Với S5, cần thêm ngữ cảnh đích được phép và dữ liệu truyền; riêng byte/rate không chứng minh bí mật bị lấy cắp.</li>
+<li>Nếu thay rule/ngưỡng sau khi đã xem test v1, tạo version mới và công bố việc đã mở test; muốn đánh giá giữ lại thực sự cần bộ mới chưa dùng để phát triển. Không viết đè kết quả v1 rồi tiếp tục gọi là test chưa thấy.</li>
+</ol>
+<p>Kết quả v1 là baseline và bằng chứng tái lập để phát triển tiếp, <strong>chưa phải nghiệm thu toàn bộ detector cho luận văn</strong>. Dataset vẫn là ba lượt mỗi họ trên cùng cluster, actor mô phỏng và độ phủ telemetry giới hạn. Chưa có kết quả enforcement hoặc đánh giá live.</p><div class="finish"><button class="button" data-complete="28-gd5-luat-phat-hien" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="27-nghien-cuu-cua-so.html">← Chọn cửa sổ dựa trên nghiên cứu</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<ul>
+<li><a href="#1-hai-nhanh-cung-muc-dich-nhung-don-vi-khac-nhau">1. Hai nhánh cùng mục đích nhưng đơn vị khác nhau</a><ul>
+<li><a href="#luat-theo-su-kien">Luật theo sự kiện</a></li>
+<li><a href="#luat-thong-ke-theo-cua-so">Luật thống kê theo cửa sổ</a></li>
+</ul>
+</li>
+<li><a href="#2-cach-chon-cau-hinh-de-tranh-nhin-dap-an-test">2. Cách chọn cấu hình để tránh nhìn đáp án test</a></li>
+<li><a href="#3-doc-cac-chi-so-dung-pham-vi">3. Đọc các chỉ số đúng phạm vi</a></li>
+<li><a href="#4-cach-chay-lai">4. Cách chạy lại</a></li>
+<li><a href="#5-cac-file-can-doc">5. Các file cần đọc</a></li>
+<li><a href="#ket-qua-detector-gd5-v1">Kết quả detector GĐ5 v1</a></li>
+<li><a href="#1-cau-hinh-da-khoa-tu-validation">1. Cấu hình đã khóa từ validation</a></li>
+<li><a href="#2-ket-qua-test-giu-nguyen-ca-phan-bo-sot">2. Kết quả test — giữ nguyên cả phần bỏ sót</a><ul>
+<li><a href="#theo-tung-run-attack-cua-test">Theo từng run attack của test</a></li>
+</ul>
+</li>
+<li><a href="#3-doi-chung-va-bao-nham">3. Đối chứng và báo nhầm</a></li>
+<li><a href="#4-kiem-tra-doc-lap">4. Kiểm tra độc lập</a></li>
+<li><a href="#5-nhung-gi-can-lam-tiep-de-nang-chat-luong">5. Những gì cần làm tiếp để nâng chất lượng</a></li>
+</ul>
+</div>
+</aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>
