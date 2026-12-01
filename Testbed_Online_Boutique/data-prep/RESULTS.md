@@ -51,3 +51,22 @@ Lệnh inspect_sample với S3 r1/R10/attack đã tự đếm lại một mẫu 
 [Báo cáo nghiệm thu máy đọc được](published/acceptance-review.json) · [Quality report](published/gd5-prep-v1/reports/quality-report.json) · [Registry](published/gd5-prep-v1/run-registry.json) · [Danh mục feature](published/gd5-prep-v1/feature-catalog.md).
 
 Dùng hướng dẫn ở README để tải, kiểm hash, validate và inspect một mẫu. Bước tiếp theo là xây luật theo sự kiện và luật thống kê, sau đó mới chọn cấu hình bằng train/validation.
+
+
+## Hậu kiểm nghiêm ngặt ngày 01/12/2026
+
+**Đạt trong phạm vi chuẩn bị dữ liệu lab, đủ để chuyển sang xây luật phát hiện.** Bộ kiểm tra độc lập không import builder, đọc lại nguồn raw/normalized của toàn bộ 24 case, rồi tính lại các đặc trưng bằng tìm kiếm nhị phân và tổng tích lũy NumPy.
+
+- Đối chiếu lại đủ 3.085.301 sự kiện cùng socket, byte yêu cầu gửi, file/return và nhãn lịch sử; checksum nguồn và artifact khớp.
+- Tính lại **8.382.700 giá trị feature** trên **335.308 hàng**, không chỉ lấy mẫu. Cả 25 cột đều khớp.
+- Kiểm thời gian nanosecond, khoảng [start,end), lưới W/S, cửa sổ thiếu/thừa/trùng, các nhãn hỗn hợp và giao common_support thực tế giữa bốn cấu hình.
+- Tính lại min/median/p95/p99/max và số mẫu baseline chỉ từ normal của train; khớp thống kê đã phát hành. Split/cặp đối chứng khớp batch đã khóa.
+- Tập quản trị hợp lệ riêng: tính lại 21.575 giá trị trên 863 hàng, đều khớp; không nhập vào cohort chính hoặc train.
+- Chạy lại 14 kiểm thử builder và bốn kiểm thử auditor, **18/18 đạt**; trường hợp cố ý sai số byte, NaN, nhầm null/zero và lệch chiều dài đều bị từ chối.
+- Gói GitHub Release vẫn khớp SHA-256 bản cục bộ. Không sửa raw, nhãn hoặc dataset v1; chỉ bổ sung công cụ/báo cáo hậu kiểm.
+
+**Điểm đã bổ sung:** lệnh validate cũ kiểm cấu trúc và đếm cơ bản, chưa kiểm mọi giá trị feature. Vì vậy từ nay dùng thêm strict_audit.py trước khi nghiệm thu dữ liệu cho detector. Hướng dẫn có lệnh tái chạy và dependency riêng; auditor này dùng RAM nhiều hơn pipeline xây v1.
+
+Kết quả này xác nhận tính nhất quán và cách tính feature, không phải gán lại độc lập ý định attack từ đầu hay chứng minh hiệu quả detector. Những giới hạn vẫn giữ: ba lượt/kịch bản trên cùng cluster, actor tạm, nhiều unknown, chưa bao quát L7/toàn bộ syscall/idle và test không phải blind test. Chưa chọn W/S/ngưỡng theo điểm detector.
+
+[Báo cáo toàn bộ 24 case](published/strict-audit.json) · [Hậu kiểm tập quản trị](published/strict-auxiliary-audit.json) · [Kiểm thử](published/strict-tests.json) · [Checksum gói phát hành](published/strict-release-audit.json).

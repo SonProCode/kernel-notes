@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "builder_regression_tests": 14,
+  "independent_auditor_tests": 4,
+  "total_tests": 18,
+  "commands": [
+    "python -m unittest discover -s data-prep -p test_prepare.py -v",
+    "python -m unittest discover -s data-prep/tools -p test_strict_audit.py -v"
+  ],
+  "negative_cases": [
+    "corrupted numeric value",
+    "NaN",
+    "null versus zero",
+    "length mismatch"
+  ]
+}

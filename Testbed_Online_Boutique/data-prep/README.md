@@ -194,6 +194,28 @@ Thay RUN_ID/SAMPLE_ID bằng giá trị trong `previews/quick-start.json` hoặc
 
 ## 10. Kiểm tra chất lượng và kết quả cần đọc
 
+### Hậu kiểm độc lập trước khi xây detector
+
+`prepare.py validate` là kiểm tra cấu trúc và đếm cơ bản, chưa đủ để xác nhận mọi giá trị feature. Bộ hậu kiểm chặt hơn dưới đây **không import builder**: đọc lại raw/normalized trong archive nguồn, ghép canonical/nhãn, rồi dùng tìm kiếm nhị phân và tổng tích lũy NumPy để tính lại đủ 25 feature trên mọi hàng, kiểm cả mốc bị thiếu/thừa, nhãn lịch sử và baseline train-normal.
+
+```powershell
+python -m pip install -r data-prep/tools/requirements-audit.txt
+python -m unittest discover -s data-prep/tools -p test_strict_audit.py -v
+python data-prep/tools/strict_audit.py --report data-prep/published/strict-audit.json
+```
+
+Kiểm riêng tập quản trị hợp lệ đã biết (không thuộc ba split chính):
+
+```powershell
+python data-prep/tools/audit_auxiliary.py
+```
+
+Cần có đủ archive GĐ4 gốc ở `runs/` và dataset đầy đủ đã giải nén ở `derived/gd5-prep-v1/`. Lệnh chỉ đọc dữ liệu; tạo report riêng, không sửa bản phát hành v1. Có thể mất vài phút vì đọc lại toàn bộ sự kiện. Chỉ report `passed: true` sau khi lệnh kết thúc mới là kết quả hoàn tất; những dòng `n/24` là tiến độ.
+
+Bộ hậu kiểm độc lập giữ dữ liệu của một run trong RAM để tính lại bằng cách khác, nên dùng RAM nhiều hơn pipeline xây dữ liệu. Con số peak 202 MiB trong báo cáo đợt xây v1 thuộc pipeline đó, không phải giới hạn RAM của bộ hậu kiểm mới. Chạy trên máy phân tích, không chạy trên worker đang phục vụ ứng dụng.
+
+Bốn kiểm thử bổ sung có cả trường hợp cố ý sửa số byte, NaN, nhầm null với zero và sai chiều dài để bảo đảm bộ kiểm tra từ chối dữ liệu sai. Kết quả thực tế được ghi bổ sung ở cuối RESULTS.md và report máy đọc được. Hậu kiểm này kiểm tra tính đúng của dữ liệu/feature, không phải gán lại độc lập ý định attack từ đầu hoặc chấm detector.
+
 Pipeline thực hiện:
 
 1. Khóa 24 case/split/cặp và hash nguồn trước khi trích feature.

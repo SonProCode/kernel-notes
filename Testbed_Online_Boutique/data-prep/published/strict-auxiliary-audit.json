@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "main_cohort_member": false,
+  "used_for_training": false,
+  "source_events": 10435,
+  "windows_checked": {
+    "T10": 26,
+    "R5": 395,
+    "R10": 351,
+    "R30": 91
+  },
+  "feature_values_recomputed": 21575,
+  "legacy_limitation": "Original auxiliary pilot has no collection-time archive-integrity report; this audit does not invent one",
+  "auditor_sha256": "96174c209b5576401c1c7fd6b4a04101fb2325db7dcb7835d03cea40fa27f337",
+  "feature_auditor_sha256": "d73954e0f15f9bd4215f5e5a8320079b0a6f6d4a9bd158f1069b2d68636a9224"
+}

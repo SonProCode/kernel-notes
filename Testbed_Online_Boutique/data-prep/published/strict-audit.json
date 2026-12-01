@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "auditor_sha256": "d73954e0f15f9bd4215f5e5a8320079b0a6f6d4a9bd158f1069b2d68636a9224",
+  "audit_method": "Independent raw/normalized replay + numpy binary search/prefix sums; no imports from builder",
+  "original_labels": {
+    "unknown": 1805055,
+    "normal": 1274208,
+    "attack": 6038
+  },
+  "windows_checked": {
+    "T10": 11116,
+    "R5": 107758,
+    "R10": 111051,
+    "R30": 105383
+  },
+  "feature_values_recomputed": 8382700,
+  "baseline_recomputed_train_normal_only": true,
+  "inputs_and_artifact_checksums_verified": true,
+  "runs": [
+    {
+      "run_id": "s1-20261125T181115Z-2520089",
+      "source_events_rechecked": 105924,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s4-control-20261125T182317Z-2540872",
+      "source_events_rechecked": 118711,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s4-20261125T183702Z-2569785",
+      "source_events_rechecked": 163816,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s2-20261125T185037Z-2598301",
+      "source_events_rechecked": 109834,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-20261125T190326Z-2620476",
+      "source_events_rechecked": 206209,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s5-control-20261128T035230Z-2912483",
+      "source_events_rechecked": 110973,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s5-20261128T040558Z-2939902",
+      "source_events_rechecked": 113728,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s3-20261128T041858Z-2966962",
+      "source_events_rechecked": 113286,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-20261128T043218Z-2989790",
+      "source_events_rechecked": 199193,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s3-20261128T045511Z-3028084",
+      "source_events_rechecked": 116588,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s4-20261128T050844Z-3051251",
+      "source_events_rechecked": 146124,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s4-control-20261128T052217Z-3079434",
+      "source_events_rechecked": 116221,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s1-20261128T053537Z-3107221",
+      "source_events_rechecked": 103004,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s5-20261128T054735Z-3127763",
+      "source_events_rechecked": 112587,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s5-control-20261128T060058Z-3155443",
+      "source_events_rechecked": 106479,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s2-20261128T061349Z-3182015",
+      "source_events_rechecked": 107804,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s1-20261128T062636Z-3204135",
+      "source_events_rechecked": 102371,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s4-control-20261128T063827Z-3224548",
+      "source_events_rechecked": 122516,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s4-20261128T065136Z-3252515",
+      "source_events_rechecked": 161687,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "source_events_rechecked": 111466,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s5-20261128T071737Z-3307619",
+      "source_events_rechecked": 113129,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s2-20261128T073020Z-3334713",
+      "source_events_rechecked": 106477,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s3-20261128T074305Z-3356835",
+      "source_events_rechecked": 112779,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-20261128T075615Z-3379497",
+      "source_events_rechecked": 204395,
+      "all_25_features_recomputed": true
+    }
+  ],
+  "elapsed_seconds": 636.43,
+  "scope": "Data integrity and feature implementation, not detector performance or independent re-annotation of attack intent"
+}

@@ -5,7 +5,7 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 25 · LAB THỰC TẾ · GĐ5 · Dữ liệu · 16 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 25 · LAB THỰC TẾ · GĐ5 · Dữ liệu · 19 PHÚT ĐỌC</div>
 <h1>GĐ5 · Từ log đến dữ liệu detector</h1><p>Giữ từng sự kiện, tạo lịch sử 5/10/30 giây, tách nhãn và tự kiểm lại một mẫu.</p></header>
 <div class="shell reading"><article class="prose"><p>Triển khai theo kế hoạch được duyệt ngày <strong>30/11/2026, giờ Việt Nam</strong>. Phần này xử lý offline dữ liệu GĐ4 trên máy phân tích. Không cần SSH, không cài thêm agent, không chạy lại attack và không đổi cluster.</p>
 <h2 id="1-ban-dang-lam-buoc-gi">1. Bạn đang làm bước gì?</h2>
@@ -188,6 +188,18 @@ python data-prep/prepare.py validate --output derived/gd5-reproduction-01
 </code></pre>
 <p>Thay RUN_ID/SAMPLE_ID bằng giá trị trong <code>previews/quick-start.json</code> hoặc preview của run. Mỗi event có <code>raw_file</code>, <code>raw_line</code> và <code>normalized_line</code>; archive gốc trong <code>runs/RUN_ID/dataset.tar.gz</code> chứa member raw tương ứng. Khi cần mở raw, chỉ giải nén sang thư mục làm việc mới, không sửa nguồn.</p>
 <h2 id="10-kiem-tra-chat-luong-va-ket-qua-can-doc">10. Kiểm tra chất lượng và kết quả cần đọc</h2>
+<h3 id="hau-kiem-doc-lap-truoc-khi-xay-detector">Hậu kiểm độc lập trước khi xây detector</h3>
+<p><code>prepare.py validate</code> là kiểm tra cấu trúc và đếm cơ bản, chưa đủ để xác nhận mọi giá trị feature. Bộ hậu kiểm chặt hơn dưới đây <strong>không import builder</strong>: đọc lại raw/normalized trong archive nguồn, ghép canonical/nhãn, rồi dùng tìm kiếm nhị phân và tổng tích lũy NumPy để tính lại đủ 25 feature trên mọi hàng, kiểm cả mốc bị thiếu/thừa, nhãn lịch sử và baseline train-normal.</p>
+<pre><code class="language-powershell">python -m pip install -r data-prep/tools/requirements-audit.txt
+python -m unittest discover -s data-prep/tools -p test_strict_audit.py -v
+python data-prep/tools/strict_audit.py --report data-prep/published/strict-audit.json
+</code></pre>
+<p>Kiểm riêng tập quản trị hợp lệ đã biết (không thuộc ba split chính):</p>
+<pre><code class="language-powershell">python data-prep/tools/audit_auxiliary.py
+</code></pre>
+<p>Cần có đủ archive GĐ4 gốc ở <code>runs/</code> và dataset đầy đủ đã giải nén ở <code>derived/gd5-prep-v1/</code>. Lệnh chỉ đọc dữ liệu; tạo report riêng, không sửa bản phát hành v1. Có thể mất vài phút vì đọc lại toàn bộ sự kiện. Chỉ report <code>passed: true</code> sau khi lệnh kết thúc mới là kết quả hoàn tất; những dòng <code>n/24</code> là tiến độ.</p>
+<p>Bộ hậu kiểm độc lập giữ dữ liệu của một run trong RAM để tính lại bằng cách khác, nên dùng RAM nhiều hơn pipeline xây dữ liệu. Con số peak 202 MiB trong báo cáo đợt xây v1 thuộc pipeline đó, không phải giới hạn RAM của bộ hậu kiểm mới. Chạy trên máy phân tích, không chạy trên worker đang phục vụ ứng dụng.</p>
+<p>Bốn kiểm thử bổ sung có cả trường hợp cố ý sửa số byte, NaN, nhầm null với zero và sai chiều dài để bảo đảm bộ kiểm tra từ chối dữ liệu sai. Kết quả thực tế được ghi bổ sung ở cuối RESULTS.md và report máy đọc được. Hậu kiểm này kiểm tra tính đúng của dữ liệu/feature, không phải gán lại độc lập ý định attack từ đầu hoặc chấm detector.</p>
 <p>Pipeline thực hiện:</p>
 <ol>
 <li>Khóa 24 case/split/cặp và hash nguồn trước khi trích feature.</li>
@@ -301,7 +313,21 @@ python data-prep/prepare.py validate --output derived/gd5-reproduction-01
 <h2 id="tai-va-double-check">Tải và double check</h2>
 <p><a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130">Gói dataset đầy đủ trên GitHub Release</a> có canonical, nhãn, Parquet, preview, báo cáo và checksum cho bộ chính/bộ phụ riêng. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/release-manifest.json">Manifest phát hành và SHA-256</a> ghi trạng thái xuất bản thực.</p>
 <p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/acceptance-review.json">Báo cáo nghiệm thu máy đọc được</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/reports/quality-report.json">Quality report</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/run-registry.json">Registry</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/feature-catalog.md">Danh mục feature</a>.</p>
-<p>Dùng hướng dẫn ở README để tải, kiểm hash, validate và inspect một mẫu. Bước tiếp theo là xây luật theo sự kiện và luật thống kê, sau đó mới chọn cấu hình bằng train/validation.</p><div class="finish"><button class="button" data-complete="26-gd5-chuan-bi-du-lieu" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="25-do-lap-s0-s5.html">← Kết quả đo lặp S0–S5</a><a href="27-nghien-cuu-cua-so.html">Chọn cửa sổ dựa trên nghiên cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<p>Dùng hướng dẫn ở README để tải, kiểm hash, validate và inspect một mẫu. Bước tiếp theo là xây luật theo sự kiện và luật thống kê, sau đó mới chọn cấu hình bằng train/validation.</p>
+<h2 id="hau-kiem-nghiem-ngat-ngay-01-12-2026">Hậu kiểm nghiêm ngặt ngày 01/12/2026</h2>
+<p><strong>Đạt trong phạm vi chuẩn bị dữ liệu lab, đủ để chuyển sang xây luật phát hiện.</strong> Bộ kiểm tra độc lập không import builder, đọc lại nguồn raw/normalized của toàn bộ 24 case, rồi tính lại các đặc trưng bằng tìm kiếm nhị phân và tổng tích lũy NumPy.</p>
+<ul>
+<li>Đối chiếu lại đủ 3.085.301 sự kiện cùng socket, byte yêu cầu gửi, file/return và nhãn lịch sử; checksum nguồn và artifact khớp.</li>
+<li>Tính lại <strong>8.382.700 giá trị feature</strong> trên <strong>335.308 hàng</strong>, không chỉ lấy mẫu. Cả 25 cột đều khớp.</li>
+<li>Kiểm thời gian nanosecond, khoảng [start,end), lưới W/S, cửa sổ thiếu/thừa/trùng, các nhãn hỗn hợp và giao common_support thực tế giữa bốn cấu hình.</li>
+<li>Tính lại min/median/p95/p99/max và số mẫu baseline chỉ từ normal của train; khớp thống kê đã phát hành. Split/cặp đối chứng khớp batch đã khóa.</li>
+<li>Tập quản trị hợp lệ riêng: tính lại 21.575 giá trị trên 863 hàng, đều khớp; không nhập vào cohort chính hoặc train.</li>
+<li>Chạy lại 14 kiểm thử builder và bốn kiểm thử auditor, <strong>18/18 đạt</strong>; trường hợp cố ý sai số byte, NaN, nhầm null/zero và lệch chiều dài đều bị từ chối.</li>
+<li>Gói GitHub Release vẫn khớp SHA-256 bản cục bộ. Không sửa raw, nhãn hoặc dataset v1; chỉ bổ sung công cụ/báo cáo hậu kiểm.</li>
+</ul>
+<p><strong>Điểm đã bổ sung:</strong> lệnh validate cũ kiểm cấu trúc và đếm cơ bản, chưa kiểm mọi giá trị feature. Vì vậy từ nay dùng thêm strict_audit.py trước khi nghiệm thu dữ liệu cho detector. Hướng dẫn có lệnh tái chạy và dependency riêng; auditor này dùng RAM nhiều hơn pipeline xây v1.</p>
+<p>Kết quả này xác nhận tính nhất quán và cách tính feature, không phải gán lại độc lập ý định attack từ đầu hay chứng minh hiệu quả detector. Những giới hạn vẫn giữ: ba lượt/kịch bản trên cùng cluster, actor tạm, nhiều unknown, chưa bao quát L7/toàn bộ syscall/idle và test không phải blind test. Chưa chọn W/S/ngưỡng theo điểm detector.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/strict-audit.json">Báo cáo toàn bộ 24 case</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/strict-auxiliary-audit.json">Hậu kiểm tập quản trị</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/strict-tests.json">Kiểm thử</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/strict-release-audit.json">Checksum gói phát hành</a>.</p><div class="finish"><button class="button" data-complete="26-gd5-chuan-bi-du-lieu" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="25-do-lap-s0-s5.html">← Kết quả đo lặp S0–S5</a><a href="27-nghien-cuu-cua-so.html">Chọn cửa sổ dựa trên nghiên cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
 <li><a href="#1-ban-dang-lam-buoc-gi">1. Bạn đang làm bước gì?</a></li>
 <li><a href="#2-dau-vao-va-nhung-gi-duoc-bao-toan">2. Đầu vào và những gì được bảo toàn</a></li>
@@ -312,7 +338,10 @@ python data-prep/prepare.py validate --output derived/gd5-reproduction-01
 <li><a href="#7-chay-tren-windows">7. Chạy trên Windows</a></li>
 <li><a href="#8-chay-tren-linux-may-phan-tich-khac">8. Chạy trên Linux/máy phân tích khác</a></li>
 <li><a href="#9-tu-doc-va-kiem-lai-mot-mau">9. Tự đọc và kiểm lại một mẫu</a></li>
-<li><a href="#10-kiem-tra-chat-luong-va-ket-qua-can-doc">10. Kiểm tra chất lượng và kết quả cần đọc</a></li>
+<li><a href="#10-kiem-tra-chat-luong-va-ket-qua-can-doc">10. Kiểm tra chất lượng và kết quả cần đọc</a><ul>
+<li><a href="#hau-kiem-doc-lap-truoc-khi-xay-detector">Hậu kiểm độc lập trước khi xây detector</a></li>
+</ul>
+</li>
 <li><a href="#11-tai-lieu-va-buoc-tiep-theo">11. Tài liệu và bước tiếp theo</a></li>
 <li><a href="#ket-qua-chuan-bi-du-lieu-gd5">Kết quả chuẩn bị dữ liệu GĐ5</a></li>
 <li><a href="#nhung-gi-da-lam">Những gì đã làm</a></li>
@@ -321,6 +350,7 @@ python data-prep/prepare.py validate --output derived/gd5-reproduction-01
 <li><a href="#mot-mau-doc-duoc">Một mẫu đọc được</a></li>
 <li><a href="#tap-phu-tro-va-gioi-han">Tập phụ trợ và giới hạn</a></li>
 <li><a href="#tai-va-double-check">Tải và double check</a></li>
+<li><a href="#hau-kiem-nghiem-ngat-ngay-01-12-2026">Hậu kiểm nghiêm ngặt ngày 01/12/2026</a></li>
 </ul>
 </div>
 </aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>
