@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "verification_date_vietnam": "2026-12-01",
+  "release_public": true,
+  "release_url": "https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130",
+  "release_published_at": "2026-11-29T17:34:26Z",
+  "anonymous_checksum_download_verified": true,
+  "dataset_head_status": 200,
+  "dataset_content_length": "243581000",
+  "server_digest_matches_local": true,
+  "sha256": "0ad1e6b3ef5d1bf1168fe808e570000f3547bd9a3051fc755b625ddeda4adfc9",
+  "pages": {
+    "passed": true,
+    "pages": {
+      "26-gd5-chuan-bi-du-lieu.html": true,
+      "27-nghien-cuu-cua-so.html": true
+    },
+    "comparison": "Public HTML equals committed local build after normalizing CRLF",
+    "attempts": 8
+  },
+  "source_commit": "ff43596d548b4a76cb60ae7268387f5b62b4b857"
+}

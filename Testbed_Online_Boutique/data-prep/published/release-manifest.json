@@ -1,12 +1,29 @@
 {
   "asset_name": "gd5-data-20261130-v1.tar.gz",
+  "assets": [
+    {
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd5-data-v1-20261130/gd5-data-20261130-v1.tar.gz",
+      "digest": "sha256:0ad1e6b3ef5d1bf1168fe808e570000f3547bd9a3051fc755b625ddeda4adfc9",
+      "name": "gd5-data-20261130-v1.tar.gz",
+      "size": 243581000
+    },
+    {
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd5-data-v1-20261130/gd5-data-20261130-v1.tar.gz.sha256",
+      "digest": "sha256:941a7e96c37b48b3a205cfb2bd9b38154df460ead6f59a17a45a8576fd068a45",
+      "name": "gd5-data-20261130-v1.tar.gz.sha256",
+      "size": 95
+    }
+  ],
   "auxiliary_run_count": 1,
   "bytes": 243581000,
   "core_dataset_manifest": "gd5-prep-v1/dataset-manifest.json",
   "expected_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd5-data-v1-20261130/gd5-data-20261130-v1.tar.gz",
   "expected_release_url": "https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130",
   "main_run_count": 24,
+  "release_id": 462531787,
+  "release_url": "https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130",
   "sha256": "0ad1e6b3ef5d1bf1168fe808e570000f3547bd9a3051fc755b625ddeda4adfc9",
-  "status": "packaged_locally_not_published_yet",
+  "source_commit": "ff43596d548b4a76cb60ae7268387f5b62b4b857",
+  "status": "published",
   "tag": "gd5-data-v1-20261130"
 }
