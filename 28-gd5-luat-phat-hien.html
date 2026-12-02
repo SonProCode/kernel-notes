@@ -5,9 +5,10 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 27 · LAB THỰC TẾ · GĐ5 · Detector · 12 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 27 · LAB THỰC TẾ · GĐ5 · Detector · 13 PHÚT ĐỌC</div>
 <h1>GĐ5 · Luật phát hiện và kết quả đầu tiên</h1><p>Khóa ngưỡng trước test, đọc cảnh báo, phần phát hiện được và các lượt bỏ sót/báo nhầm.</p></header>
-<div class="shell reading"><article class="prose"><p>Bộ này <strong>phân tích offline dữ liệu lab đã hậu kiểm</strong>. Không cài thêm phần mềm trên VM, không tự chặn kết nối, không deploy detector live và không huấn luyện GNN/ML. Mục tiêu là có baseline đơn giản, tái lập được để biết tín hiệu nào đang hữu ích và tín hiệu nào còn thiếu.</p>
+<div class="shell reading"><article class="prose"><p><strong>Đã có <a href="29-detector-v2-identity.html">v2 với danh tính ServiceAccount, ngữ cảnh process và phân tầng cảnh báo</a>.</strong> Trang này giữ hướng dẫn và kết quả v1 để so sánh; v2 không viết đè v1 và được báo cáo là kiểm tra hồi quy trên dữ liệu đã biết.</p>
+<p>Bộ này <strong>phân tích offline dữ liệu lab đã hậu kiểm</strong>. Không cài thêm phần mềm trên VM, không tự chặn kết nối, không deploy detector live và không huấn luyện GNN/ML. Mục tiêu là có baseline đơn giản, tái lập được để biết tín hiệu nào đang hữu ích và tín hiệu nào còn thiếu.</p>
 <h2 id="1-hai-nhanh-cung-muc-dich-nhung-don-vi-khac-nhau">1. Hai nhánh cùng mục đích nhưng đơn vị khác nhau</h2>
 <h3 id="luat-theo-su-kien">Luật theo sự kiện</h3>
 <p>Mỗi sự kiện được đưa qua năm luật cố định:</p>
@@ -276,7 +277,7 @@ python detection/run.py test --output detection/results/reproduction-01
 <li>Với S5, cần thêm ngữ cảnh đích được phép và dữ liệu truyền; riêng byte/rate không chứng minh bí mật bị lấy cắp.</li>
 <li>Nếu thay rule/ngưỡng sau khi đã xem test v1, tạo version mới và công bố việc đã mở test; muốn đánh giá giữ lại thực sự cần bộ mới chưa dùng để phát triển. Không viết đè kết quả v1 rồi tiếp tục gọi là test chưa thấy.</li>
 </ol>
-<p>Kết quả v1 là baseline và bằng chứng tái lập để phát triển tiếp, <strong>chưa phải nghiệm thu toàn bộ detector cho luận văn</strong>. Dataset vẫn là ba lượt mỗi họ trên cùng cluster, actor mô phỏng và độ phủ telemetry giới hạn. Chưa có kết quả enforcement hoặc đánh giá live.</p><div class="finish"><button class="button" data-complete="28-gd5-luat-phat-hien" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="27-nghien-cuu-cua-so.html">← Chọn cửa sổ dựa trên nghiên cứu</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<p>Kết quả v1 là baseline và bằng chứng tái lập để phát triển tiếp, <strong>chưa phải nghiệm thu toàn bộ detector cho luận văn</strong>. Dataset vẫn là ba lượt mỗi họ trên cùng cluster, actor mô phỏng và độ phủ telemetry giới hạn. Chưa có kết quả enforcement hoặc đánh giá live.</p><div class="finish"><button class="button" data-complete="28-gd5-luat-phat-hien" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="27-nghien-cuu-cua-so.html">← Chọn cửa sổ dựa trên nghiên cứu</a><a href="29-detector-v2-identity.html">Detector v2 · Danh tính và ngữ cảnh →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
 <li><a href="#1-hai-nhanh-cung-muc-dich-nhung-don-vi-khac-nhau">1. Hai nhánh cùng mục đích nhưng đơn vị khác nhau</a><ul>
 <li><a href="#luat-theo-su-kien">Luật theo sự kiện</a></li>

@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "run_id": "s1-20261125T181115Z-2520089",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s0-s4-control-20261125T182317Z-2540872",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s4-20261125T183702Z-2569785",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s2-20261125T185037Z-2598301",
+      "event_metrics_recomputed": true,
+      "alerts": 61,
+      "incidents": 1
+    },
+    {
+      "run_id": "s0-20261125T190326Z-2620476",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s0-s5-control-20261128T035230Z-2912483",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s5-20261128T040558Z-2939902",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s3-20261128T041858Z-2966962",
+      "event_metrics_recomputed": true,
+      "alerts": 24,
+      "incidents": 15
+    },
+    {
+      "run_id": "s0-20261128T043218Z-2989790",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s3-20261128T045511Z-3028084",
+      "event_metrics_recomputed": true,
+      "alerts": 24,
+      "incidents": 15
+    },
+    {
+      "run_id": "s4-20261128T050844Z-3051251",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s0-s4-control-20261128T052217Z-3079434",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s1-20261128T053537Z-3107221",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s5-20261128T054735Z-3127763",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s0-s5-control-20261128T060058Z-3155443",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s2-20261128T061349Z-3182015",
+      "event_metrics_recomputed": true,
+      "alerts": 61,
+      "incidents": 1
+    },
+    {
+      "run_id": "s1-20261128T062636Z-3204135",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s0-s4-control-20261128T063827Z-3224548",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s4-20261128T065136Z-3252515",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s5-20261128T071737Z-3307619",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 1
+    },
+    {
+      "run_id": "s2-20261128T073020Z-3334713",
+      "event_metrics_recomputed": true,
+      "alerts": 61,
+      "incidents": 1
+    },
+    {
+      "run_id": "s3-20261128T074305Z-3356835",
+      "event_metrics_recomputed": true,
+      "alerts": 24,
+      "incidents": 15
+    },
+    {
+      "run_id": "s0-20261128T075615Z-3379497",
+      "event_metrics_recomputed": true,
+      "alerts": 0,
+      "incidents": 0
+    },
+    {
+      "run_id": "s0-s5-control-20261125T115338Z-2022595",
+      "event_metrics_recomputed": true,
+      "alerts": 1,
+      "incidents": 2
+    }
+  ],
+  "v1_unchanged": true,
+  "window_thresholds_and_test_scores_unchanged": true,
+  "native_event_metrics_before_dedup": true,
+  "dedup_evidence_counts_preserved": true,
+  "unit_tests": 25,
+  "auditor_sha256": "67bb0929a737fb75c86c711747608165062d72fbd00734d67330630455b9ea33",
+  "evaluation_class": "known-data development regression; no new blind test"
+}

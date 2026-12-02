@@ -1,0 +1,74 @@
+{
+  "code": {
+    "detect.py": "ffa6da0df60d2f9760a5ec80bd2c75435843227a933cedbbc800e42125d3a036",
+    "improve_v2.py": "55b1feeb5ff69f6760dd64488221eea1b7c0055e1d8dcf8d8b4ef03a3de97944",
+    "policy-v2.json": "75771f6f99435bf4f37b9bbb00b236d9262ce2da921866bb3a925c1b2eccb551"
+  },
+  "data_checksum_manifest_sha256": "1e8bd2a68743451eabafbe3a3baae7bc070be12d09d7f29af6b84bb0c1c3f2a5",
+  "evaluation_class": "Development regression: original test and auxiliary were already seen; no new independent holdout",
+  "policy": {
+    "allowed_source_subjects": [
+      [
+        "boutique",
+        "checkoutservice"
+      ]
+    ],
+    "authorization_scope": "offline lab L4 policy deviation inferred from trusted Kubernetes/kernel metadata; not cryptographic peer authentication, API method authorization or enforcement",
+    "dedup_seconds": 10,
+    "evaluation_class": "development regression on previously seen cohort; NOT new holdout",
+    "high_rules": [
+      "serviceaccount_policy_deviation",
+      "sensitive_file_permission",
+      "shell_descendant_network_tool"
+    ],
+    "identity_source": "Pod UID bound to namespace/serviceAccountName in before snapshot; reject if after disagrees",
+    "limits": [
+      "compromised allowed identity can bypass service caller rule",
+      "standalone malicious shell may remain notice",
+      "sensitive file access can also be legitimate",
+      "network metadata cannot establish payload secrecy",
+      "no new unseen test or live latency claim"
+    ],
+    "max_parent_hops": 4,
+    "notice_rules": [
+      "shell_exec",
+      "network_tool_exec",
+      "unseen_exec_binary"
+    ],
+    "protected_service": "paymentservice",
+    "shell_lookback_seconds": 30,
+    "unknown_identity": "abstain and count missing coverage; never deny because identity is missing",
+    "version": "gd5-context-rules-v2",
+    "window_thresholds": "reuse v1 locked R5 unchanged"
+  },
+  "v1_candidate": {
+    "candidate_id": "R5-max-x1",
+    "config": "R5",
+    "multiplier": 1.0,
+    "statistic": "max",
+    "thresholds": {
+      "bytes_requested_rate": 63756.8,
+      "distinct_destination_ports": 21.0,
+      "tcp_attempt_rate": 1.0,
+      "tcp_send_rate": 139.0
+    }
+  },
+  "v1_result_hashes": {
+    "SHA256SUMS": "a400e20325960e3b689f2731bd4a7e625f6df0eae5a047aa84ee387752e118bf",
+    "auxiliary-events.json": "80e7998530649293e7c51d1ba0e487069af319fb733d8d694f5dd7023d7b0549",
+    "auxiliary-known-admin-event-alerts.ndjson.gz": "d1a0b9602077b6325d739e6dc6e5e76ba6e33250dad86b729d5aa55bf3648865",
+    "auxiliary-windows.json": "9af84e01ac0ceecae98c105faebc9bda33eee30154f5585515deb7d1385c10e0",
+    "evaluation-manifest.json": "b689d1fccca8ca2a4e1e0b1a4137c9f8395b1ca44a4407716ada1290d007a444",
+    "fitted.json": "cf2d8bfa94e6880d02fbffaed56ab79271a8025954e9cbe69776236fa6e7e656",
+    "independent-evaluation-audit.json": "79c798d444b9117f639273cf71af314e439248de79d4a0db6afe6f405bbd5dbe",
+    "locked.json": "51a8f71e814182d267548f5201d6fbb7acfddc8d68dc2c5fca064050d0919b3f",
+    "run-provenance.json": "bbb12fb581c3436c9ce39cfdfd19dad10f8853d6e673688ee96eeecb4e62c2a0",
+    "test-event-alerts.ndjson.gz": "928bb6bf118deaf728351841f91dc8b5630542994248d0aa6a52bf7f19d39e6b",
+    "test-events.json": "ce19eeaa4c77fb122c05b27d9657df624e8bc136cb72b7659ff847b9f4edd81c",
+    "test-window-alerts.ndjson.gz": "eccd628274b8ebce2581c28e0bb01ffc4c86bc8b453a66a54b9322c3bb74a533",
+    "test-windows.json": "893fd6024f8ac05591d8e0258e9990bf2556a450b8efc2fe79dcf2496ef6e155",
+    "validation-candidates.json": "747e1309433fb477e5629235654d7587516646a502e3d1d4de3a2c6ee6a0d5c6",
+    "validation-event-alerts.ndjson.gz": "5ebd3256e031570c686e8eb594f9b65f3cac44305f44526b6e0f919a0f07486a",
+    "validation-events.json": "d301772a73d28cea6ffd269f8f5e4c66f8464bc0dd7f345e9ab98dfec94f13e2"
+  }
+}

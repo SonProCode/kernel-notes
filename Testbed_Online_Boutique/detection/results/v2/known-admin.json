@@ -1,0 +1,44 @@
+{
+  "attack_run_high_detected": null,
+  "evaluation_class": "known-data regression",
+  "family": "S0-admin-known",
+  "first_attack_ns": null,
+  "high_metrics": {
+    "f1": null,
+    "fn": 0,
+    "fp": 0,
+    "fpr": 0.0,
+    "precision": null,
+    "recall": null,
+    "tn": 5931,
+    "total": 5955,
+    "tp": 0,
+    "unknown": 24,
+    "unknown_alerts": 0
+  },
+  "high_rule_event_matches": {},
+  "identity_coverage": {
+    "identity_known": 8,
+    "protected_service_events": 8
+  },
+  "incident_counts": {
+    "notice": 2
+  },
+  "notice_metrics": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 1,
+    "fpr": 0.0001686056314280897,
+    "precision": 0.0,
+    "recall": null,
+    "tn": 5930,
+    "total": 5955,
+    "tp": 0,
+    "unknown": 24,
+    "unknown_alerts": 0
+  },
+  "offline_event_time_offset_seconds": null,
+  "original_split": "auxiliary",
+  "run_id": "s0-s5-control-20261125T115338Z-2022595",
+  "variant": "known_authorized_admin"
+}

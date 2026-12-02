@@ -1,5 +1,7 @@
 # GĐ5: bộ luật phát hiện đầu tiên
 
+**Đã có [v2 với danh tính ServiceAccount, ngữ cảnh process và phân tầng cảnh báo](V2.md).** Trang này giữ hướng dẫn và kết quả v1 để so sánh; v2 không viết đè v1 và được báo cáo là kiểm tra hồi quy trên dữ liệu đã biết.
+
 Bộ này **phân tích offline dữ liệu lab đã hậu kiểm**. Không cài thêm phần mềm trên VM, không tự chặn kết nối, không deploy detector live và không huấn luyện GNN/ML. Mục tiêu là có baseline đơn giản, tái lập được để biết tín hiệu nào đang hữu ích và tín hiệu nào còn thiếu.
 
 ## 1. Hai nhánh cùng mục đích nhưng đơn vị khác nhau

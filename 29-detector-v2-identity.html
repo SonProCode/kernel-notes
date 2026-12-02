@@ -1,0 +1,124 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detector v2 · Danh tính và ngữ cảnh · Kernel Notes</title><meta name="description" content="Bổ sung ServiceAccount cho S2, phân tầng shell quản trị và giữ đầy đủ bằng chứng hồi quy.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell bar">
+<a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
+<nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
+<a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 28 · LAB THỰC TẾ · GĐ5 · v2 · 8 PHÚT ĐỌC</div>
+<h1>Detector v2 · Danh tính và ngữ cảnh</h1><p>Bổ sung ServiceAccount cho S2, phân tầng shell quản trị và giữ đầy đủ bằng chứng hồi quy.</p></header>
+<div class="shell reading"><article class="prose"><p>Ngày 02/12/2026. Bản v2 cải thiện phần S2 và phân tầng cảnh báo runtime, giữ nguyên dữ liệu và toàn bộ kết quả v1. <strong>Đây là cải tiến trên dữ liệu đã biết, không phải kết quả test mới hoặc detector đã hoàn hảo.</strong></p>
+<h2 id="1-vi-sao-v1-bo-sot-s2">1. Vì sao v1 bỏ sót S2?</h2>
+<p>V1 chỉ kiểm cạnh Service khi biết role nguồn. Pod mô phỏng có role chưa xác định nên v1 abstain. Nhưng snapshot Kubernetes có <code>spec.serviceAccountName</code> và namespace của chính Pod UID đó. V2 bổ sung ngữ cảnh này để đối chiếu policy bảo vệ paymentservice.</p>
+<p>ServiceAccount là danh tính của workload trong namespace. <a href="https://kubernetes.io/docs/concepts/security/service-accounts/">Tài liệu Kubernetes chính thức</a>. <strong>Quyền gọi payment trong v2 là policy của lab tự khai báo</strong>, không phải Kubernetes tự động áp quyền đó chỉ vì có ServiceAccount.</p>
+<p>Policy v2: chỉ subject <code>(boutique, checkoutservice)</code> được gọi paymentservice. Nguồn có danh tính được đối chiếu nhưng không thuộc allowlist sẽ tạo cảnh báo <code>serviceaccount_policy_deviation</code>. Đích phải ánh xạ được IP+cổng như bộ chuẩn bị dữ liệu.</p>
+<p>Ví dụ:</p>
+<table>
+<thead>
+<tr>
+<th>Trường hợp</th>
+<th>Quyết định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod dùng SA checkoutservice trong namespace boutique gọi payment</td>
+<td>Không cảnh báo lệch policy</td>
+</tr>
+<tr>
+<td>Pod dùng SA frontend hoặc SA bất kỳ khác gọi payment</td>
+<td>Cảnh báo lệch policy</td>
+</tr>
+<tr>
+<td>Thiếu snapshot/Pod UID không đối chiếu được/SA mâu thuẫn</td>
+<td>Abstain, đếm thiếu độ phủ; không tự kết luận attack</td>
+</tr>
+</tbody>
+</table>
+<p>UID chỉ để ghép kernel event với Pod metadata. SA của một actor có thể chứa số ngẫu nhiên, nhưng code <strong>không phân tích tiền tố, tên kịch bản hay số run</strong>. Đổi tên một SA không được cấp quyền sang tên ngẫu nhiên khác vẫn cho cùng kết quả, đã có test kiểm tra. Allowlist chỉ chứa danh tính nghiệp vụ đã khai báo độc lập.</p>
+<p>Snapshot trước là nguồn danh tính; snapshot sau chỉ là gate từ chối metadata mâu thuẫn. Kiểm thời điểm tạo/xóa Pod. Phạm vi hiện tại là replay offline với metadata Kubernetes/kernel tin cậy. Chưa có watch identity theo thời gian cho live, chưa xác thực peer bằng mTLS và không nhận diện được phương thức gRPC Charge.</p>
+<h2 id="2-vi-sao-khong-xoa-canh-bao-shell-quan-tri">2. Vì sao không xóa cảnh báo shell quản trị?</h2>
+<p>Một shell mới có thể là operator hợp lệ. Xóa mọi shell hoặc whitelist chuỗi health-check có thể che hoạt động độc hại. V2 dùng hai mức:</p>
+<ul>
+<li><strong>Notice:</strong> shell, công cụ mạng hoặc binary chưa thấy trong train. Luôn giữ lại để điều tra; không mặc định là hành vi độc hại.</li>
+<li><strong>High:</strong> truy cập đường dẫn thuộc policy file nhạy cảm, lệch policy danh tính gọi payment, hoặc công cụ mạng có tổ tiên shell được quan sát gần đây trong cùng Pod.</li>
+</ul>
+<p>Ví dụ chuỗi <code>shell → Python → curl</code>: theo exec_id/parent_exec_id tối đa bốn bước, cùng Pod UID, shell được quan sát trong 30 giây gần nhất thì phát high. Không lấy process tương lai hoặc process ở Pod khác để ghép. Khoảng 30 giây là tham số thiết kế cố định cho v2, chưa được chứng minh tối ưu.</p>
+<p>Một shell quản trị đứng riêng còn notice. Nếu sau đó truy cập file nhạy cảm hoặc tạo chuỗi nguy cơ thì vẫn có high; không có whitelist theo tên actor, argv chứa healthz hoặc receipt “được phép”. File nhạy cảm cũng có thể được truy cập hợp lệ nên high vẫn là tín hiệu cần xem xét, không phải chứng minh tội phạm.</p>
+<p>Đây là <strong>thay đổi phân tầng mức độ</strong>, không được trình bày là mọi false positive đã biến mất. Ba shell S3 có thể chỉ còn notice khi đứng riêng; native event recall không tăng đồng đều ở mọi loại hành vi.</p>
+<h2 id="3-causal-replay-va-gom-incident">3. Causal replay và gom incident</h2>
+<p>Canonical gốc chưa sắp toàn cục. V2 sắp timestamp_ns trong một run trước khi dựng process graph, dùng metadata đã xuất hiện trước thời điểm quyết định. Nhãn và receipt không đi vào predictor. Những sự kiện setup/warm-up có thể cung cấp quan hệ process quan sát trước đó, nhưng chỉ pha đánh giá đã chốt mới được chấm điểm.</p>
+<p>Cảnh báo cùng Pod, rule, đích và level được gom nếu cách lần khớp trước không quá 10 giây. Một incident giữ mốc đầu/cuối, raw reference đầu/cuối và số sự kiện. Toàn bộ alert native còn ở log để truy vết. <strong>TP/FP/FN được tính trước dedup</strong>, nên gom incident không làm số đo tốt hơn giả tạo.</p>
+<p>Incident grouping này hiện áp dụng nhánh sự kiện. Nhánh window giữ nguyên v1, gồm cả cách đếm và giới hạn của các cửa sổ chồng lấn.</p>
+<h2 id="4-ket-qua-thuc-te-tren-cohort-cu">4. Kết quả thực tế trên cohort cũ</h2>
+<p>Replay 24 case chính và một run quản trị riêng. Các split train/validation/test cũ chỉ còn là nhóm báo cáo của dữ liệu đã biết; không dùng tên split để tuyên bố test mới chưa thấy.</p>
+<table>
+<thead>
+<tr>
+<th>Phần cải thiện</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2 — native event khớp nhãn</td>
+<td>34/34, 35/35 và 34/34 ở ba lượt cũ: tổng 103/103</td>
+</tr>
+<tr>
+<td>S3 — high native event</td>
+<td>18/39 ở mỗi lượt; file permission và chuỗi công cụ; các notice vẫn lưu</td>
+</tr>
+<tr>
+<td>Cả hai nhánh, mức run</td>
+<td>15/15 run attack cũ có ít nhất một cảnh báo khớp nhãn</td>
+</tr>
+<tr>
+<td>Quản trị hợp lệ riêng</td>
+<td>0 high FP trên 5.931 normal events; <strong>1 notice FP vẫn còn</strong></td>
+</tr>
+<tr>
+<td>Nhánh window</td>
+<td>Tái dùng đúng R5-max-x1 và bốn ngưỡng v1, không tìm threshold mới</td>
+</tr>
+<tr>
+<td>Test cũ, window</td>
+<td>Vẫn 162 TP, 101 FN, 0 FP/31.035 normal, 177 cảnh báo unknown</td>
+</tr>
+</tbody>
+</table>
+<p>Sự kiện high toàn cohort: 160 TP, 5.878 FN, 0 FP trên 1.274.208 normal events; <strong>80 high ở nhóm unknown</strong> chưa thể phân loại đúng/sai. Các số này có đơn vị kernel event, không thể cộng với window metrics. Native-event recall toàn bộ attack vẫn thấp vì nhánh này không thay nhánh thống kê S4/S5.</p>
+<p>24 high incidents và 33 notice incidents thuộc nhánh sự kiện trên cohort chính. Đây không phải số cuộc tấn công và không bao gồm gom incident của nhánh window.</p>
+<p><strong>15/15 run không có nghĩa phát hiện 100% attack events hoặc operation.</strong> Chỉ cần một cảnh báo trùng nhãn đã làm run được đánh dấu. S1/S4/S5 vẫn dựa một phần hoặc hoàn toàn vào thống kê mạng. S5 hiện chỉ là tín hiệu lưu lượng, chưa biết nội dung có bí mật hay không.</p>
+<h2 id="5-kiem-tra-va-bang-chung-tai-lap">5. Kiểm tra và bằng chứng tái lập</h2>
+<ul>
+<li>25 unit tests gồm bảy test v1 và 18 test v2: danh tính được/không được phép, đổi tên SA ngẫu nhiên, thiếu/mâu thuẫn namespace, ngoài lifetime Pod, causal order, chain khác Pod, hết lookback, dedup và không dùng nhãn làm input.</li>
+<li>Có test ghi nhận giới hạn: workload bị chiếm quyền nhưng vẫn dùng danh tính được phép có thể qua rule caller; cùng metadata truyền dữ liệu phải cho cùng quyết định dù nhãn khác.</li>
+<li>Audit độc lập đọc alert, ghép lại canonical/ground truth để tính TP/FP/TN/FN/unknown trên 25 run; kiểm conservation số sự kiện sau dedup và hash snapshot danh tính.</li>
+<li>Hash code và policy được đóng băng trước khi score. Hash tất cả kết quả v1 được kiểm lại, v1 không bị sửa. Ngưỡng và điểm window test cũ phải khớp nguyên bản.</li>
+</ul>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/policy-v2.json">Policy v2</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/improve_v2.py">Code</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2/frozen.json">Khóa và provenance</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2/regression.json">Kết quả 24 run</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2/known-admin.json">Quản trị hợp lệ</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2/independent-audit.json">Audit độc lập</a>.</p>
+<h2 id="6-chay-lai-tren-may-phan-tich">6. Chạy lại trên máy phân tích</h2>
+<p>Từ thư mục có detection/ và derived/, cài dependency như v1. Cần cả dataset chính, tập quản trị riêng và snapshot gốc trong runs/.</p>
+<pre><code class="language-powershell">python -m unittest discover -s detection -p 'test*.py' -v
+python detection/improve_v2.py --output detection/results/reproduction-v2-01
+</code></pre>
+<p>Lệnh không ghi đè output có sẵn. Linux dùng Python trong venv tương tự. Đây là replay offline, giữ projection của một run và process graph trong RAM; chạy trên máy phân tích, không đặt trên worker đang phục vụ ứng dụng.</p>
+<p>Audit kết quả v2 đã phát hành:</p>
+<pre><code class="language-powershell">python detection/audit_v2.py
+</code></pre>
+<p><code>alerts/&lt;run&gt;.ndjson.gz</code> chứa native evidence, <code>incidents/&lt;run&gt;.json</code> là bản gom để xem nhanh, <code>identities/&lt;run&gt;.json</code> ghi subject và hash snapshot. Nhãn chỉ nằm ở ground truth và scorer; alert log không lấy nhãn làm lý do phát hiện.</p>
+<h2 id="7-dieu-kien-de-chot-cho-luan-van">7. Điều kiện để chốt cho luận văn</h2>
+<p>Bản này giải quyết được nguyên nhân bỏ sót S2 của v1 trên cohort hiện có. Tuy nhiên, cần một đợt dữ liệu mới chưa dùng để phát triển để kiểm tra khả năng tổng quát. Tối thiểu nên có caller SA được phép/không được phép gọi payment, thao tác operator hợp lệ đa dạng, thay Pod UID/SA ngẫu nhiên, truyền hợp lệ cùng metadata với S5 và workload được phép nhưng bị xâm nhập.</p>
+<p>Giữ nguyên v2 trước đợt đó; không tinh chỉnh rồi tiếp tục gọi cùng bộ dữ liệu là unseen test. Muốn đánh giá L7, live latency hay enforcement cần nguồn đo và triển khai tương ứng. Các giới hạn về actor mô phỏng, ba lượt/kịch bản, unknown, đường dẫn file được theo dõi và không đầy đủ syscall vẫn còn.</p>
+<p>Vì vậy kết luận hiện tại là <strong>v2 tốt hơn có bằng chứng hồi quy</strong>, không phải detector hoàn hảo hoặc đã được kiểm chứng cho production.</p><div class="finish"><button class="button" data-complete="29-detector-v2-identity" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="28-gd5-luat-phat-hien.html">← GĐ5 · Luật phát hiện và kết quả đầu tiên</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<ul>
+<li><a href="#1-vi-sao-v1-bo-sot-s2">1. Vì sao v1 bỏ sót S2?</a></li>
+<li><a href="#2-vi-sao-khong-xoa-canh-bao-shell-quan-tri">2. Vì sao không xóa cảnh báo shell quản trị?</a></li>
+<li><a href="#3-causal-replay-va-gom-incident">3. Causal replay và gom incident</a></li>
+<li><a href="#4-ket-qua-thuc-te-tren-cohort-cu">4. Kết quả thực tế trên cohort cũ</a></li>
+<li><a href="#5-kiem-tra-va-bang-chung-tai-lap">5. Kiểm tra và bằng chứng tái lập</a></li>
+<li><a href="#6-chay-lai-tren-may-phan-tich">6. Chạy lại trên máy phân tích</a></li>
+<li><a href="#7-dieu-kien-de-chot-cho-luan-van">7. Điều kiện để chốt cho luận văn</a></li>
+</ul>
+</div>
+</aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>

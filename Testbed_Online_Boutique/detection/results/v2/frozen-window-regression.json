@@ -1,0 +1,572 @@
+{
+  "test": {
+    "attack_run_detection_fraction": 0.6,
+    "candidate": {
+      "candidate_id": "R5-max-x1",
+      "config": "R5",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 63756.8,
+        "distinct_destination_ports": 21.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 139.0
+      }
+    },
+    "mean_detected_event_time_offset_seconds": 2.933266323333333,
+    "overall": {
+      "f1": 0.7623529411764706,
+      "fn": 101,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.6159695817490495,
+      "tn": 31035,
+      "total": 36053,
+      "tp": 162,
+      "unknown": 4755,
+      "unknown_alerts": 177
+    },
+    "runs": [
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 3.042690305,
+        "family": "S1",
+        "metrics": {
+          "f1": 0.8,
+          "fn": 6,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "tn": 2671,
+          "total": 2912,
+          "tp": 12,
+          "unknown": 223,
+          "unknown_alerts": 0
+        },
+        "run_id": "s1-20261128T062636Z-3204135",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S4",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 3866,
+          "total": 4082,
+          "tp": 0,
+          "unknown": 216,
+          "unknown_alerts": 0
+        },
+        "run_id": "s0-s4-control-20261128T063827Z-3224548",
+        "variant": "control"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 0.9204104,
+        "family": "S4",
+        "metrics": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 2681,
+          "total": 4099,
+          "tp": 94,
+          "unknown": 1324,
+          "unknown_alerts": 177
+        },
+        "run_id": "s4-20261128T065136Z-3252515",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S5",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 3459,
+          "total": 3669,
+          "tp": 0,
+          "unknown": 210,
+          "unknown_alerts": 0
+        },
+        "run_id": "s0-s5-control-20261128T070454Z-3280659",
+        "variant": "control"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 4.836698265,
+        "family": "S5",
+        "metrics": {
+          "f1": 0.9333333333333333,
+          "fn": 8,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.875,
+          "tn": 2682,
+          "total": 3714,
+          "tp": 56,
+          "unknown": 968,
+          "unknown_alerts": 0
+        },
+        "run_id": "s5-20261128T071737Z-3307619",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": false,
+        "event_time_offset_seconds": null,
+        "family": "S2",
+        "metrics": {
+          "f1": 0.0,
+          "fn": 63,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2703,
+          "total": 3525,
+          "tp": 0,
+          "unknown": 759,
+          "unknown_alerts": 0
+        },
+        "run_id": "s2-20261128T073020Z-3334713",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": false,
+        "event_time_offset_seconds": null,
+        "family": "S3",
+        "metrics": {
+          "f1": 0.0,
+          "fn": 24,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2655,
+          "total": 3734,
+          "tp": 0,
+          "unknown": 1055,
+          "unknown_alerts": 0
+        },
+        "run_id": "s3-20261128T074305Z-3356835",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S0",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 10318,
+          "total": 10318,
+          "tp": 0
+        },
+        "run_id": "s0-20261128T075615Z-3379497",
+        "variant": "action"
+      }
+    ],
+    "unit": "event-bearing Pod windows; overlapping rows are dependent; no population FPR or live latency claim"
+  },
+  "train": {
+    "attack_run_detection_fraction": 0.6,
+    "candidate": {
+      "candidate_id": "R5-max-x1",
+      "config": "R5",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 63756.8,
+        "distinct_destination_ports": 21.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 139.0
+      }
+    },
+    "mean_detected_event_time_offset_seconds": 2.7860558093333334,
+    "overall": {
+      "f1": 0.7641509433962265,
+      "fn": 100,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.6183206106870229,
+      "tn": 30930,
+      "total": 35986,
+      "tp": 162,
+      "unknown": 4794,
+      "unknown_alerts": 182
+    },
+    "runs": [
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 2.638891196,
+        "family": "S1",
+        "metrics": {
+          "f1": 0.8275862068965517,
+          "fn": 5,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "tn": 2658,
+          "total": 2914,
+          "tp": 12,
+          "unknown": 239,
+          "unknown_alerts": 0
+        },
+        "run_id": "s1-20261125T181115Z-2520089",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S4",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 3801,
+          "total": 4015,
+          "tp": 0,
+          "unknown": 214,
+          "unknown_alerts": 0
+        },
+        "run_id": "s0-s4-control-20261125T182317Z-2540872",
+        "variant": "control"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 1.004494412,
+        "family": "S4",
+        "metrics": {
+          "f1": 0.9947089947089947,
+          "fn": 1,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.9894736842105263,
+          "tn": 2670,
+          "total": 4084,
+          "tp": 94,
+          "unknown": 1319,
+          "unknown_alerts": 182
+        },
+        "run_id": "s4-20261125T183702Z-2569785",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": false,
+        "event_time_offset_seconds": null,
+        "family": "S2",
+        "metrics": {
+          "f1": 0.0,
+          "fn": 63,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2685,
+          "total": 3493,
+          "tp": 0,
+          "unknown": 745,
+          "unknown_alerts": 0
+        },
+        "run_id": "s2-20261125T185037Z-2598301",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S0",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 10344,
+          "total": 10344,
+          "tp": 0
+        },
+        "run_id": "s0-20261125T190326Z-2620476",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S5",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 3440,
+          "total": 3651,
+          "tp": 0,
+          "unknown": 211,
+          "unknown_alerts": 0
+        },
+        "run_id": "s0-s5-control-20261128T035230Z-2912483",
+        "variant": "control"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 4.71478182,
+        "family": "S5",
+        "metrics": {
+          "f1": 0.9333333333333333,
+          "fn": 8,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.875,
+          "tn": 2668,
+          "total": 3677,
+          "tp": 56,
+          "unknown": 945,
+          "unknown_alerts": 0
+        },
+        "run_id": "s5-20261128T040558Z-2939902",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": false,
+        "event_time_offset_seconds": null,
+        "family": "S3",
+        "metrics": {
+          "f1": 0.0,
+          "fn": 23,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2664,
+          "total": 3808,
+          "tp": 0,
+          "unknown": 1121,
+          "unknown_alerts": 0
+        },
+        "run_id": "s3-20261128T041858Z-2966962",
+        "variant": "action"
+      }
+    ],
+    "unit": "event-bearing Pod windows; overlapping rows are dependent; no population FPR or live latency claim"
+  },
+  "validation": {
+    "attack_run_detection_fraction": 0.6,
+    "candidate": {
+      "candidate_id": "R5-max-x1",
+      "config": "R5",
+      "multiplier": 1.0,
+      "statistic": "max",
+      "thresholds": {
+        "bytes_requested_rate": 63756.8,
+        "distinct_destination_ports": 21.0,
+        "tcp_attempt_rate": 1.0,
+        "tcp_send_rate": 139.0
+      }
+    },
+    "mean_detected_event_time_offset_seconds": 2.6432501876666668,
+    "overall": {
+      "f1": 0.7576470588235295,
+      "fn": 103,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.6098484848484849,
+      "tn": 30683,
+      "total": 35719,
+      "tp": 161,
+      "unknown": 4772,
+      "unknown_alerts": 96
+    },
+    "runs": [
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S0",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 10255,
+          "total": 10255,
+          "tp": 0
+        },
+        "run_id": "s0-20261128T043218Z-2989790",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": false,
+        "event_time_offset_seconds": null,
+        "family": "S3",
+        "metrics": {
+          "f1": 0.0,
+          "fn": 24,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2627,
+          "total": 3756,
+          "tp": 0,
+          "unknown": 1105,
+          "unknown_alerts": 0
+        },
+        "run_id": "s3-20261128T045511Z-3028084",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 1.181727544,
+        "family": "S4",
+        "metrics": {
+          "f1": 0.9947089947089947,
+          "fn": 1,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.9894736842105263,
+          "tn": 2607,
+          "total": 4006,
+          "tp": 94,
+          "unknown": 1304,
+          "unknown_alerts": 96
+        },
+        "run_id": "s4-20261128T050844Z-3051251",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S4",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 3780,
+          "total": 3995,
+          "tp": 0,
+          "unknown": 215,
+          "unknown_alerts": 0
+        },
+        "run_id": "s0-s4-control-20261128T052217Z-3079434",
+        "variant": "control"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 2.6882041,
+        "family": "S1",
+        "metrics": {
+          "f1": 0.8275862068965517,
+          "fn": 5,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "tn": 2652,
+          "total": 2906,
+          "tp": 12,
+          "unknown": 237,
+          "unknown_alerts": 0
+        },
+        "run_id": "s1-20261128T053537Z-3107221",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": true,
+        "event_time_offset_seconds": 4.059818919,
+        "family": "S5",
+        "metrics": {
+          "f1": 0.9166666666666666,
+          "fn": 10,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.8461538461538461,
+          "tn": 2658,
+          "total": 3662,
+          "tp": 55,
+          "unknown": 939,
+          "unknown_alerts": 0
+        },
+        "run_id": "s5-20261128T054735Z-3127763",
+        "variant": "action"
+      },
+      {
+        "attack_run_detected": null,
+        "event_time_offset_seconds": null,
+        "family": "S5",
+        "metrics": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": null,
+          "tn": 3420,
+          "total": 3635,
+          "tp": 0,
+          "unknown": 215,
+          "unknown_alerts": 0
+        },
+        "run_id": "s0-s5-control-20261128T060058Z-3155443",
+        "variant": "control"
+      },
+      {
+        "attack_run_detected": false,
+        "event_time_offset_seconds": null,
+        "family": "S2",
+        "metrics": {
+          "f1": 0.0,
+          "fn": 63,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2684,
+          "total": 3504,
+          "tp": 0,
+          "unknown": 757,
+          "unknown_alerts": 0
+        },
+        "run_id": "s2-20261128T061349Z-3182015",
+        "variant": "action"
+      }
+    ],
+    "unit": "event-bearing Pod windows; overlapping rows are dependent; no population FPR or live latency claim"
+  }
+}

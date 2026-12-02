@@ -1,0 +1,17 @@
+{
+  "evaluation_class": "development regression on previously seen cohort; NOT new holdout",
+  "limitations": [
+    "compromised allowed identity can bypass service caller rule",
+    "standalone malicious shell may remain notice",
+    "sensitive file access can also be legitimate",
+    "network metadata cannot establish payload secrecy",
+    "no new unseen test or live latency claim"
+  ],
+  "main_cases": 24,
+  "new_blind_test": false,
+  "original_v1_unchanged": true,
+  "policy_sha256": "75771f6f99435bf4f37b9bbb00b236d9262ce2da921866bb3a925c1b2eccb551",
+  "status": "regression_complete",
+  "supplemental_cases": 1,
+  "thresholds_retuned": false
+}

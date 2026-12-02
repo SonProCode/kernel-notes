@@ -1,0 +1,19 @@
+[
+  {
+    "destination_service": "paymentservice",
+    "first_ns": 1795844690529472840,
+    "first_ref": {
+      "raw_file": "raw/lab-w2.ndjson",
+      "raw_line": 38951
+    },
+    "last_ns": 1795844690529472840,
+    "last_ref": {
+      "raw_file": "raw/lab-w2.ndjson",
+      "raw_line": 38951
+    },
+    "level": "high",
+    "observed_events": 1,
+    "pod_uid": "3229af47-bdd3-407e-ae9d-30cdc832eb59",
+    "rule": "serviceaccount_policy_deviation"
+  }
+]

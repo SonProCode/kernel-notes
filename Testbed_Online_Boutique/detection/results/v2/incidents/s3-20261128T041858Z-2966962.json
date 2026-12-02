@@ -1,0 +1,257 @@
+[
+  {
+    "destination_service": null,
+    "first_ns": 1795840091075550140,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 43850
+    },
+    "last_ns": 1795840091075550140,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 43850
+    },
+    "level": "notice",
+    "observed_events": 1,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "shell_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840091075550140,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 43850
+    },
+    "last_ns": 1795840094083356695,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 44107
+    },
+    "level": "notice",
+    "observed_events": 6,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "unseen_exec_binary"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840091893056716,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 43951
+    },
+    "last_ns": 1795840093495421977,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 44070
+    },
+    "level": "high",
+    "observed_events": 4,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "shell_descendant_network_tool"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840091893056716,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 43951
+    },
+    "last_ns": 1795840093495421977,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 44070
+    },
+    "level": "notice",
+    "observed_events": 4,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "network_tool_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840094061833717,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 44104
+    },
+    "last_ns": 1795840094068014161,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 44105
+    },
+    "level": "high",
+    "observed_events": 2,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "sensitive_file_permission"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840121072829346,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 46972
+    },
+    "last_ns": 1795840121072829346,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 46972
+    },
+    "level": "notice",
+    "observed_events": 1,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "shell_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840121072829346,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 46972
+    },
+    "last_ns": 1795840123822965609,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 47166
+    },
+    "level": "notice",
+    "observed_events": 6,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "unseen_exec_binary"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840121680381976,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 46980
+    },
+    "last_ns": 1795840123263792370,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 47126
+    },
+    "level": "high",
+    "observed_events": 4,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "shell_descendant_network_tool"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840121680381976,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 46980
+    },
+    "last_ns": 1795840123263792370,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 47126
+    },
+    "level": "notice",
+    "observed_events": 4,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "network_tool_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840123807096689,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 47163
+    },
+    "last_ns": 1795840123807158853,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 47164
+    },
+    "level": "high",
+    "observed_events": 2,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "sensitive_file_permission"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840151073048883,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49294
+    },
+    "last_ns": 1795840151073048883,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49294
+    },
+    "level": "notice",
+    "observed_events": 1,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "shell_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840151073048883,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49294
+    },
+    "last_ns": 1795840154761877502,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49686
+    },
+    "level": "notice",
+    "observed_events": 6,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "unseen_exec_binary"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840152553021538,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49449
+    },
+    "last_ns": 1795840154175758930,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49634
+    },
+    "level": "high",
+    "observed_events": 4,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "shell_descendant_network_tool"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840152553021538,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49449
+    },
+    "last_ns": 1795840154175758930,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49634
+    },
+    "level": "notice",
+    "observed_events": 4,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "network_tool_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795840154748894774,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49683
+    },
+    "last_ns": 1795840154748953632,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 49684
+    },
+    "level": "high",
+    "observed_events": 2,
+    "pod_uid": "354ed9ca-f26f-43ac-b7b9-c75f088f0ea9",
+    "rule": "sensitive_file_permission"
+  }
+]

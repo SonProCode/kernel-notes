@@ -1,0 +1,16 @@
+{
+  "version": "gd5-context-rules-v2",
+  "evaluation_class": "development regression on previously seen cohort; NOT new holdout",
+  "protected_service": "paymentservice",
+  "allowed_source_subjects": [["boutique", "checkoutservice"]],
+  "identity_source": "Pod UID bound to namespace/serviceAccountName in before snapshot; reject if after disagrees",
+  "unknown_identity": "abstain and count missing coverage; never deny because identity is missing",
+  "shell_lookback_seconds": 30,
+  "max_parent_hops": 4,
+  "dedup_seconds": 10,
+  "high_rules": ["serviceaccount_policy_deviation", "sensitive_file_permission", "shell_descendant_network_tool"],
+  "notice_rules": ["shell_exec", "network_tool_exec", "unseen_exec_binary"],
+  "window_thresholds": "reuse v1 locked R5 unchanged",
+  "authorization_scope": "offline lab L4 policy deviation inferred from trusted Kubernetes/kernel metadata; not cryptographic peer authentication, API method authorization or enforcement",
+  "limits": ["compromised allowed identity can bypass service caller rule", "standalone malicious shell may remain notice", "sensitive file access can also be legitimate", "network metadata cannot establish payload secrecy", "no new unseen test or live latency claim"]
+}

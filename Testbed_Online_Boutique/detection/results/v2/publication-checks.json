@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "same_dataset_manifest_as_v1": true,
+  "same_train_statistics_as_v1": true,
+  "same_dataset_checksums_as_v1": true,
+  "v2_core_matches_frozen_hash": true,
+  "v1_regression_tests_passed": 7,
+  "v2_context_tests_passed": 18
+}
