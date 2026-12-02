@@ -5,9 +5,10 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 29 · LAB THỰC TẾ · GĐ5 · Hậu kiểm · 5 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 29 · LAB THỰC TẾ · GĐ5 · Hậu kiểm · 11 PHÚT ĐỌC</div>
 <h1>Detector v2.1 · Hậu kiểm và sửa lỗi</h1><p>Tái hiện lỗi v2, khôi phục rule và kiểm lại metadata, thời gian cùng toàn bộ incident.</p></header>
 <div class="shell reading"><article class="prose"><p>Ngày 02/12/2026. Kiểm tra lần này tìm được lỗi thật trong v2, dù v2 đã qua bộ test trước đó. V2.1 sửa các lỗi bên dưới, giữ nguyên code/kết quả v1/v2 để tái hiện và đối chiếu. Dữ liệu chuẩn bị và ngưỡng window v1 không thay đổi.</p>
+<p><strong>Hậu kiểm bổ sung cùng ngày:</strong> audit đếm điểm/incident cũ chưa đủ để chứng minh lý do cảnh báo đúng. Đã bổ sung cách tính tham chiếu và thí nghiệm cố ý sửa sai trên bản sao ở mục 6. Không tạo thêm phiên bản detector hoặc sửa số đo lịch sử trong lần bổ sung này.</p>
 <h2 id="1-cac-loi-da-tai-hien">1. Các lỗi đã tái hiện</h2>
 <table>
 <thead>
@@ -81,13 +82,87 @@ python detection/audit_v21.py --output detection/results/reproduction-v21-01
 </code></pre>
 <h2 id="5-ket-luan-dung-pham-vi">5. Kết luận đúng phạm vi</h2>
 <p>V2 trước còn lỗi; v2.1 vá các lỗi đã tái hiện và bổ sung test để tránh chúng xuất hiện lại. Kết quả này không chứng minh đã hết mọi lỗi. Dữ liệu đều đã được dùng trong quá trình phát triển, không phải test độc lập mới.</p>
-<p>Các giới hạn chưa đổi: workload dùng danh tính được phép nhưng bị chiếm quyền có thể qua rule caller; shell độc hại đứng riêng có thể chỉ còn notice; file permission cũng có thể hợp lệ; metadata mạng chưa chứng minh payload bí mật; nhiều event unknown chưa thể chấm đúng/sai; chưa đo live latency hoặc enforcement. Cần đợt dữ liệu mới trước khi chốt hiệu quả detector cho luận văn.</p><div class="finish"><button class="button" data-complete="30-detector-v21-hau-kiem" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="29-detector-v2-identity.html">← Detector v2 · Danh tính và ngữ cảnh</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<p>Các giới hạn chưa đổi: workload dùng danh tính được phép nhưng bị chiếm quyền có thể qua rule caller; shell độc hại đứng riêng có thể chỉ còn notice; file permission cũng có thể hợp lệ; metadata mạng chưa chứng minh payload bí mật; nhiều event unknown chưa thể chấm đúng/sai; chưa đo live latency hoặc enforcement. Cần đợt dữ liệu mới trước khi chốt hiệu quả detector cho luận văn.</p>
+<h2 id="6-kiem-tra-chinh-bo-kiem-tra">6. Kiểm tra chính bộ kiểm tra</h2>
+<h3 id="vi-sao-audit-cu-van-co-the-bo-lot-loi">Vì sao audit cũ vẫn có thể bỏ lọt lỗi?</h3>
+<p>Ví dụ một kết nối TCP từ danh tính không được phép tới paymentservice được gắn high vì <code>serviceaccount_policy_deviation</code>. Nếu đổi tên lý do đó thành <code>sensitive_file_permission</code>, cảnh báo vẫn là high, số TP/FP vẫn giữ nguyên. Nhưng giải thích đã sai: bản ghi TCP này không phải sự kiện kiểm tra quyền file. Audit chỉ đếm điểm và gom incident có thể chấp nhận lỗi này nếu incident cũng bị đổi tên tương ứng.</p>
+<p>Thí nghiệm đã làm trên <strong>bản sao riêng</strong> của output v2.1: đổi 61 lý do cảnh báo trong một run S2 và đổi rule của incident đi kèm. Tổng số cảnh báo, mức high, thời gian, tham chiếu và kết quả phân loại giữ nguyên. Checksum của bản sao được tính lại để nó nhất quán nội bộ. Audit cũ thực sự vẫn báo đạt; bộ kiểm tra ý nghĩa mới từ chối ngay tại bằng chứng sai đầu tiên. Toàn bộ 85 file của bản phát hành gốc được đối chiếu hash trước/sau và giữ nguyên.</p>
+<p>Xem <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/review/20261202/mutation-check.json">biên bản thí nghiệm sửa sai</a>. Đây là kiểm tra xem bộ audit có bắt lỗi được hay không; không phải kết quả của một đợt tấn công mới. Script <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/reproduce_audit_mutation.py">reproduce_audit_mutation.py</a> chỉ cho tạo bản sao mới dưới <code>data-prep/_delivery/</code>, không ghi đè thư mục đã có.</p>
+<h3 id="cach-tinh-tham-chieu-hoat-dong-the-nao">Cách tính tham chiếu hoạt động thế nào?</h3>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/semantic_release_gate.py">semantic_release_gate.py</a> đọc sự kiện canonical và snapshot Kubernetes gốc, tự dựng lại danh tính Pod, role nguồn và ánh xạ Service/EndpointSlice. Nó kiểm hash của các nguồn metadata với bản kê đã lưu khi chuẩn bị dữ liệu. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/semantic_reference.py">semantic_reference.py</a> tự tính lại bốn rule high và ba rule notice, không import predictor và không nhận nhãn attack/normal để quyết định.</p>
+<p>Ví dụ với shell → Python → curl: detector dùng graph cập nhật theo luồng; tham chiếu tìm ngược trong lịch sử quan sát bất biến của cùng <code>(Pod UID, exec_id)</code> bằng tìm kiếm nhị phân. Nó chỉ lấy quan sát ở vị trí hiện tại hoặc trước đó, không lấy process cha xuất hiện ở tương lai. Hai cách triển khai phải cho cùng kết quả. Quy tắc đóng băng hiện tại dùng <strong>thời điểm quan sát gần nhất</strong>, không phải tuổi tính từ lần khởi chạy process: shell được quan sát lại có thể làm mới ngữ cảnh 30 giây. Đây là ngữ nghĩa của policy hiện tại, không phải bằng chứng nhân quả đầy đủ.</p>
+<p>Mỗi sự kiện trong khoảng đánh giá được kiểm cả có/không có cảnh báo, mức high/notice và tên từng rule. Vì vậy, bỏ mất cảnh báo, thêm cảnh báo hoặc giữ số lượng nhưng đổi lý do đều bị từ chối. Cách tính này độc lập về triển khai với predictor, do cùng tác giả xây dựng; không phải chứng nhận bởi bên kiểm định thứ ba. Nó kiểm sự phù hợp với policy đã khai báo, không chứng minh policy bao quát mọi cuộc tấn công.</p>
+<h3 id="bang-chung-cua-ban-hien-tai">Bằng chứng của bản hiện tại</h3>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th>Kết quả / phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toàn bộ 24 case chính và một case quản trị</td>
+<td>Đọc 3.095.736 sự kiện canonical, kiểm 1.555.794 quyết định trong khoảng đánh giá</td>
+</tr>
+<tr>
+<td>Lý do cảnh báo</td>
+<td>265 bản ghi cảnh báo khớp tham chiếu; có thể chứa nhiều rule trên một bản ghi</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>Dựng lại từ snapshot; kiểm lại danh tính, role và ánh xạ đích của sự kiện mạng</td>
+</tr>
+<tr>
+<td>Tính toàn vẹn</td>
+<td>Kiểm đủ danh mục/hash: 84 file output ngoài chính SHA256SUMS, 425 file dữ liệu chính và 23 file dữ liệu phụ; code và kết quả v1/v2 được giữ</td>
+</tr>
+<tr>
+<td>Test tự động hiện tại</td>
+<td>51 test qua; gồm 15.000 quyết định giả lập với seed cố định, 12 cấu hình hỏng và các phản ví dụ sửa sai cảnh báo</td>
+</tr>
+<tr>
+<td>Ranh giới</td>
+<td>30 giây và thêm 1 ns; bốn/năm tầng cha; trước/sau thời hạn danh tính; không dùng process cha tương lai</td>
+</tr>
+<tr>
+<td>Nhánh thống kê R5</td>
+<td>Tự tính lại 108.153 quyết định cửa sổ của 25 case; kiểm sample_id, ma trận nhầm lẫn và tỷ lệ theo run/split; ngưỡng không đổi</td>
+</tr>
+<tr>
+<td>Trạng thái báo cáo</td>
+<td>Khi chạy lại, báo cáo cũ chuyển sang running với passed=false; nếu lỗi thì failed, không để PASS cũ gây hiểu nhầm</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/review/20261202/semantic-gate.json">Báo cáo toàn bộ quyết định sự kiện</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/review/20261202/window-gate.json">audit cửa sổ R5</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/review/20261202/unit-tests.json">kết quả test thực tế</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/review/20261202/unit-tests.txt">log test</a>. Các con số 36 test ở mục 3 và trong audit lịch sử là kết quả của lần kiểm trước; 51 là số test được runner thực sự chạy trong lần bổ sung này. Không lấy trường <code>unit_tests_passed</code> ghi sẵn trong audit cũ làm bằng chứng test mới.</p>
+<p>Schema policy nay được kiểm nghiêm ngặt trong gate: danh sách rule phải đúng kiểu, rule không lạ/trùng, các khoảng thời gian và số tầng cha phải là số nguyên dương, subject phải là cặp namespace/ServiceAccount. Danh sách high rỗng <code>[]</code> là cấu hình tắt high hợp lệ; chuỗi rỗng <code>""</code> là cấu hình sai. <strong>Đây là hàng rào của công cụ kiểm định</strong>, chưa biến constructor Engine v2.1 thành API nhận cấu hình tùy ý; nếu tích hợp Engine vào chương trình khác, phải gọi <code>validate_policy()</code> trước khi khởi tạo. Không sửa file policy đã đóng băng rồi gọi đó là cùng một thí nghiệm.</p>
+<h3 id="tu-kiem-tra-lai">Tự kiểm tra lại</h3>
+<p>Từ thư mục <code>Testbed_Online_Boutique</code>, cần đủ dữ liệu <code>derived/</code> và snapshot <code>runs/</code> như các lần replay trước; chỉ clone repo không có toàn bộ canonical vì dữ liệu lớn được phát hành riêng. Dùng cùng môi trường Python đã cài dependency của detector:</p>
+<pre><code class="language-powershell">python -m unittest discover -s detection -p 'test*.py' -v
+python detection/audit_v21.py
+python detection/semantic_release_gate.py --report detection/review/local-semantic-gate.json
+python detection/audit_frozen_windows.py
+</code></pre>
+<p>Audit cũ kiểm điểm số/incident; gate ngữ nghĩa kiểm quyết định/lý do; audit cửa sổ tự tính nhánh R5 phục vụ cả S4/S5. Ba phần bổ sung cho nhau. Gate chạy lần lượt từng run và giữ lịch sử của run đó trong RAM; thời gian phụ thuộc máy phân tích. Báo cáo mới nằm ngoài kết quả đã đóng băng; audit cửa sổ ghi <code>detection/review/20261202/window-gate.json</code>. Chỉ coi các gate mới đạt khi lệnh kết thúc thành công và báo cáo có <code>passed: true</code>, <code>status: complete</code>.</p>
+<p>Muốn tự chứng minh audit bắt được lỗi, dùng tên bản sao chưa tồn tại:</p>
+<pre><code class="language-powershell">python detection/reproduce_audit_mutation.py --copy data-prep/_delivery/mutation-01 --report detection/review/local-mutation.json
+</code></pre>
+<p>Ở thí nghiệm này, <code>passed: true</code> nghĩa là <strong>đã tái hiện được lỗ hổng audit cũ và tham chiếu đã từ chối đúng bản sao sai</strong>. Không có nghĩa bản sao sai được chứng nhận đạt. Trường <code>semantic_reference_rejected: true</code> và thông báo raw file/dòng chỉ ra nơi lỗi bị bắt.</p>
+<p>Lần kiểm này chưa tìm thấy quyết định v2.1 sai trên cohort đã biết. Có thể tiếp tục thiết kế đợt kiểm chứng mới, nhưng chưa nên chốt hiệu quả cuối luận văn hoặc triển khai chặn tự động. Phần còn thiếu là holdout mới chưa dùng để phát triển, đối chứng khó hơn và đo live latency/chi phí tài nguyên; các test giả lập không thay thế được chúng.</p><div class="finish"><button class="button" data-complete="30-detector-v21-hau-kiem" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="29-detector-v2-identity.html">← Detector v2 · Danh tính và ngữ cảnh</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
 <li><a href="#1-cac-loi-da-tai-hien">1. Các lỗi đã tái hiện</a></li>
 <li><a href="#2-pham-vi-cua-rule-duoc-khoi-phuc">2. Phạm vi của rule được khôi phục</a></li>
 <li><a href="#3-kiem-tra-ket-qua">3. Kiểm tra kết quả</a></li>
 <li><a href="#4-cach-tai-lap">4. Cách tái lập</a></li>
 <li><a href="#5-ket-luan-dung-pham-vi">5. Kết luận đúng phạm vi</a></li>
+<li><a href="#6-kiem-tra-chinh-bo-kiem-tra">6. Kiểm tra chính bộ kiểm tra</a><ul>
+<li><a href="#vi-sao-audit-cu-van-co-the-bo-lot-loi">Vì sao audit cũ vẫn có thể bỏ lọt lỗi?</a></li>
+<li><a href="#cach-tinh-tham-chieu-hoat-dong-the-nao">Cách tính tham chiếu hoạt động thế nào?</a></li>
+<li><a href="#bang-chung-cua-ban-hien-tai">Bằng chứng của bản hiện tại</a></li>
+<li><a href="#tu-kiem-tra-lai">Tự kiểm tra lại</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>

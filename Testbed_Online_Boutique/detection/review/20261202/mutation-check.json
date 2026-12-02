@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "experiment": "wrong valid high-rule tag, same alarm counts, matching incident tags, internally consistent checksums",
+  "mutated_run_id": "s2-20261128T073020Z-3334713",
+  "mutated_native_alerts": 61,
+  "old_count_incident_auditor_accepted": true,
+  "semantic_reference_rejected": true,
+  "rejection": "s2-20261128T073020Z-3334713:raw/lab-w1.ndjson:42193: Alert decision/reason does not match observed evidence",
+  "original_release_preserved": true,
+  "original_release_files_verified": 85,
+  "mutant_case_only_semantic_check": true,
+  "completed_at_utc": "2026-12-02T10:09:59.977913+00:00",
+  "experiment_sha256": "8ec20e87afea37ed6163e9b859ca8670fc84125a64b3b1a07d77f21b0727464d",
+  "old_auditor_sha256": "8fcf35c1298aa78eb364d3a555b9356793f9b7f3877981199425b4e2c37c3cf3",
+  "semantic_gate_sha256": "92ee95c24d9ae44b50d31b3d851cf507bb9c4276a9e6cf962c655597e6662034",
+  "reference_sha256": "cec68c00cd497a887063b39177faf07b3065f3a306b88907b3bade7d8abe55e4"
+}

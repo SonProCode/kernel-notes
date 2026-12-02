@@ -1,0 +1,249 @@
+{
+  "passed": true,
+  "production_predictor_imported": false,
+  "ground_truth_used_in_reference_decisions": false,
+  "cases": [
+    {
+      "run_id": "s1-20261125T181115Z-2520089",
+      "decisions_verified": 42268,
+      "full_native_events_read": 105924,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 69,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s4-control-20261125T182317Z-2540872",
+      "decisions_verified": 51310,
+      "full_native_events_read": 118711,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 64,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s4-20261125T183702Z-2569785",
+      "decisions_verified": 97739,
+      "full_native_events_read": 163816,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 68,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s2-20261125T185037Z-2598301",
+      "decisions_verified": 46962,
+      "full_native_events_read": 109834,
+      "alert_reasons_verified": 61,
+      "protected_identity_known": 119,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-20261125T190326Z-2620476",
+      "decisions_verified": 143744,
+      "full_native_events_read": 206209,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 202,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s5-control-20261128T035230Z-2912483",
+      "decisions_verified": 48044,
+      "full_native_events_read": 110973,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 56,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s5-20261128T040558Z-2939902",
+      "decisions_verified": 47518,
+      "full_native_events_read": 113728,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 59,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s3-20261128T041858Z-2966962",
+      "decisions_verified": 50373,
+      "full_native_events_read": 113286,
+      "alert_reasons_verified": 24,
+      "protected_identity_known": 74,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-20261128T043218Z-2989790",
+      "decisions_verified": 137049,
+      "full_native_events_read": 199193,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 170,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s3-20261128T045511Z-3028084",
+      "decisions_verified": 49079,
+      "full_native_events_read": 116588,
+      "alert_reasons_verified": 24,
+      "protected_identity_known": 48,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s4-20261128T050844Z-3051251",
+      "decisions_verified": 82641,
+      "full_native_events_read": 146124,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 36,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s4-control-20261128T052217Z-3079434",
+      "decisions_verified": 52572,
+      "full_native_events_read": 116221,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 48,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s1-20261128T053537Z-3107221",
+      "decisions_verified": 39109,
+      "full_native_events_read": 103004,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 63,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s5-20261128T054735Z-3127763",
+      "decisions_verified": 47516,
+      "full_native_events_read": 112587,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 50,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s5-control-20261128T060058Z-3155443",
+      "decisions_verified": 46207,
+      "full_native_events_read": 106479,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 38,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s2-20261128T061349Z-3182015",
+      "decisions_verified": 44784,
+      "full_native_events_read": 107804,
+      "alert_reasons_verified": 61,
+      "protected_identity_known": 105,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s1-20261128T062636Z-3204135",
+      "decisions_verified": 39688,
+      "full_native_events_read": 102371,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 57,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s4-control-20261128T063827Z-3224548",
+      "decisions_verified": 56323,
+      "full_native_events_read": 122516,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 84,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s4-20261128T065136Z-3252515",
+      "decisions_verified": 95631,
+      "full_native_events_read": 161687,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 72,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s5-control-20261128T070454Z-3280659",
+      "decisions_verified": 47559,
+      "full_native_events_read": 111466,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 66,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s5-20261128T071737Z-3307619",
+      "decisions_verified": 47410,
+      "full_native_events_read": 113129,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 66,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s2-20261128T073020Z-3334713",
+      "decisions_verified": 46691,
+      "full_native_events_read": 106477,
+      "alert_reasons_verified": 61,
+      "protected_identity_known": 127,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s3-20261128T074305Z-3356835",
+      "decisions_verified": 49188,
+      "full_native_events_read": 112779,
+      "alert_reasons_verified": 24,
+      "protected_identity_known": 60,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-20261128T075615Z-3379497",
+      "decisions_verified": 140434,
+      "full_native_events_read": 204395,
+      "alert_reasons_verified": 0,
+      "protected_identity_known": 210,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    },
+    {
+      "run_id": "s0-s5-control-20261125T115338Z-2022595",
+      "decisions_verified": 5955,
+      "full_native_events_read": 10435,
+      "alert_reasons_verified": 1,
+      "protected_identity_known": 8,
+      "protected_identity_missing": 0,
+      "metadata_rebuilt_without_predictor": true
+    }
+  ],
+  "decisions_verified": 1555794,
+  "events_read": 3095736,
+  "native_alert_records_verified": 265,
+  "policy_schema_validated": true,
+  "checksum_inventories": {
+    "output": 84,
+    "main_dataset": 425,
+    "auxiliary_dataset": 23
+  },
+  "completed_at_utc": "2026-12-02T10:09:58.388910+00:00",
+  "reference_sha256": "cec68c00cd497a887063b39177faf07b3065f3a306b88907b3bade7d8abe55e4",
+  "auditor_sha256": "92ee95c24d9ae44b50d31b3d851cf507bb9c4276a9e6cf962c655597e6662034",
+  "elapsed_seconds": 97.06,
+  "new_blind_test": false,
+  "live_deployment_certified": false,
+  "status": "complete",
+  "started_at_utc": "2026-12-02T10:08:21.329631+00:00"
+}

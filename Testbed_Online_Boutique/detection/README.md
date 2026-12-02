@@ -2,6 +2,8 @@
 
 **Bản hiện tại: [v2.1 — hậu kiểm và sửa lỗi v2](V21.md).** [V2](V2.md) bổ sung danh tính ServiceAccount và ngữ cảnh process nhưng còn một số lỗi đã được tái hiện và vá. Trang này giữ hướng dẫn/kết quả v1 để so sánh; không bản nào được gọi là test độc lập mới trên cùng dữ liệu đã biết.
 
+**Kiểm định bổ sung:** [mục 6 của V21.md](V21.md) giải thích lỗ hổng audit chỉ đếm điểm, thí nghiệm sửa sai trên bản sao và bộ tham chiếu kiểm từng quyết định/lý do. Đọc cả báo cáo điểm số và báo cáo ngữ nghĩa trước khi sử dụng kết quả.
+
 Bộ này **phân tích offline dữ liệu lab đã hậu kiểm**. Không cài thêm phần mềm trên VM, không tự chặn kết nối, không deploy detector live và không huấn luyện GNN/ML. Mục tiêu là có baseline đơn giản, tái lập được để biết tín hiệu nào đang hữu ích và tín hiệu nào còn thiếu.
 
 ## 1. Hai nhánh cùng mục đích nhưng đơn vị khác nhau
