@@ -1,0 +1,62 @@
+{
+  "scope": "Synthetic counterexamples, not fresh attack telemetry",
+  "cases": [
+    {
+      "case": "known-role prohibited edge outside payment",
+      "old": {
+        "returned": []
+      },
+      "fixed": {
+        "returned": [
+          "declared_service_edge"
+        ]
+      }
+    },
+    {
+      "case": "two processes without Pod UID",
+      "old": {
+        "returned": [
+          "shell_descendant_network_tool"
+        ]
+      },
+      "fixed": {
+        "rejected": "ValueError",
+        "reason": "Pod UID is mandatory; refuse ambiguous correlation"
+      }
+    },
+    {
+      "case": "RFC3339 with nine fractional digits",
+      "old": {
+        "rejected": "ValueError",
+        "reason": "Invalid isoformat string: '2026-12-02T00:00:00.123456789+00:00'"
+      },
+      "fixed": {
+        "returned": 123456789
+      }
+    },
+    {
+      "case": "incident receives reversed time",
+      "old": {
+        "returned": {
+          "first_ns": 20000000000,
+          "last_ns": 1000000000
+        }
+      },
+      "fixed": {
+        "rejected": "ValueError",
+        "reason": "Incident event is out of order"
+      }
+    },
+    {
+      "case": "empty enabled high rules",
+      "old": {
+        "returned": [
+          "sensitive_file_permission"
+        ]
+      },
+      "fixed": {
+        "returned": []
+      }
+    }
+  ]
+}

@@ -38,6 +38,7 @@ ARTICLES = [
     ("27-nghien-cuu-cua-so", "Chọn cửa sổ dựa trên nghiên cứu", "Đọc GATAKU, ReplicaWatcher và PROCATCH để phân biệt lịch sử thống kê với thời điểm phát hiện.", "R23 · R24 · Nghiên cứu", "scope"),
     ("28-gd5-luat-phat-hien", "GĐ5 · Luật phát hiện và kết quả đầu tiên", "Khóa ngưỡng trước test, đọc cảnh báo, phần phát hiện được và các lượt bỏ sót/báo nhầm.", "GĐ5 · Detector", "shield"),
     ("29-detector-v2-identity", "Detector v2 · Danh tính và ngữ cảnh", "Bổ sung ServiceAccount cho S2, phân tầng shell quản trị và giữ đầy đủ bằng chứng hồi quy.", "GĐ5 · v2", "network"),
+    ("30-detector-v21-hau-kiem", "Detector v2.1 · Hậu kiểm và sửa lỗi", "Tái hiện lỗi v2, khôi phục rule và kiểm lại metadata, thời gian cùng toàn bộ incident.", "GĐ5 · Hậu kiểm", "scope"),
 ]
 WEEKS = [
     (0, 3, "Nền tảng bảo mật", "Hiểu hệ thống, danh tính và đường đi của một cuộc tấn công."),
@@ -92,6 +93,7 @@ def layout(title, body, meta="Học bảo mật Kubernetes và eBPF từ đầu 
 </div></header><main id="main">{body}</main><footer class="shell footer"><a class="logo" href="./">{icon("layers")} Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>"""
 
 LAB_SOURCES = {
+    "30-detector-v21-hau-kiem": "Testbed_Online_Boutique/detection/V21.md",
     "29-detector-v2-identity": "Testbed_Online_Boutique/detection/V2.md",
     "28-gd5-luat-phat-hien": "Testbed_Online_Boutique/detection/README.md",
     "26-gd5-chuan-bi-du-lieu": "Testbed_Online_Boutique/data-prep/README.md",

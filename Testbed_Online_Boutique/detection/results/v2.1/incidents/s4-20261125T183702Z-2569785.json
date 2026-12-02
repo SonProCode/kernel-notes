@@ -1,0 +1,19 @@
+[
+  {
+    "destination_service": null,
+    "first_ns": 1795632453423358449,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 81907
+    },
+    "last_ns": 1795632453423358449,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 81907
+    },
+    "level": "notice",
+    "observed_events": 1,
+    "pod_uid": "39ac4bb0-9d98-4d5a-874e-cff6f6ec6736",
+    "rule": "unseen_exec_binary"
+  }
+]

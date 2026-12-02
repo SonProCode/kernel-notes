@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "unit_tests": 36,
+  "reviewed_cases": 25,
+  "synthetic_counterexample_groups": 5,
+  "current_cohort_scores_unchanged_vs_v2": true,
+  "s2_attack_events_matched": 103,
+  "admin_high_fp": 0,
+  "admin_notice_fp": 1,
+  "v1_v2_preserved": true,
+  "dataset_unchanged": true,
+  "new_independent_test": false,
+  "findings": "Latent correctness bugs reproduced outside original cohort; fixed in v2.1, not a new recall claim"
+}

@@ -1,0 +1,9 @@
+{
+  "auxiliary_cases": 1,
+  "cases": 24,
+  "new_blind_test": false,
+  "status": "regression_complete",
+  "thresholds_retuned": false,
+  "v1_v2_preserved": true,
+  "version": "v2.1"
+}

@@ -1,0 +1,93 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detector v2.1 · Hậu kiểm và sửa lỗi · Kernel Notes</title><meta name="description" content="Tái hiện lỗi v2, khôi phục rule và kiểm lại metadata, thời gian cùng toàn bộ incident.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell bar">
+<a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
+<nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
+<a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 29 · LAB THỰC TẾ · GĐ5 · Hậu kiểm · 5 PHÚT ĐỌC</div>
+<h1>Detector v2.1 · Hậu kiểm và sửa lỗi</h1><p>Tái hiện lỗi v2, khôi phục rule và kiểm lại metadata, thời gian cùng toàn bộ incident.</p></header>
+<div class="shell reading"><article class="prose"><p>Ngày 02/12/2026. Kiểm tra lần này tìm được lỗi thật trong v2, dù v2 đã qua bộ test trước đó. V2.1 sửa các lỗi bên dưới, giữ nguyên code/kết quả v1/v2 để tái hiện và đối chiếu. Dữ liệu chuẩn bị và ngưỡng window v1 không thay đổi.</p>
+<h2 id="1-cac-loi-da-tai-hien">1. Các lỗi đã tái hiện</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm lỗi</th>
+<th>V2 cũ</th>
+<th>V2.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mất rule ma trận Service cũ</td>
+<td>cartservice gọi shippingservice trái ma trận có thể không cảnh báo, vì v2 chỉ tập trung payment</td>
+<td>Khôi phục declared_service_edge cho nguồn/đích đã biết; vẫn giữ rule ServiceAccount bảo vệ payment</td>
+</tr>
+<tr>
+<td>Process thiếu UID</td>
+<td>Hai process có Pod UID null có thể cùng rơi vào một khóa graph, bị ghép nhầm shell → curl</td>
+<td>Từ chối input thiếu UID/namespace trước khi cập nhật graph; một UID không được đổi namespace</td>
+</tr>
+<tr>
+<td>Độ chính xác thời gian</td>
+<td>Timestamp 9 chữ số thập phân bị từ chối trong môi trường Python 3.10 hiện tại</td>
+<td>Parse RFC3339 bằng số nguyên nanosecond; kiểm cả timezone và chênh lệch 1 ns</td>
+</tr>
+<tr>
+<td>Incident nhận event ngược thời gian</td>
+<td>Có thể tạo last_ns nhỏ hơn first_ns</td>
+<td>Báo lỗi trước khi thay đổi incident</td>
+</tr>
+<tr>
+<td>Bật/tắt rule không rõ hiệu lực</td>
+<td>high_rules rỗng nhưng rule file vẫn phát high</td>
+<td>high_rules là danh sách rule được bật; rule lạ bị từ chối, rule tắt không phát high</td>
+</tr>
+</tbody>
+</table>
+<p>Thêm kiểm tra event_type, kiểu timestamp/exec_id/binary và metadata trước khi đổi state. Input hỏng được báo lỗi, không bị biến thành attack hoặc âm thầm bỏ khỏi mẫu số. Các hạn chế này chủ yếu lộ qua phản ví dụ; cohort cũ không chứa hết các tình huống đó.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/review-findings.json">Phản ví dụ v2 cũ và kết quả v2.1</a>. Tự tái hiện, không sửa dataset:</p>
+<pre><code class="language-powershell">cd D:\DoAnThacSi\kernel-notes\Testbed_Online_Boutique
+python detection/reproduce_v2_edge_cases.py
+</code></pre>
+<p>Ví dụ dễ hiểu: v2 ghép parent theo <code>(Pod UID, exec_id)</code>. Nếu UID bị thiếu, cả hai process có thể dùng UID=null và vô tình được liên hệ. V2.1 yêu cầu UID hợp lệ từ đầu; nó không kết luận thiếu UID là độc hại.</p>
+<h2 id="2-pham-vi-cua-rule-duoc-khoi-phuc">2. Phạm vi của rule được khôi phục</h2>
+<p>Rule <code>declared_service_edge</code> dùng ma trận giao tiếp v1 đã khai báo độc lập. Chẳng hạn cartservice chỉ được khai báo gọi redis-cart; gọi shippingservice là lệch ma trận. Đây là tín hiệu hành vi theo role quan sát được, không đồng nghĩa xác thực peer bằng mTLS.</p>
+<p>Rule danh tính mới của v2 vẫn bảo vệ paymentservice theo <code>(namespace, ServiceAccount)</code>. Nguồn chưa xác định được danh tính thì rule này abstain; nếu vẫn có role nguồn đáng tin cậy và cạnh trái ma trận, rule khác có thể phát tín hiệu trên bằng chứng riêng. Không suy ra attack chỉ vì metadata bị thiếu.</p>
+<h2 id="3-kiem-tra-ket-qua">3. Kiểm tra kết quả</h2>
+<p>Chạy lại nguyên bộ 24 case chính và một case quản trị. Bộ audit độc lập không gọi predictor để tự đếm TP/FP/TN/FN/unknown và các tỷ lệ. Lần này còn dựng lại <strong>toàn bộ phân nhóm incident</strong>, kiểm first/last timestamp, raw reference và số bằng chứng, thay vì chỉ kiểm tổng số sự kiện.</p>
+<p>Các trường hợp gây lỗi được thêm thành regression test, không chỉ kiểm lại những case đã chạy thành công. Tổng cộng <strong>36 unit test</strong>: bảy test v1, 18 test v2 và 11 test hardening v2.1.</p>
+<p><strong>Kết quả đã hoàn tất:</strong> audit cả 25 case đạt; toàn bộ chỉ số high/notice trên cohort cũ không đổi so với v2. S2 vẫn khớp 103 sự kiện attack, bài quản trị vẫn có 0 high FP và 1 notice FP. Điều này không phủ nhận lỗi vừa tìm được: các phản ví dụ nằm ngoài trường hợp mà cohort cũ đã bao phủ. Xem <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/review-summary.json">tóm tắt hậu kiểm</a>.</p>
+<p>Kết quả máy đọc được:</p>
+<ul>
+<li><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/independent-audit.json">Audit độc lập v2.1</a>.</li>
+<li><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/regression.json">Kết quả theo từng run</a>.</li>
+<li><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/known-admin.json">Quản trị hợp lệ</a>.</li>
+<li><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/policy.json">Policy thực tế</a>.</li>
+<li><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/frozen.json">Code/hash/provenance và lịch sử được giữ</a>.</li>
+<li><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/results/v2.1/manifest.json">Manifest</a>.</li>
+</ul>
+<p>Trên cohort cũ, số đo high/notice được đối chiếu trực tiếp với v2. Không gọi việc vá các nhánh chưa có trong cohort là tăng recall trên dữ liệu mới. Rule cửa sổ giữ nguyên bản R5 đã khóa, không tune lại test. Phân tầng high/notice và giới hạn S5 vẫn như v2.</p>
+<h2 id="4-cach-tai-lap">4. Cách tái lập</h2>
+<p>Từ thư mục có detection/, derived/ và runs/, dùng Python đã cài dependency như v1:</p>
+<pre><code class="language-powershell">python -m unittest discover -s detection -p 'test*.py' -v
+python detection/harden_v21.py --output detection/results/reproduction-v21-01
+python detection/audit_v21.py --output detection/results/reproduction-v21-01
+</code></pre>
+<p>Không ghi đè output có sẵn. Linux dùng Python trong venv tương tự. Replay giữ dữ liệu của một run trong RAM, chạy trên máy phân tích. Nếu gặp dữ liệu hỏng, giữ thư mục dở dang để điều tra và dùng output mới sau khi sửa nguồn; không gọi bộ kết quả thiếu manifest hoàn tất là đã đạt.</p>
+<p>Runner v2.1 dùng lại phần đọc/scorer của v2 và truyền rõ Engine, Incidents, parser thời gian mới trong tiến trình CLI riêng. Không sửa file nguồn v2 hoặc kết quả lịch sử; tất cả dependency được lưu hash trong frozen.json. Predictor không nhận nhãn, receipt hoặc tên kịch bản.</p>
+<p>Đọc audit của bản phát hành hiện tại:</p>
+<pre><code class="language-powershell">python detection/audit_v21.py
+</code></pre>
+<h2 id="5-ket-luan-dung-pham-vi">5. Kết luận đúng phạm vi</h2>
+<p>V2 trước còn lỗi; v2.1 vá các lỗi đã tái hiện và bổ sung test để tránh chúng xuất hiện lại. Kết quả này không chứng minh đã hết mọi lỗi. Dữ liệu đều đã được dùng trong quá trình phát triển, không phải test độc lập mới.</p>
+<p>Các giới hạn chưa đổi: workload dùng danh tính được phép nhưng bị chiếm quyền có thể qua rule caller; shell độc hại đứng riêng có thể chỉ còn notice; file permission cũng có thể hợp lệ; metadata mạng chưa chứng minh payload bí mật; nhiều event unknown chưa thể chấm đúng/sai; chưa đo live latency hoặc enforcement. Cần đợt dữ liệu mới trước khi chốt hiệu quả detector cho luận văn.</p><div class="finish"><button class="button" data-complete="30-detector-v21-hau-kiem" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="29-detector-v2-identity.html">← Detector v2 · Danh tính và ngữ cảnh</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<ul>
+<li><a href="#1-cac-loi-da-tai-hien">1. Các lỗi đã tái hiện</a></li>
+<li><a href="#2-pham-vi-cua-rule-duoc-khoi-phuc">2. Phạm vi của rule được khôi phục</a></li>
+<li><a href="#3-kiem-tra-ket-qua">3. Kiểm tra kết quả</a></li>
+<li><a href="#4-cach-tai-lap">4. Cách tái lập</a></li>
+<li><a href="#5-ket-luan-dung-pham-vi">5. Kết luận đúng phạm vi</a></li>
+</ul>
+</div>
+</aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>

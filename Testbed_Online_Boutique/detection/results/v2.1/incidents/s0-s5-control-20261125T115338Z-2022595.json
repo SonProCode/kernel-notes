@@ -1,0 +1,36 @@
+[
+  {
+    "destination_service": null,
+    "first_ns": 1795607663905737745,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 2802
+    },
+    "last_ns": 1795607663905737745,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 2802
+    },
+    "level": "notice",
+    "observed_events": 1,
+    "pod_uid": "3c0b23a2-23d6-45e1-8f3c-156e1eaab252",
+    "rule": "shell_exec"
+  },
+  {
+    "destination_service": null,
+    "first_ns": 1795607663905737745,
+    "first_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 2802
+    },
+    "last_ns": 1795607663905737745,
+    "last_ref": {
+      "raw_file": "raw/lab-w1.ndjson",
+      "raw_line": 2802
+    },
+    "level": "notice",
+    "observed_events": 1,
+    "pod_uid": "3c0b23a2-23d6-45e1-8f3c-156e1eaab252",
+    "rule": "unseen_exec_binary"
+  }
+]

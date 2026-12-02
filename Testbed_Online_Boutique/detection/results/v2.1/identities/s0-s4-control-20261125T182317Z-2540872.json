@@ -1,0 +1,112 @@
+{
+  "after_sha256": "274d3ac877b2a078982aea99836e211f539511569e294523f717e2a934380de1",
+  "before_sha256": "274d3ac877b2a078982aea99836e211f539511569e294523f717e2a934380de1",
+  "identities": {
+    "0084f709-94dd-4d75-b759-80121571890c": {
+      "created_ns": 1795630999000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "loadgenerator"
+      ]
+    },
+    "0bfba602-dfd1-496e-9083-79a24c405b58": {
+      "created_ns": 1794749605000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "frontend"
+      ]
+    },
+    "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a": {
+      "created_ns": 1794749605000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "cartservice"
+      ]
+    },
+    "547bbbac-77a5-42eb-8230-e9bc6a67d315": {
+      "created_ns": 1794749606000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "productcatalogservice"
+      ]
+    },
+    "5dd4a844-850f-4fb5-bc53-8f041878866f": {
+      "created_ns": 1794749605000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "adservice"
+      ]
+    },
+    "8840078b-43b0-41f5-97aa-a0a88725c220": {
+      "created_ns": 1794749606000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "shippingservice"
+      ]
+    },
+    "8ab7cb8f-b111-4517-b041-684aefc1b2af": {
+      "created_ns": 1794749605000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "currencyservice"
+      ]
+    },
+    "9cfe11ca-451f-459b-92b9-ac1ffd69b511": {
+      "created_ns": 1794749606000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "recommendationservice"
+      ]
+    },
+    "ad68b799-5d32-4f7f-ab5b-e16e905e50b4": {
+      "created_ns": 1795630997000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "default"
+      ]
+    },
+    "c9e1820b-5907-4d46-bd8e-1e76661464bd": {
+      "created_ns": 1794749606000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "paymentservice"
+      ]
+    },
+    "d1584920-71c9-4269-8741-ee81c56f0ba7": {
+      "created_ns": 1794749605000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "emailservice"
+      ]
+    },
+    "e4e44658-c525-47ea-ae2b-4e8803cbebf8": {
+      "created_ns": 1794749605000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "checkoutservice"
+      ]
+    },
+    "e51dba7c-2a6c-41f4-8bf4-4706950198f1": {
+      "created_ns": 1794749606000000000,
+      "deleted_ns": null,
+      "subject": [
+        "boutique",
+        "default"
+      ]
+    }
+  },
+  "rejected_uids": [],
+  "source": "trusted Pod snapshots; no receipts/actor manifest"
+}
