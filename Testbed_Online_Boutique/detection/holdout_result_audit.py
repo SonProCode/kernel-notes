@@ -112,7 +112,9 @@ def audit(data,out):
     require(provenance['runner_sha256']==sha(HERE/'holdout_pipeline.py'),'Evaluation runner changed')
     require(provenance['data_audit_sha256']==sha(FOLDER/'data-audit.json'),'Evaluation data audit changed')
     cases=read(data/'run-registry.json');events=read(out/'events.json');window=read(out/'windows.json');summary=read(out/'summary.json')
-    require(len(cases)==24 and len(events)==24 and len(window['runs'])==24,'Wrong cohort')
+    require(len(cases)==24 and len(events)==24 and len(window['runs'])==24 and len(summary['per_run'])==24 and summary['cases']==24,'Wrong cohort/output cardinality')
+    require(len({c['run_id'] for c in cases})==24 and all(c['split']=='holdout' for c in cases),'Wrong registry identity/split')
+    require(summary['fit_performed'] is False and summary['thresholds_retuned'] is False and summary['live_latency_measured'] is False,'Unsupported evaluation claim')
     require([c['run_id'] for c in cases]==[r['run_id'] for r in events]==[r['run_id'] for r in window['runs']],'Output order/case differs')
     policy=read(out/'policy.json');require(policy==read(HERE/'results/v2.1/policy.json'),'Policy changed')
     candidate=read(HERE/'results/v1/locked.json')['candidate'];require(read(out/'candidate.json')==window['candidate']==candidate,'Window candidate changed')
@@ -135,6 +137,11 @@ def audit(data,out):
     require(hits==summary['attack_runs_hit'] and eligible==summary['attack_runs_total'],'Attack-run denominator/result differs')
     for level,key in [('high','high_events'),('notice','notice_events'),('window','r5_windows')]:check_metrics(totals[level],summary[key])
     check_metrics(totals['window'],window['overall'])
+    eligible_windows=[r for r in window['runs'] if r['attack_run_detected'] is not None]
+    fraction=sum(r['attack_run_detected'] for r in eligible_windows)/len(eligible_windows) if eligible_windows else None
+    offsets=[r['event_time_offset_seconds'] for r in eligible_windows if r['event_time_offset_seconds'] is not None]
+    mean=sum(offsets)/len(offsets) if offsets else None
+    require(fraction==window['attack_run_detection_fraction'] and mean==window['mean_detected_event_time_offset_seconds'],'Window cohort detection/offset summary differs')
     require(set(summary['by_family_variant'])==set(family_counts),'Family summary keys differ')
     for name,count in family_counts.items():
         for level in ['high','notice']:check_metrics(count[level],summary['by_family_variant'][name][level+'_events'])

@@ -5,8 +5,9 @@
     "tools/holdout_transfer.py": "35b579bb70d2b6d796c05263441876a2b3ed634394214760b3998e9014eca6a1",
     "Testbed_Online_Boutique/detection/holdout_pipeline.py": "332b31375244ab6cf6f0730fc53dc72ec9015a6b4dca6379b2486ca8e688a158",
     "Testbed_Online_Boutique/detection/holdout_data_audit.py": "61ef6eed1b7979c8680f539ff105755848babc5ba8bc13e5d5d845201abc8b5e",
-    "Testbed_Online_Boutique/detection/holdout_result_audit.py": "1e47be4a664de1065697f952c4aa5e26a28984b7b44896f15723d16a38101ee5"
+    "Testbed_Online_Boutique/detection/holdout_result_audit.py": "f30da622628b4a931d557e81808be28e5050e4b41ab0c98abf2f0f30a42adcf2"
   },
   "timing": "Recorded during acquisition and before any new-cohort detector scoring; baseline itself was frozen and pushed before acquisition",
-  "note": "Idle Windows finalizer reloaded before any transfer/scoring, after fixing Markdown EOF formatting and total deadline. VM batch and collector were never restarted."
+  "note": "Idle Windows finalizer reloaded before any transfer/scoring, after fixing Markdown EOF formatting and total deadline. VM batch and collector were never restarted.",
+  "pre_scoring_review": "Also require exact 24-row output cardinality and independently verify window cohort detection fraction/mean offset; no new-cohort scores inspected."
 }
