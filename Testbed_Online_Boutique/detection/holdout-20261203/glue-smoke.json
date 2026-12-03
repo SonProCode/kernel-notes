@@ -1,0 +1,11 @@
+{
+  "all_25_feature_values_independently_checked": 270250,
+  "baseline_preserved": true,
+  "historical_run_used": "s2-20261128T073020Z-3334713",
+  "native_decisions_checked": 46691,
+  "new_holdout_results_used": false,
+  "old_and_new_glue_metrics_match": true,
+  "passed": true,
+  "r5_windows_checked": 3525,
+  "scope": "One historical S2 smoke check of new preparation/evaluation glue; not new-cohort performance"
+}

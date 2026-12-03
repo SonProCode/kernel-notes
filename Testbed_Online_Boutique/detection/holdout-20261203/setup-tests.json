@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "tests_run": 61,
+  "errors": 0,
+  "failures": 0,
+  "scope": "Existing detector tests and new-cohort admissibility; no new holdout scores computed"
+}

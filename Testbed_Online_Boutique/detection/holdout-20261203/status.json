@@ -1,0 +1,12 @@
+{
+  "observed_at_windows_utc": "2026-12-03T10:19:49.803957+00:00",
+  "batch": "batch-repeats-20261203T100225Z-417585",
+  "status": "running",
+  "completed": 1,
+  "planned": 24,
+  "current_case": "r1-s4-action",
+  "heartbeat_vm_utc": "2026-12-03T10:22:07.204312+00:00",
+  "case_elapsed_seconds": 348.1,
+  "error": null,
+  "terminal": false
+}

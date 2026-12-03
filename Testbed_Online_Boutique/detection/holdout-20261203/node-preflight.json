@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-12-03T10:01:10.490615+00:00",
+  "nodes": [
+    {
+      "host": "192.168.141.142",
+      "round_trip_seconds": 0.564,
+      "observed_at_local_epoch": 1796292068.289114,
+      "output": "{\"hostname\": \"manager\", \"epoch\": 1796292211.3352127, \"free_bytes\": 19161145344}\nyes\n",
+      "ssh_host_key_sha256": "c721139de14713574161377cc5cc330090931dac7b8bcbfbfaaa67b58e2b2b3d",
+      "trust": "existing cp known_hosts; workers first observation on explicitly authorized private lab addresses"
+    },
+    {
+      "host": "192.168.141.143",
+      "round_trip_seconds": 2.759,
+      "observed_at_local_epoch": 1796292070.4906158,
+      "output": "{\"hostname\": \"worker-1\", \"epoch\": 1796292213.2942781, \"free_bytes\": 23713558528}\nyes\n",
+      "ssh_host_key_sha256": "c721139de14713574161377cc5cc330090931dac7b8bcbfbfaaa67b58e2b2b3d",
+      "trust": "existing cp known_hosts; workers first observation on explicitly authorized private lab addresses"
+    },
+    {
+      "host": "192.168.141.144",
+      "round_trip_seconds": 2.226,
+      "observed_at_local_epoch": 1796292069.9614053,
+      "output": "{\"hostname\": \"worker-2\", \"epoch\": 1796292212.6905184, \"free_bytes\": 25038417920}\nyes\n",
+      "ssh_host_key_sha256": "c721139de14713574161377cc5cc330090931dac7b8bcbfbfaaa67b58e2b2b3d",
+      "trust": "existing cp known_hosts; workers first observation on explicitly authorized private lab addresses"
+    }
+  ]
+}

@@ -37,3 +37,25 @@ sudo systemctl stop boutique-holdout-20261203-v1
 ```
 
 Lệnh này thực sự dừng batch. Thoát màn hình xem journal không dừng thí nghiệm. Không khởi động lại unit đã lỗi để che lần thất bại; phải giữ dữ liệu và lập bản tiếp nối rõ ràng nếu cần.
+
+## Xử lý sau khi thu xong
+
+Chạy trên máy Windows phân tích, từ thư mục repo. Chỉ thực hiện sau khi đã tải và kiểm checksum, batch/cohort-review đều đạt. Các helper mới dùng lại builder và replay đã khóa; không sửa code predictor/model lịch sử. Toàn bộ run mới có split `holdout`, không tạo train/validation hoặc thống kê train mới.
+
+```powershell
+python Testbed_Online_Boutique/detection/holdout_pipeline.py verify-freeze
+python Testbed_Online_Boutique/detection/holdout_pipeline.py prepare --batch Testbed_Online_Boutique/runs/batch-repeats-20261203T100225Z-417585
+python Testbed_Online_Boutique/detection/holdout_data_audit.py
+python Testbed_Online_Boutique/detection/holdout_pipeline.py evaluate
+python Testbed_Online_Boutique/detection/holdout_result_audit.py
+```
+
+Đầu ra chuẩn hóa ở `Testbed_Online_Boutique/derived/gd5-holdout-20261203`, được giữ ngoài Git vì lớn. Kết quả đầu tiên ở `results-v21/` trong thư mục tài liệu này. Chọn đường dẫn mới nếu một lần phân tích dở dang cần sửa; không ghi đè kết quả đầu tiên. Gate dữ liệu độc lập phải khớp checksum input trước khi scorer được chạy. Gate kết quả tự dựng lại metadata và lý do cảnh báo, tính lại ma trận điểm, phân nhóm incident và alert R5; không gọi predictor để tự xác nhận đáp án.
+
+[analysis-code-freeze.json](analysis-code-freeze.json) chốt hash helper trong thời gian thu, trước khi xem điểm mới. [setup-tests.json](setup-tests.json) và [glue-smoke.json](glue-smoke.json) là kiểm tra công cụ trên fixture/run lịch sử, không phải kết quả holdout mới. [pipeline-status.json](pipeline-status.json) là trạng thái bộ xử lý hữu hạn trên Windows.
+
+Hai helper hữu hạn hỗ trợ phiên đang chạy: `tools/holdout_transfer.py --wait --export` quan sát đúng một batch, tải khi đã kết thúc và kiểm checksum; mật khẩu chỉ nhận qua stdin và giữ trong bộ nhớ. `tools/finish_holdout.py --publish` chờ bản tải đã xác minh rồi chạy năm bước trên, đóng gói và xuất bản. Không helper nào khởi chạy lại attack, tự đổi ngưỡng hay tự bỏ run lỗi. Không chạy thêm một bản helper trùng khi phiên này đang hoạt động.
+
+Raw archive và canonical/Parquet được đóng gói vào GitHub Release; repo/website giữ metadata, script, hướng dẫn và điểm số nhẹ. Bộ gói có chỉ mục SHA256 từng thành viên, được đọc lại để xác minh trước khi upload; digest do GitHub trả về phải khớp. Cách lưu này tránh tăng cây GitHub Pages vượt giới hạn dung lượng. Sau khi tải và giải nén gói vào repo, các đường dẫn `runs/` và `derived/` dùng lại được như trên.
+
+Đồng hồ của ba VM ở preflight đi trước Windows quan sát khoảng 143 giây; cả ba VM báo NTP synchronized. Không chỉnh đồng hồ giữa lúc thu. Timeline, nhãn và khoảng đánh giá dùng đồng hồ VM; thời điểm quan sát/xuất bản ghi rõ lấy từ Windows. Các VM clone hiện có cùng SSH host public key; không dùng khóa SSH này làm danh tính node/workload trong detector.

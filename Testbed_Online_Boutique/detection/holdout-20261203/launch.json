@@ -1,0 +1,15 @@
+{
+  "launched_at_utc": "2026-12-03T10:00:02.566473+00:00",
+  "unit": "boutique-holdout-20261203-v1",
+  "host": "192.168.141.142",
+  "ssh_host_key_sha256": "c721139de14713574161377cc5cc330090931dac7b8bcbfbfaaa67b58e2b2b3d",
+  "preregistration_commit": "ac89ea9",
+  "protocol_sha256": "7ab168c4071b118054ff5cf56e0bb2ec4d7c00fa81720e65a999855bef38f84e",
+  "status": "running",
+  "planned_new_cases": 24,
+  "prelaunch_transfer_note": "Initial exclusive SFTP open created an empty protocol file but was not writable; replaced only that empty owned file, verified bytes before service launch. No experiment had started.",
+  "batch": "/home/sonth32/Testbed_Online_Boutique/runs/batch-repeats-20261203T100225Z-417585",
+  "current_case": "r1-s4-control",
+  "vm_started_at_utc": "2026-12-03T10:02:26.669468+00:00",
+  "clock_note": "VM wall clocks approximately 143s ahead of Windows observer, all three NTPSynchronized=yes; experiment timestamps use VM clock; no clock adjustments during capture"
+}

@@ -1,1 +1,4 @@
 Testbed_Online_Boutique/** -text
+tools/holdout_transfer.py -text
+tools/report_holdout.py -text
+tools/finish_holdout.py -text
