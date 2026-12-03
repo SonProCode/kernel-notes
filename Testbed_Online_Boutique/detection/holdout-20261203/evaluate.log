@@ -1,0 +1,25 @@
+Evaluate frozen v2.1 1/24 s0-s4-control-20261203T100228Z-417808
+Evaluate frozen v2.1 2/24 s4-20261203T101619Z-446860
+Evaluate frozen v2.1 3/24 s2-20261203T102955Z-475689
+Evaluate frozen v2.1 4/24 s3-20261203T104244Z-498016
+Evaluate frozen v2.1 5/24 s0-s5-control-20261203T105555Z-520880
+Evaluate frozen v2.1 6/24 s5-20261203T110851Z-548405
+Evaluate frozen v2.1 7/24 s0-20261203T112139Z-575812
+Evaluate frozen v2.1 8/24 s1-20261203T114416Z-614116
+Evaluate frozen v2.1 9/24 s1-20261203T115612Z-634929
+Evaluate frozen v2.1 10/24 s3-20261203T120806Z-655635
+Evaluate frozen v2.1 11/24 s4-20261203T122119Z-678631
+Evaluate frozen v2.1 12/24 s0-s4-control-20261203T123435Z-706829
+Evaluate frozen v2.1 13/24 s5-20261203T124739Z-734810
+Evaluate frozen v2.1 14/24 s0-s5-control-20261203T130025Z-762008
+Evaluate frozen v2.1 15/24 s0-20261203T131311Z-789330
+Evaluate frozen v2.1 16/24 s2-20261203T133547Z-827578
+Evaluate frozen v2.1 17/24 s2-20261203T134832Z-849804
+Evaluate frozen v2.1 18/24 s0-20261203T140119Z-872087
+Evaluate frozen v2.1 19/24 s1-20261203T142353Z-910257
+Evaluate frozen v2.1 20/24 s3-20261203T143544Z-930863
+Evaluate frozen v2.1 21/24 s0-s4-control-20261203T144854Z-953719
+Evaluate frozen v2.1 22/24 s4-20261203T150158Z-981662
+Evaluate frozen v2.1 23/24 s0-s5-control-20261203T151514Z-1009880
+Evaluate frozen v2.1 24/24 s5-20261203T152757Z-1037076
+{"status": "evaluated_pending_independent_audit", "evaluation_class": "new temporal acquisition of known scenarios; not novel-attack generalization", "cases": 24, "high_events": {"total": 1518898, "tp": 159, "fp": 0, "tn": 1249403, "fn": 5468, "unknown": 263868, "unknown_alerts": 81, "precision": 1.0, "recall": 0.028256619868491203, "fpr": 0.0, "f1": 0.054960248876598686}, "notice_events": {"total": 1518898, "tp": 45, "fp": 0, "tn": 1249403, "fn": 5582, "unknown": 263868, "unknown_alerts": 15, "precision": 1.0, "recall": 0.007997156566554114, "fpr": 0.0, "f1": 0.015867418899858956}, "r5_windows": {"total": 107638, "tn": 92582, "unknown": 14267, "unknown_alerts": 488, "tp": 484, "fn": 305, "fp": 0, "precision": 1.0, "recall": 0.6134347275031685, "fpr": 0.0, "f1": 0.7604084838963079}, "attack_runs_hit": 15, "attack_runs_total": 15, "fit_performed": false, "thresholds_retuned": false, "live_latency_measured": false}

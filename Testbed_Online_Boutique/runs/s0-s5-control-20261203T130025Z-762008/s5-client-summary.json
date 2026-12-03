@@ -1,0 +1,13 @@
+{
+  "run_id": "s0-s5-control-20261203T130025Z-762008",
+  "scheduled": 0,
+  "submitted": 0,
+  "skipped_late": 0,
+  "started": "2026-12-03T13:09:29.405207+00:00",
+  "ended": "2026-12-03T13:10:29.405513+00:00",
+  "elapsed_seconds": 60.000318449921906,
+  "interrupted": false,
+  "rate": 0,
+  "payload_bytes": 65536,
+  "source": "controller_no_upload"
+}

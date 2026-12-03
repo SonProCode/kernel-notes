@@ -1,0 +1,22 @@
+{
+  "archive": "dataset.tar.gz",
+  "archive_sha256": "b905c4d73d00a8323babdb10c786b420c4c7d03ea43d66b81a5b585e278bda8a",
+  "verified_member_sha256": {
+    "labeled-windows.ndjson": "ac3f7b4d40fafdcd8ad38fd57b13b1fff87a107e943f5bdebbe444bcd9f26998",
+    "normalized.ndjson": "b0d0e5c4984a4f68a5c4d973479b43d247720917f9f38d6af563ea9ecf815a38",
+    "raw/lab-w1.ndjson": "35ca15025fb0671b49f8a16ccc411af05150ec8cba449c0763f39cb22a706c32",
+    "raw/lab-w1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/lab-w2.ndjson": "953b4dc4ec47cf56f243f84143dbcf4d3f4bcfe64a3e52270b2aef32e6095ddc",
+    "raw/lab-w2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/actor.py": "6ecf45435e908c30b70a93ed489e41e430d79b7134422c316b9079f45172520e",
+    "source/label.py": "ed59a91b0ea72a8ce9ad5befaefe205f378929b96762f22c535d4315321d8d90",
+    "source/policies/observe-files.yaml": "bfdd235d59e83112460854d7844d26d6b1aeaf0db44f8b9b82ab7d7eaefb72f8",
+    "source/runner.py": "1a9bd627c78b092d20c057a1747d2b640d8e733f36b2466456ec494f6ccd9c75",
+    "source/s3/client.py": "c6d105e6512973da9f016865e3df44cbe46bb2b0b2887e0577fc5309d1a31758",
+    "source/s3/tools-provenance.json": "3a4c4931d03a0985052a2a33977463452696202deacea13a3e7041cb1f8a69b2",
+    "source/s3_support.py": "ef3797aca0dd727d8e67aada057a46187e19565f885f10ba2f4974a30ed228d1",
+    "source/s3_verify.py": "58c21d9af809a55b679ea14610d9d6bd8ff51999da20f2135c17e656a46d3c84"
+  },
+  "plain_files_released_after_verification": true,
+  "verified_at": "2026-12-03T12:21:07.617203+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "archive": "dataset.tar.gz",
+  "archive_sha256": "c781dba40ef0534569128dadcc827c496786da321ef64c078698a673749fc1a2",
+  "verified_member_sha256": {
+    "labeled-windows.ndjson": "15951f626ed1333315455b997ed17cc8f751e39ebd4518b9bc1218d1fb84f16a",
+    "normalized.ndjson": "8511003753503af7a65fe65c01ad19412546b13405386b2d1165a55c298aaca5",
+    "raw/lab-w1.ndjson": "0cee315f2bfe6e1edd9a0c13e31c8cb4bb42dba060018b9a5ac18c29dad4d224",
+    "raw/lab-w1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/lab-w2.ndjson": "23c798ceb16be95b64cc948e7b8283897eb1933e8c0f2fbb9d3d0ba9af00573b",
+    "raw/lab-w2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/actor.py": "6ecf45435e908c30b70a93ed489e41e430d79b7134422c316b9079f45172520e",
+    "source/label.py": "ed59a91b0ea72a8ce9ad5befaefe205f378929b96762f22c535d4315321d8d90",
+    "source/policies/observe-files.yaml": "bfdd235d59e83112460854d7844d26d6b1aeaf0db44f8b9b82ab7d7eaefb72f8",
+    "source/runner.py": "1a9bd627c78b092d20c057a1747d2b640d8e733f36b2466456ec494f6ccd9c75",
+    "source/s3/client.py": "c6d105e6512973da9f016865e3df44cbe46bb2b0b2887e0577fc5309d1a31758",
+    "source/s3/tools-provenance.json": "3a4c4931d03a0985052a2a33977463452696202deacea13a3e7041cb1f8a69b2",
+    "source/s3_support.py": "ef3797aca0dd727d8e67aada057a46187e19565f885f10ba2f4974a30ed228d1",
+    "source/s3_verify.py": "58c21d9af809a55b679ea14610d9d6bd8ff51999da20f2135c17e656a46d3c84"
+  },
+  "plain_files_released_after_verification": true,
+  "verified_at": "2026-12-03T10:55:43.094505+00:00"
+}

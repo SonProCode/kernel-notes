@@ -1,0 +1,30 @@
+{
+  "events_by_type": {
+    "tcp_send": 113371,
+    "process_exec": 244,
+    "process_exit": 247,
+    "tcp_connect_attempt": 129
+  },
+  "events_by_label": {
+    "unknown": 63460,
+    "normal": 50531
+  },
+  "events_by_node": {
+    "lab-w1": 61732,
+    "lab-w2": 52259
+  },
+  "quality": {},
+  "agent_state_unchanged": true,
+  "collector_stderr": {
+    "lab-w1": "",
+    "lab-w2": ""
+  },
+  "operations": 0,
+  "operations_with_matched_event": 0,
+  "unmatched_operations": [],
+  "event_types_by_operation": {},
+  "api_successes": 0,
+  "grpc_status_counts": {},
+  "prometheus_snapshots_present": true,
+  "capture_checks_passed": true
+}

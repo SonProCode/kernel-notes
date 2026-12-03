@@ -7,10 +7,10 @@
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
 </div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 30 · LAB THỰC TẾ · GĐ5 · Kiểm chứng · 4 PHÚT ĐỌC</div>
 <h1>Kiểm chứng bằng dữ liệu mới</h1><p>Thu mới 24 case S0–S5 và đối chứng, giữ nguyên baseline v2.1 rồi kiểm từng quyết định.</p></header>
-<div class="shell reading"><article class="prose"><p>Bản cập nhật lúc <strong>2026-12-03T10:32:13.351852+00:00</strong> theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.</p>
-<p><strong>Đang thực hiện đợt kiểm chứng mới. Chưa có kết quả hiệu quả detector cuối cùng.</strong></p>
-<p>Đã thu và đóng gói <strong>2/24 case</strong>. Case được coordinator ghi gần nhất: <code>r1-s2-action</code>.
-Heartbeat từ VM (UTC): <code>2026-12-03T10:34:08.605130+00:00</code>. Trạng thái batch: <code>running</code>.</p>
+<div class="shell reading"><article class="prose"><p>Bản cập nhật lúc <strong>2026-12-03T16:21:24.498129+00:00</strong> theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.</p>
+<p><strong>Đã hoàn tất thu mới, chuẩn bị dữ liệu và hậu kiểm kết quả detector.</strong></p>
+<p>Đã thu và đóng gói <strong>24/24 case</strong>. Case được coordinator ghi gần nhất: <code>r3-s5-action</code>.
+Heartbeat từ VM (UTC): <code>2026-12-03T15:40:17.996679+00:00</code>. Trạng thái batch: <code>completed</code>.</p>
 <h2 id="muc-dich-cua-dot-nay">Mục đích của đợt này</h2>
 <p>Baseline v2.1 đã được chốt. Bước này đưa nó qua dữ liệu thu sau thời điểm đóng băng, giữ nguyên luật, danh sách binary đã học và ngưỡng R5. Toàn bộ 24 case được chạy mới; không nhập lượt lịch sử vào test và không chọn lại ngưỡng theo kết quả mới. Đây là kiểm chứng theo thời gian trên cùng lab/các họ kịch bản đã biết, chưa phải kiểm tra một loại tấn công hoàn toàn mới.</p>
 <p>Lịch và hợp đồng đánh giá đã được <a href="https://github.com/SonProCode/kernel-notes/commit/ac89ea9">đăng ký trước khi thu</a>. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/experiments/repeat-protocol-v3.json">Protocol 24 case</a> và <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/frozen.json">hash baseline</a> giữ căn cứ đối chiếu.</p>
@@ -52,6 +52,52 @@ Heartbeat từ VM (UTC): <code>2026-12-03T10:34:08.605130+00:00</code>. Trạng 
 <p>S0 là traffic mua hàng bình thường. S1 thử đích/cổng; S2 gọi payment trái luồng; S3 shell/công cụ mạng/token; S4 tải phụ nhẹ; S5 gửi payload giả tới endpoint lab. Đối chứng S4/S5 giữ cấu hình tương ứng nhưng không bật thao tác can thiệp. Không có hành vi tấn công ra hệ thống bên ngoài lab.</p>
 <h2 id="cach-doc-diem-so">Cách đọc điểm số</h2>
 <p>Sự kiện kernel, cửa sổ R5 và incident là ba đơn vị khác nhau. Một run được phát hiện khi có ít nhất một TP ở nhánh high hoặc R5; điều đó không có nghĩa mọi sự kiện attack đều được tìm thấy. Notice vẫn báo riêng, vì shell hoặc công cụ mạng có thể là quản trị hợp lệ. Unknown được giữ và không đưa vào mẫu số normal/attack.</p>
+<h2 id="ket-qua-da-qua-hau-kiem">Kết quả đã qua hậu kiểm</h2>
+<p>Có tín hiệu TP ở <strong>15/15 run attack</strong> theo quy tắc high OR R5 đã chốt.</p>
+<table>
+<thead>
+<tr>
+<th>Nhánh / đơn vị</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">TN</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">FPR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High / sự kiện</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">5468</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1249403</td>
+<td style="text-align: right;">2.83%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td>Notice / sự kiện</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">5582</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1249403</td>
+<td style="text-align: right;">0.80%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td>R5 / cửa sổ</td>
+<td style="text-align: right;">484</td>
+<td style="text-align: right;">305</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">92582</td>
+<td style="text-align: right;">61.34%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+</tbody>
+</table>
+<p>Tham chiếu đã kiểm <strong>1,518,898 quyết định sự kiện</strong> và <strong>107,638 cửa sổ R5</strong>. Cửa sổ chồng lấn có phụ thuộc; FPR chỉ áp dụng cho các cửa sổ có sự kiện đủ điều kiện, không phải toàn bộ thời gian vận hành.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/results-v21/summary.json">Kết quả từng run/họ</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/result-audit.json">Hậu kiểm detector</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/data-audit.json">Hậu kiểm dữ liệu/feature</a>.</p>
 <h2 id="tu-kiem-tra-va-tai-hien">Tự kiểm tra và tái hiện</h2>
 <p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/README.md">README từng bước</a> giải thích input/output, cấu hình, theo dõi systemd và cách dừng. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/launch.json">Biên bản khởi chạy</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/preflight.json">preflight cluster</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/node-preflight.json">đồng hồ/disk các VM</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/first-capture.json">bằng chứng lượt đầu có log</a> và <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/status.json">trạng thái được đọc gần nhất</a> được giữ riêng.</p>
 <p>Cả ba VM báo NTP đã đồng bộ. Khi preflight, đồng hồ VM đi trước Windows quan sát khoảng 143 giây. Timeline/nhãn thực nghiệm dùng giờ VM; không chỉnh đồng hồ giữa lúc thu. Ba VM clone đang có cùng SSH host public key; khóa SSH này không được dùng để suy ra danh tính workload. Danh tính detector dựa trên Pod UID và metadata Kubernetes.</p>
@@ -61,6 +107,7 @@ Heartbeat từ VM (UTC): <code>2026-12-03T10:34:08.605130+00:00</code>. Trạng 
 <li><a href="#muc-dich-cua-dot-nay">Mục đích của đợt này</a></li>
 <li><a href="#tu-du-lieu-den-ket-qua">Từ dữ liệu đến kết quả</a></li>
 <li><a href="#cach-doc-diem-so">Cách đọc điểm số</a></li>
+<li><a href="#ket-qua-da-qua-hau-kiem">Kết quả đã qua hậu kiểm</a></li>
 <li><a href="#tu-kiem-tra-va-tai-hien">Tự kiểm tra và tái hiện</a></li>
 </ul>
 </div>

@@ -1,0 +1,14 @@
+{
+  "scheduled": 900,
+  "submitted": 890,
+  "skipped_busy": 10,
+  "skipped_late": 0,
+  "started": "2026-12-03T15:10:57.465905+00:00",
+  "ended": "2026-12-03T15:12:27.466857+00:00",
+  "elapsed_seconds": 90.00096183409914,
+  "configured_rate": 10,
+  "duration_seconds": 90,
+  "concurrency": 4,
+  "interrupted": false,
+  "connection_mode": "one_new_tcp_connection_per_request"
+}

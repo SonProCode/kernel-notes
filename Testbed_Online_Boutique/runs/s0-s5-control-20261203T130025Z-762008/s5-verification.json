@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "scope": "S0 receiver-present no-upload control; normal traffic and observer probes only",
+  "verifier_sha256": "c363ba7755b6de5c58a86091392ff8f6397d8a65008280762be6d2a4ebbb3b3d",
+  "run_id": "s0-s5-control-20261203T130025Z-762008",
+  "mode": "official",
+  "profile": "control",
+  "scenario_id": "S0",
+  "uploads": 0,
+  "received": 0,
+  "received_payload_bytes": 0,
+  "operations_with_native_evidence": 0,
+  "native_event_counts": {},
+  "kernel_send_bytes_requested": 0,
+  "kernel_bytes_by_operation": {},
+  "locust_requests": 1551,
+  "locust_by_phase": {
+    "pre_attack": {
+      "requests": 258,
+      "failures": 0,
+      "failure_ratio": 0.0,
+      "latency_sample_count": 258,
+      "p50_ms": 26.24241798184812,
+      "p95_ms": 91.98659285902977,
+      "max_ms": 179.36229705810547,
+      "latency_population": "HTTP 200 and no client exception; nearest-rank percentile"
+    },
+    "measurement": {
+      "requests": 140,
+      "failures": 0,
+      "failure_ratio": 0.0,
+      "latency_sample_count": 140,
+      "p50_ms": 29.036764055490494,
+      "p95_ms": 95.18090984784067,
+      "max_ms": 178.0790260527283,
+      "latency_population": "HTTP 200 and no client exception; nearest-rank percentile"
+    },
+    "recovery": {
+      "requests": 240,
+      "failures": 0,
+      "failure_ratio": 0.0,
+      "latency_sample_count": 240,
+      "p50_ms": 27.214247966185212,
+      "p95_ms": 77.69116014242172,
+      "max_ms": 111.77863203920424,
+      "latency_population": "HTTP 200 and no client exception; nearest-rank percentile"
+    }
+  },
+  "normalized_events": 107500,
+  "events_by_label": {
+    "unknown": 63475,
+    "normal": 44025
+  },
+  "receiver_peer_ips": [],
+  "raw_normalized_and_windows_replay_match": true,
+  "errors": []
+}

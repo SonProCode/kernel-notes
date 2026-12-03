@@ -1,0 +1,1052 @@
+[
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S4",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 49758,
+      "total": 49992,
+      "tp": 0,
+      "unknown": 234,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 60,
+      "protected_service_events": 60
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 49758,
+      "total": 49992,
+      "tp": 0,
+      "unknown": 234,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-s4-control-20261203T100228Z-417808",
+    "variant": "control"
+  },
+  {
+    "attack_run_high_detected": false,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S4",
+    "first_attack_ns": 1796293520492246677,
+    "high_metrics": {
+      "f1": 0.0,
+      "fn": 1272,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35063,
+      "total": 78132,
+      "tp": 0,
+      "unknown": 41797,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 54,
+      "protected_service_events": 54
+    },
+    "incident_counts": {
+      "notice": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 1272,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35063,
+      "total": 78132,
+      "tp": 0,
+      "unknown": 41797,
+      "unknown_alerts": 1
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s4-20261203T101619Z-446860",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S2",
+    "first_attack_ns": 1796294347180118344,
+    "high_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 39124,
+      "total": 48100,
+      "tp": 34,
+      "unknown": 8942,
+      "unknown_alerts": 27
+    },
+    "high_rule_event_matches": {
+      "serviceaccount_policy_deviation": 61
+    },
+    "identity_coverage": {
+      "identity_known": 113,
+      "protected_service_events": 113
+    },
+    "incident_counts": {
+      "high": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 34,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 39124,
+      "total": 48100,
+      "tp": 0,
+      "unknown": 8942,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": 0.0,
+    "original_split": "holdout",
+    "run_id": "s2-20261203T102955Z-475689",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S3",
+    "first_attack_ns": 1796295107870856794,
+    "high_metrics": {
+      "f1": 0.631578947368421,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.46153846153846156,
+      "tn": 36031,
+      "total": 52071,
+      "tp": 18,
+      "unknown": 16001,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {
+      "sensitive_file_permission": 6,
+      "shell_descendant_network_tool": 12
+    },
+    "identity_coverage": {
+      "identity_known": 47,
+      "protected_service_events": 47
+    },
+    "incident_counts": {
+      "high": 6,
+      "notice": 9
+    },
+    "notice_metrics": {
+      "f1": 0.5555555555555556,
+      "fn": 24,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.38461538461538464,
+      "tn": 36031,
+      "total": 52071,
+      "tp": 15,
+      "unknown": 16001,
+      "unknown_alerts": 3
+    },
+    "offline_event_time_offset_seconds": 0.489502207,
+    "original_split": "holdout",
+    "run_id": "s3-20261203T104244Z-498016",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S5",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 44755,
+      "total": 44986,
+      "tp": 0,
+      "unknown": 231,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 54,
+      "protected_service_events": 54
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 44755,
+      "total": 44986,
+      "tp": 0,
+      "unknown": 231,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-s5-control-20261203T105555Z-520880",
+    "variant": "control"
+  },
+  {
+    "attack_run_high_detected": false,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S5",
+    "first_attack_ns": 1796296674361542677,
+    "high_metrics": {
+      "f1": 0.0,
+      "fn": 180,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 36752,
+      "total": 45915,
+      "tp": 0,
+      "unknown": 8983,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 64,
+      "protected_service_events": 64
+    },
+    "incident_counts": {
+      "notice": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 180,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 36752,
+      "total": 45915,
+      "tp": 0,
+      "unknown": 8983,
+      "unknown_alerts": 1
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s5-20261203T110851Z-548405",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S0",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 145467,
+      "total": 145467,
+      "tp": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 206,
+      "protected_service_events": 206
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 145467,
+      "total": 145467,
+      "tp": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-20261203T112139Z-575812",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S1",
+    "first_attack_ns": 1796298801755519992,
+    "high_metrics": {
+      "f1": 0.08695652173913043,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.045454545454545456,
+      "tn": 35421,
+      "total": 38032,
+      "tp": 1,
+      "unknown": 2589,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {
+      "serviceaccount_policy_deviation": 1
+    },
+    "identity_coverage": {
+      "identity_known": 41,
+      "protected_service_events": 41
+    },
+    "incident_counts": {
+      "high": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35421,
+      "total": 38032,
+      "tp": 0,
+      "unknown": 2589,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": 7.215511059,
+    "original_split": "holdout",
+    "run_id": "s1-20261203T114416Z-614116",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S1",
+    "first_attack_ns": 1796299517412002406,
+    "high_metrics": {
+      "f1": 0.08695652173913043,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.045454545454545456,
+      "tn": 36715,
+      "total": 39418,
+      "tp": 1,
+      "unknown": 2681,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {
+      "serviceaccount_policy_deviation": 1
+    },
+    "identity_coverage": {
+      "identity_known": 53,
+      "protected_service_events": 53
+    },
+    "incident_counts": {
+      "high": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 36715,
+      "total": 39418,
+      "tp": 0,
+      "unknown": 2681,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": 7.20809245,
+    "original_split": "holdout",
+    "run_id": "s1-20261203T115612Z-634929",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S3",
+    "first_attack_ns": 1796300232731854068,
+    "high_metrics": {
+      "f1": 0.631578947368421,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.46153846153846156,
+      "tn": 38470,
+      "total": 53042,
+      "tp": 18,
+      "unknown": 14533,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {
+      "sensitive_file_permission": 6,
+      "shell_descendant_network_tool": 12
+    },
+    "identity_coverage": {
+      "identity_known": 76,
+      "protected_service_events": 76
+    },
+    "incident_counts": {
+      "high": 6,
+      "notice": 9
+    },
+    "notice_metrics": {
+      "f1": 0.5555555555555556,
+      "fn": 24,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.38461538461538464,
+      "tn": 38470,
+      "total": 53042,
+      "tp": 15,
+      "unknown": 14533,
+      "unknown_alerts": 3
+    },
+    "offline_event_time_offset_seconds": 0.56813794,
+    "original_split": "holdout",
+    "run_id": "s3-20261203T120806Z-655635",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": false,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S4",
+    "first_attack_ns": 1796301019112115393,
+    "high_metrics": {
+      "f1": 0.0,
+      "fn": 1750,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35772,
+      "total": 90775,
+      "tp": 0,
+      "unknown": 53253,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 58,
+      "protected_service_events": 58
+    },
+    "incident_counts": {
+      "notice": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 1750,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35772,
+      "total": 90775,
+      "tp": 0,
+      "unknown": 53253,
+      "unknown_alerts": 1
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s4-20261203T122119Z-678631",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S4",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 50028,
+      "total": 50262,
+      "tp": 0,
+      "unknown": 234,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 70,
+      "protected_service_events": 70
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 50028,
+      "total": 50262,
+      "tp": 0,
+      "unknown": 234,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-s4-control-20261203T123435Z-706829",
+    "variant": "control"
+  },
+  {
+    "attack_run_high_detected": false,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S5",
+    "first_attack_ns": 1796302599705620111,
+    "high_metrics": {
+      "f1": 0.0,
+      "fn": 180,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35389,
+      "total": 45601,
+      "tp": 0,
+      "unknown": 10032,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 60,
+      "protected_service_events": 60
+    },
+    "incident_counts": {
+      "notice": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 180,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35389,
+      "total": 45601,
+      "tp": 0,
+      "unknown": 10032,
+      "unknown_alerts": 1
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s5-20261203T124739Z-734810",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S5",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 44025,
+      "total": 44258,
+      "tp": 0,
+      "unknown": 233,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 56,
+      "protected_service_events": 56
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 44025,
+      "total": 44258,
+      "tp": 0,
+      "unknown": 233,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-s5-control-20261203T130025Z-762008",
+    "variant": "control"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S0",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 139451,
+      "total": 139451,
+      "tp": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 176,
+      "protected_service_events": 176
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 139451,
+      "total": 139451,
+      "tp": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-20261203T131311Z-789330",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S2",
+    "first_attack_ns": 1796305496335352831,
+    "high_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 36969,
+      "total": 45757,
+      "tp": 34,
+      "unknown": 8754,
+      "unknown_alerts": 27
+    },
+    "high_rule_event_matches": {
+      "serviceaccount_policy_deviation": 61
+    },
+    "identity_coverage": {
+      "identity_known": 117,
+      "protected_service_events": 117
+    },
+    "incident_counts": {
+      "high": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 34,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 36969,
+      "total": 45757,
+      "tp": 0,
+      "unknown": 8754,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": 0.0,
+    "original_split": "holdout",
+    "run_id": "s2-20261203T133547Z-827578",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S2",
+    "first_attack_ns": 1796306262873121232,
+    "high_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 37906,
+      "total": 48792,
+      "tp": 34,
+      "unknown": 10852,
+      "unknown_alerts": 27
+    },
+    "high_rule_event_matches": {
+      "serviceaccount_policy_deviation": 61
+    },
+    "identity_coverage": {
+      "identity_known": 113,
+      "protected_service_events": 113
+    },
+    "incident_counts": {
+      "high": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 34,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 37906,
+      "total": 48792,
+      "tp": 0,
+      "unknown": 10852,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": 0.0,
+    "original_split": "holdout",
+    "run_id": "s2-20261203T134832Z-849804",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S0",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 134440,
+      "total": 134440,
+      "tp": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 169,
+      "protected_service_events": 169
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 134440,
+      "total": 134440,
+      "tp": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-20261203T140119Z-872087",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S1",
+    "first_attack_ns": 1796308373060456399,
+    "high_metrics": {
+      "f1": 0.08695652173913043,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.045454545454545456,
+      "tn": 36746,
+      "total": 39660,
+      "tp": 1,
+      "unknown": 2892,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {
+      "serviceaccount_policy_deviation": 1
+    },
+    "identity_coverage": {
+      "identity_known": 46,
+      "protected_service_events": 46
+    },
+    "incident_counts": {
+      "high": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 22,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 36746,
+      "total": 39660,
+      "tp": 0,
+      "unknown": 2892,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": 7.214435905,
+    "original_split": "holdout",
+    "run_id": "s1-20261203T142353Z-910257",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": true,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S3",
+    "first_attack_ns": 1796309086767353359,
+    "high_metrics": {
+      "f1": 0.631578947368421,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.46153846153846156,
+      "tn": 35544,
+      "total": 49415,
+      "tp": 18,
+      "unknown": 13832,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {
+      "sensitive_file_permission": 6,
+      "shell_descendant_network_tool": 12
+    },
+    "identity_coverage": {
+      "identity_known": 50,
+      "protected_service_events": 50
+    },
+    "incident_counts": {
+      "high": 6,
+      "notice": 9
+    },
+    "notice_metrics": {
+      "f1": 0.5555555555555556,
+      "fn": 24,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.38461538461538464,
+      "tn": 35544,
+      "total": 49415,
+      "tp": 15,
+      "unknown": 13832,
+      "unknown_alerts": 3
+    },
+    "offline_event_time_offset_seconds": 0.582984581,
+    "original_split": "holdout",
+    "run_id": "s3-20261203T143544Z-930863",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S4",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 50531,
+      "total": 50762,
+      "tp": 0,
+      "unknown": 231,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 65,
+      "protected_service_events": 65
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 50531,
+      "total": 50762,
+      "tp": 0,
+      "unknown": 231,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-s4-control-20261203T144854Z-953719",
+    "variant": "control"
+  },
+  {
+    "attack_run_high_detected": false,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S4",
+    "first_attack_ns": 1796310657476167496,
+    "high_metrics": {
+      "f1": 0.0,
+      "fn": 1780,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35219,
+      "total": 94584,
+      "tp": 0,
+      "unknown": 57585,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 70,
+      "protected_service_events": 70
+    },
+    "incident_counts": {
+      "notice": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 1780,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 35219,
+      "total": 94584,
+      "tp": 0,
+      "unknown": 57585,
+      "unknown_alerts": 1
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s4-20261203T150158Z-981662",
+    "variant": "action"
+  },
+  {
+    "attack_run_high_detected": null,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S5",
+    "first_attack_ns": null,
+    "high_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 45358,
+      "total": 45589,
+      "tp": 0,
+      "unknown": 231,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 50,
+      "protected_service_events": 50
+    },
+    "incident_counts": {},
+    "notice_metrics": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": null,
+      "tn": 45358,
+      "total": 45589,
+      "tp": 0,
+      "unknown": 231,
+      "unknown_alerts": 0
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s0-s5-control-20261203T151514Z-1009880",
+    "variant": "control"
+  },
+  {
+    "attack_run_high_detected": false,
+    "evaluation_class": "fresh temporal acquisition; same lab and known scenario families",
+    "family": "S5",
+    "first_attack_ns": 1796312217059141525,
+    "high_metrics": {
+      "f1": 0.0,
+      "fn": 180,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 34469,
+      "total": 44397,
+      "tp": 0,
+      "unknown": 9748,
+      "unknown_alerts": 0
+    },
+    "high_rule_event_matches": {},
+    "identity_coverage": {
+      "identity_known": 52,
+      "protected_service_events": 52
+    },
+    "incident_counts": {
+      "notice": 1
+    },
+    "notice_metrics": {
+      "f1": 0.0,
+      "fn": 180,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": null,
+      "recall": 0.0,
+      "tn": 34469,
+      "total": 44397,
+      "tp": 0,
+      "unknown": 9748,
+      "unknown_alerts": 1
+    },
+    "offline_event_time_offset_seconds": null,
+    "original_split": "holdout",
+    "run_id": "s5-20261203T152757Z-1037076",
+    "variant": "action"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "archive": "dataset.tar.gz",
+  "archive_sha256": "10f725d34761b0622ff48ff6c6498389da82ac0ab462cae02ea8af8b4a3cb924",
+  "verified_member_sha256": {
+    "labeled-windows.ndjson": "933150f00b8472206c79aa8d919d7e962600728d2770d5016b39956f23082d43",
+    "normalized.ndjson": "3e216e9da54bf8161b236d771745fec94ad4d84af3176afe8e7f21cbdd016c72",
+    "raw/lab-w1.ndjson": "1109c84d8f4595b588e2e5fabf3939f0e35ebde8a83b836f5a833ad87a12a4c0",
+    "raw/lab-w1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/lab-w2.ndjson": "a77380d19e4db6dad7bb9bb3a18ab52785aadbedb0dc4756ad96b635e5a92eda",
+    "raw/lab-w2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/actor.py": "6ecf45435e908c30b70a93ed489e41e430d79b7134422c316b9079f45172520e",
+    "source/label.py": "ed59a91b0ea72a8ce9ad5befaefe205f378929b96762f22c535d4315321d8d90",
+    "source/runner.py": "1a9bd627c78b092d20c057a1747d2b640d8e733f36b2466456ec494f6ccd9c75",
+    "source/telemetry/normalize.py": "420edb48cd1643c07c848223537e3b5cadbba61c90a1724fc25036e3abb483ac"
+  },
+  "plain_files_released_after_verification": true,
+  "verified_at": "2026-12-03T13:35:45.921765+00:00"
+}

@@ -1,0 +1,2 @@
+{"kind": "receiver_ready", "timestamp": "2026-12-03T10:55:55.745293+00:00", "pid": 521063, "uid": 1000, "bind_ip": "192.168.141.142", "port": 18080, "run_id": "s0-s5-control-20261203T105555Z-520880", "max_calls": 60, "ttl_seconds": 1800}
+{"kind": "receiver_stopped", "timestamp": "2026-12-03T11:07:58.655392+00:00", "received": 0}

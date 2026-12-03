@@ -1,0 +1,4 @@
+NAME     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+lab-cp   408m         10%      2541Mi          65%         
+lab-w1   314m         7%       2500Mi          64%         
+lab-w2   227m         5%       2042Mi          52%         

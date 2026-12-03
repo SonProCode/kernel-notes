@@ -1,12 +1,12 @@
 {
-  "observed_at_windows_utc": "2026-12-03T10:31:57.725667+00:00",
+  "observed_at_windows_utc": "2026-12-03T15:49:23.367622+00:00",
   "batch": "batch-repeats-20261203T100225Z-417585",
-  "status": "running",
-  "completed": 2,
+  "status": "completed",
+  "completed": 24,
   "planned": 24,
-  "current_case": "r1-s2-action",
-  "heartbeat_vm_utc": "2026-12-03T10:34:08.605130+00:00",
-  "case_elapsed_seconds": 253.1,
+  "current_case": "r3-s5-action",
+  "heartbeat_vm_utc": "2026-12-03T15:40:17.996679+00:00",
+  "case_elapsed_seconds": 741.6,
   "error": null,
-  "terminal": false
+  "terminal": true
 }

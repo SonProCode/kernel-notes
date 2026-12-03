@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "batch": "batch-repeats-20261203T100225Z-417585",
+  "terminal_status": "completed",
+  "local_runs_root": "D:\\DoAnThacSi\\kernel-notes\\Testbed_Online_Boutique\\runs",
+  "remote_temporary_export": "/tmp/repeats-export-20bd94q2",
+  "all_downloads_sha256_verified": true,
+  "case_archive_hashes_verified": true,
+  "exported_at_windows_utc": "2026-12-03T15:52:44.662367+00:00"
+}

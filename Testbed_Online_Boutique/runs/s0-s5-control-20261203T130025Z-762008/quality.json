@@ -1,0 +1,27 @@
+{
+  "events_by_type": {
+    "tcp_send": 106895,
+    "process_exec": 238,
+    "process_exit": 241,
+    "tcp_connect_attempt": 126
+  },
+  "events_by_label": {
+    "unknown": 63475,
+    "normal": 44025
+  },
+  "events_by_node": {
+    "lab-w1": 57606,
+    "lab-w2": 49894
+  },
+  "quality": {},
+  "operations": 0,
+  "operations_with_matched_event": 0,
+  "event_types_by_operation": {},
+  "unmatched_operations": [],
+  "agent_state_unchanged": true,
+  "collector_stderr": {
+    "lab-w1": "",
+    "lab-w2": ""
+  },
+  "capture_checks_passed": true
+}

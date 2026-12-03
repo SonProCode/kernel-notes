@@ -1,0 +1,9 @@
+{
+  "baseline_manifest_sha256": "68ab596443333112f81fae5961ab76424c94792341712325c0949d7e5c80d0cb",
+  "data_audit_sha256": "3aa41ce630e007df2d8bd51f9ef0d1ff13a404814de108219b94e6c08f253cb6",
+  "data_checksum_manifest_sha256": "cee4d27c819ab45272f41397fdf78389cc333d93e3659712f38b46896f44dd29",
+  "evaluation_class": "fresh temporal acquisition of known scenario families",
+  "fit_performed": false,
+  "runner_sha256": "332b31375244ab6cf6f0730fc53dc72ec9015a6b4dca6379b2486ca8e688a158",
+  "thresholds_retuned": false
+}

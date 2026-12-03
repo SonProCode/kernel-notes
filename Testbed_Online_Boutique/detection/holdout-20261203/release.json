@@ -1,0 +1,10 @@
+{
+  "status": "packaged",
+  "tag": "gd5-holdout-v1-20261203",
+  "name": "gd5-holdout-20261203-evidence.zip",
+  "sha256": "d59024577ff22a12dff2a1f755fa3ba23817da7028e96806bebf321d7d86a962",
+  "size": 816480011,
+  "members_verified": 1220,
+  "all_24_raw_archives_included": true,
+  "canonical_labels_parquet_included": true
+}

@@ -1,0 +1,25 @@
+Independent result audit 1/24 s0-s4-control-20261203T100228Z-417808
+Independent result audit 2/24 s4-20261203T101619Z-446860
+Independent result audit 3/24 s2-20261203T102955Z-475689
+Independent result audit 4/24 s3-20261203T104244Z-498016
+Independent result audit 5/24 s0-s5-control-20261203T105555Z-520880
+Independent result audit 6/24 s5-20261203T110851Z-548405
+Independent result audit 7/24 s0-20261203T112139Z-575812
+Independent result audit 8/24 s1-20261203T114416Z-614116
+Independent result audit 9/24 s1-20261203T115612Z-634929
+Independent result audit 10/24 s3-20261203T120806Z-655635
+Independent result audit 11/24 s4-20261203T122119Z-678631
+Independent result audit 12/24 s0-s4-control-20261203T123435Z-706829
+Independent result audit 13/24 s5-20261203T124739Z-734810
+Independent result audit 14/24 s0-s5-control-20261203T130025Z-762008
+Independent result audit 15/24 s0-20261203T131311Z-789330
+Independent result audit 16/24 s2-20261203T133547Z-827578
+Independent result audit 17/24 s2-20261203T134832Z-849804
+Independent result audit 18/24 s0-20261203T140119Z-872087
+Independent result audit 19/24 s1-20261203T142353Z-910257
+Independent result audit 20/24 s3-20261203T143544Z-930863
+Independent result audit 21/24 s0-s4-control-20261203T144854Z-953719
+Independent result audit 22/24 s4-20261203T150158Z-981662
+Independent result audit 23/24 s0-s5-control-20261203T151514Z-1009880
+Independent result audit 24/24 s5-20261203T152757Z-1037076
+{"passed": true, "status": "complete", "native_decisions_verified": 1518898, "r5_windows_verified": 107638, "metadata_rebuilt_from_snapshots": true, "native_and_window_alert_reasons_verified": true, "full_incident_assignments_verified": true, "all_reported_confusion_matrices_verified": true, "offline_per_run_offsets_verified": true, "data_checksum_manifest_sha256": "cee4d27c819ab45272f41397fdf78389cc333d93e3659712f38b46896f44dd29", "result_checksum_manifest_sha256": "7b51e5cd86bceb9fd60c3debb3a9d99f18bee8eb1cace19ee875d5bec2aaf2cf", "auditor_sha256": "f30da622628b4a931d557e81808be28e5050e4b41ab0c98abf2f0f30a42adcf2", "semantic_reference_sha256": "cec68c00cd497a887063b39177faf07b3065f3a306b88907b3bade7d8abe55e4", "production_predictor_imported": false}

@@ -1,0 +1,12 @@
+{
+  "run_id": "s5-20261203T152757Z-1037076",
+  "scheduled": 60,
+  "submitted": 60,
+  "skipped_late": 0,
+  "started": "2026-12-03T15:36:57.050602+00:00",
+  "ended": "2026-12-03T15:37:57.050820+00:00",
+  "elapsed_seconds": 60.00027079205029,
+  "interrupted": false,
+  "rate": 1,
+  "payload_bytes": 65536
+}

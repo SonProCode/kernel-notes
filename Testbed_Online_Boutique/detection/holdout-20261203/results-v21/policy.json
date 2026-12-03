@@ -1,0 +1,43 @@
+{
+  "allowed_source_subjects": [
+    [
+      "boutique",
+      "checkoutservice"
+    ]
+  ],
+  "authorization_scope": "offline lab L4 policy deviation inferred from trusted Kubernetes/kernel metadata; not cryptographic peer authentication, API method authorization or enforcement",
+  "dedup_seconds": 10,
+  "evaluation_class": "development regression on previously seen cohort; NOT new holdout",
+  "hardening": [
+    "restore v1 known-role edge rule",
+    "reject missing UID/namespace before graph mutation",
+    "honor high_rules enablement",
+    "reject reversed incident timestamps",
+    "RFC3339 exact nanoseconds"
+  ],
+  "high_rules": [
+    "serviceaccount_policy_deviation",
+    "sensitive_file_permission",
+    "shell_descendant_network_tool",
+    "declared_service_edge"
+  ],
+  "identity_source": "Pod UID bound to namespace/serviceAccountName in before snapshot; reject if after disagrees",
+  "limits": [
+    "compromised allowed identity can bypass service caller rule",
+    "standalone malicious shell may remain notice",
+    "sensitive file access can also be legitimate",
+    "network metadata cannot establish payload secrecy",
+    "no new unseen test or live latency claim"
+  ],
+  "max_parent_hops": 4,
+  "notice_rules": [
+    "shell_exec",
+    "network_tool_exec",
+    "unseen_exec_binary"
+  ],
+  "protected_service": "paymentservice",
+  "shell_lookback_seconds": 30,
+  "unknown_identity": "abstain and count missing coverage; never deny because identity is missing",
+  "version": "gd5-context-rules-v2.1",
+  "window_thresholds": "reuse v1 locked R5 unchanged"
+}

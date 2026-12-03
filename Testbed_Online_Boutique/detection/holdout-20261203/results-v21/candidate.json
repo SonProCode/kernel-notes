@@ -1,0 +1,12 @@
+{
+  "candidate_id": "R5-max-x1",
+  "config": "R5",
+  "multiplier": 1.0,
+  "statistic": "max",
+  "thresholds": {
+    "bytes_requested_rate": 63756.8,
+    "distinct_destination_ports": 21.0,
+    "tcp_attempt_rate": 1.0,
+    "tcp_send_rate": 139.0
+  }
+}

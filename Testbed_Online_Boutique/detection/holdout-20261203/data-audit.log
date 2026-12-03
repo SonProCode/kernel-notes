@@ -1,0 +1,25 @@
+1/24 source and all features verified: s0-s4-control-20261203T100228Z-417808
+2/24 source and all features verified: s4-20261203T101619Z-446860
+3/24 source and all features verified: s2-20261203T102955Z-475689
+4/24 source and all features verified: s3-20261203T104244Z-498016
+5/24 source and all features verified: s0-s5-control-20261203T105555Z-520880
+6/24 source and all features verified: s5-20261203T110851Z-548405
+7/24 source and all features verified: s0-20261203T112139Z-575812
+8/24 source and all features verified: s1-20261203T114416Z-614116
+9/24 source and all features verified: s1-20261203T115612Z-634929
+10/24 source and all features verified: s3-20261203T120806Z-655635
+11/24 source and all features verified: s4-20261203T122119Z-678631
+12/24 source and all features verified: s0-s4-control-20261203T123435Z-706829
+13/24 source and all features verified: s5-20261203T124739Z-734810
+14/24 source and all features verified: s0-s5-control-20261203T130025Z-762008
+15/24 source and all features verified: s0-20261203T131311Z-789330
+16/24 source and all features verified: s2-20261203T133547Z-827578
+17/24 source and all features verified: s2-20261203T134832Z-849804
+18/24 source and all features verified: s0-20261203T140119Z-872087
+19/24 source and all features verified: s1-20261203T142353Z-910257
+20/24 source and all features verified: s3-20261203T143544Z-930863
+21/24 source and all features verified: s0-s4-control-20261203T144854Z-953719
+22/24 source and all features verified: s4-20261203T150158Z-981662
+23/24 source and all features verified: s0-s5-control-20261203T151514Z-1009880
+24/24 source and all features verified: s5-20261203T152757Z-1037076
+{"passed": true, "status": "complete", "auditor_sha256": "61ef6eed1b7979c8680f539ff105755848babc5ba8bc13e5d5d845201abc8b5e", "audit_method": "Independent raw/normalized replay + numpy binary search/prefix sums; no imports from builder", "original_labels": {"unknown": 1777412, "normal": 1249403, "attack": 5627}, "windows_checked": {"T10": 11101, "R5": 107638, "R10": 110965, "R30": 105317}, "feature_values_recomputed": 8375525, "baseline_fit_performed": false, "all_rows_evaluation_only": true, "inputs_and_artifact_checksums_verified": true, "data_checksum_manifest_sha256": "cee4d27c819ab45272f41397fdf78389cc333d93e3659712f38b46896f44dd29", "implementation_origin": "Adapted strict_audit.py: registry/expected totals generalized for new evaluation-only cohort; raw/feature recomputation unchanged", "elapsed_seconds": 588.53, "scope": "Data integrity and feature implementation, not detector performance or independent re-annotation of attack intent"}

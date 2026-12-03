@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "status": "complete",
+  "auditor_sha256": "61ef6eed1b7979c8680f539ff105755848babc5ba8bc13e5d5d845201abc8b5e",
+  "audit_method": "Independent raw/normalized replay + numpy binary search/prefix sums; no imports from builder",
+  "original_labels": {
+    "unknown": 1777412,
+    "normal": 1249403,
+    "attack": 5627
+  },
+  "windows_checked": {
+    "T10": 11101,
+    "R5": 107638,
+    "R10": 110965,
+    "R30": 105317
+  },
+  "feature_values_recomputed": 8375525,
+  "baseline_fit_performed": false,
+  "all_rows_evaluation_only": true,
+  "inputs_and_artifact_checksums_verified": true,
+  "runs": [
+    {
+      "run_id": "s0-s4-control-20261203T100228Z-417808",
+      "source_events_rechecked": 114077,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s4-20261203T101619Z-446860",
+      "source_events_rechecked": 140996,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s2-20261203T102955Z-475689",
+      "source_events_rechecked": 112010,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s3-20261203T104244Z-498016",
+      "source_events_rechecked": 116298,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s5-control-20261203T105555Z-520880",
+      "source_events_rechecked": 107451,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s5-20261203T110851Z-548405",
+      "source_events_rechecked": 110690,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-20261203T112139Z-575812",
+      "source_events_rechecked": 207034,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s1-20261203T114416Z-614116",
+      "source_events_rechecked": 103186,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s1-20261203T115612Z-634929",
+      "source_events_rechecked": 101111,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s3-20261203T120806Z-655635",
+      "source_events_rechecked": 116182,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s4-20261203T122119Z-678631",
+      "source_events_rechecked": 154219,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s4-control-20261203T123435Z-706829",
+      "source_events_rechecked": 113725,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s5-20261203T124739Z-734810",
+      "source_events_rechecked": 109754,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s5-control-20261203T130025Z-762008",
+      "source_events_rechecked": 107500,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-20261203T131311Z-789330",
+      "source_events_rechecked": 204636,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s2-20261203T133547Z-827578",
+      "source_events_rechecked": 107896,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s2-20261203T134832Z-849804",
+      "source_events_rechecked": 110757,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-20261203T140119Z-872087",
+      "source_events_rechecked": 196619,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s1-20261203T142353Z-910257",
+      "source_events_rechecked": 98911,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s3-20261203T143544Z-930863",
+      "source_events_rechecked": 114539,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s4-control-20261203T144854Z-953719",
+      "source_events_rechecked": 113991,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s4-20261203T150158Z-981662",
+      "source_events_rechecked": 156238,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s0-s5-control-20261203T151514Z-1009880",
+      "source_events_rechecked": 108077,
+      "all_25_features_recomputed": true
+    },
+    {
+      "run_id": "s5-20261203T152757Z-1037076",
+      "source_events_rechecked": 106545,
+      "all_25_features_recomputed": true
+    }
+  ],
+  "data_checksum_manifest_sha256": "cee4d27c819ab45272f41397fdf78389cc333d93e3659712f38b46896f44dd29",
+  "implementation_origin": "Adapted strict_audit.py: registry/expected totals generalized for new evaluation-only cohort; raw/feature recomputation unchanged",
+  "elapsed_seconds": 588.53,
+  "scope": "Data integrity and feature implementation, not detector performance or independent re-annotation of attack intent"
+}

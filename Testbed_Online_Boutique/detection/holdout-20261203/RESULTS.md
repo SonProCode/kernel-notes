@@ -1,11 +1,11 @@
 # Kiểm chứng v2.1 bằng dữ liệu mới
 
-Bản cập nhật lúc **2026-12-03T10:32:13.351852+00:00** theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.
+Bản cập nhật lúc **2026-12-03T16:21:24.498129+00:00** theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.
 
-**Đang thực hiện đợt kiểm chứng mới. Chưa có kết quả hiệu quả detector cuối cùng.**
+**Đã hoàn tất thu mới, chuẩn bị dữ liệu và hậu kiểm kết quả detector.**
 
-Đã thu và đóng gói **2/24 case**. Case được coordinator ghi gần nhất: `r1-s2-action`.
-Heartbeat từ VM (UTC): `2026-12-03T10:34:08.605130+00:00`. Trạng thái batch: `running`.
+Đã thu và đóng gói **24/24 case**. Case được coordinator ghi gần nhất: `r3-s5-action`.
+Heartbeat từ VM (UTC): `2026-12-03T15:40:17.996679+00:00`. Trạng thái batch: `completed`.
 
 ## Mục đích của đợt này
 
@@ -29,6 +29,20 @@ S0 là traffic mua hàng bình thường. S1 thử đích/cổng; S2 gọi payme
 ## Cách đọc điểm số
 
 Sự kiện kernel, cửa sổ R5 và incident là ba đơn vị khác nhau. Một run được phát hiện khi có ít nhất một TP ở nhánh high hoặc R5; điều đó không có nghĩa mọi sự kiện attack đều được tìm thấy. Notice vẫn báo riêng, vì shell hoặc công cụ mạng có thể là quản trị hợp lệ. Unknown được giữ và không đưa vào mẫu số normal/attack.
+
+## Kết quả đã qua hậu kiểm
+
+Có tín hiệu TP ở **15/15 run attack** theo quy tắc high OR R5 đã chốt.
+
+| Nhánh / đơn vị | TP | FN | FP | TN | Recall | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| High / sự kiện | 159 | 5468 | 0 | 1249403 | 2.83% | 0.00% |
+| Notice / sự kiện | 45 | 5582 | 0 | 1249403 | 0.80% | 0.00% |
+| R5 / cửa sổ | 484 | 305 | 0 | 92582 | 61.34% | 0.00% |
+
+Tham chiếu đã kiểm **1,518,898 quyết định sự kiện** và **107,638 cửa sổ R5**. Cửa sổ chồng lấn có phụ thuộc; FPR chỉ áp dụng cho các cửa sổ có sự kiện đủ điều kiện, không phải toàn bộ thời gian vận hành.
+
+[Kết quả từng run/họ](results-v21/summary.json) · [Hậu kiểm detector](result-audit.json) · [Hậu kiểm dữ liệu/feature](data-audit.json).
 
 ## Tự kiểm tra và tái hiện
 
