@@ -1,12 +1,12 @@
 {
-  "observed_at_windows_utc": "2026-12-03T10:19:49.803957+00:00",
+  "observed_at_windows_utc": "2026-12-03T10:31:57.725667+00:00",
   "batch": "batch-repeats-20261203T100225Z-417585",
   "status": "running",
-  "completed": 1,
+  "completed": 2,
   "planned": 24,
-  "current_case": "r1-s4-action",
-  "heartbeat_vm_utc": "2026-12-03T10:22:07.204312+00:00",
-  "case_elapsed_seconds": 348.1,
+  "current_case": "r1-s2-action",
+  "heartbeat_vm_utc": "2026-12-03T10:34:08.605130+00:00",
+  "case_elapsed_seconds": 253.1,
   "error": null,
   "terminal": false
 }

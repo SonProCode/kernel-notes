@@ -1,6 +1,6 @@
 {
   "files_sha256": {
-    "tools/finish_holdout.py": "86cc5e3c08683db0ca9d08f54e5824323041a577b7d8156d30b09b21799c1b95",
+    "tools/finish_holdout.py": "9f2901257a5ecf28762740ca95b796322b75c1da904cc76d4a1bc6eff19c23a2",
     "tools/report_holdout.py": "e6c9fd44fe5c244a4c6dc8ee7237388208d011c6dee697e7059dd7eae212ddbc",
     "tools/holdout_transfer.py": "35b579bb70d2b6d796c05263441876a2b3ed634394214760b3998e9014eca6a1",
     "Testbed_Online_Boutique/detection/holdout_pipeline.py": "332b31375244ab6cf6f0730fc53dc72ec9015a6b4dca6379b2486ca8e688a158",
@@ -9,5 +9,6 @@
   },
   "timing": "Recorded during acquisition and before any new-cohort detector scoring; baseline itself was frozen and pushed before acquisition",
   "note": "Idle Windows finalizer reloaded before any transfer/scoring, after fixing Markdown EOF formatting and total deadline. VM batch and collector were never restarted.",
-  "pre_scoring_review": "Also require exact 24-row output cardinality and independently verify window cohort detection fraction/mean offset; no new-cohort scores inspected."
+  "pre_scoring_review": "Also require exact 24-row output cardinality and independently verify window cohort detection fraction/mean offset; no new-cohort scores inspected.",
+  "publication_note": "Style checks apply only to authored code/docs; kubectl/Locust evidence retains original padding/blank lines. Idle Windows finalizer reloaded, acquisition uninterrupted."
 }

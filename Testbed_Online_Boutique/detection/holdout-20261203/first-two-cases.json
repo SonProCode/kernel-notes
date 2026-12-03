@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "case_id": "r1-s4-control",
+      "run_id": "s0-s4-control-20261203T100228Z-417808",
+      "status": "completed",
+      "dataset_status": "validated",
+      "archive_sha256_verified": true,
+      "capture_checks_passed": true,
+      "events": {
+        "process_exec": 242,
+        "tcp_send": 113449,
+        "tcp_connect_attempt": 140,
+        "process_exit": 246
+      },
+      "labels": {
+        "unknown": 64319,
+        "normal": 49758
+      }
+    },
+    {
+      "case_id": "r1-s4-action",
+      "run_id": "s4-20261203T101619Z-446860",
+      "status": "completed",
+      "dataset_status": "validated",
+      "archive_sha256_verified": true,
+      "capture_checks_passed": true,
+      "events": {
+        "tcp_send": 139736,
+        "process_exec": 246,
+        "process_exit": 250,
+        "tcp_connect_attempt": 764
+      },
+      "labels": {
+        "unknown": 104661,
+        "normal": 35063,
+        "attack": 1272
+      }
+    }
+  ],
+  "cohort_pair_review_not_yet_run": true,
+  "detector_scores_not_computed": true
+}

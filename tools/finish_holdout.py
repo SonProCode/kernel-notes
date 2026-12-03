@@ -94,7 +94,11 @@ def commit_results(message):
         if p!=checksum and p.is_file() and any(name==q or name.startswith(q.rstrip('/')+'/') for q in owned):entries[p.relative_to(LAB).as_posix()]=sha(p)
     checksum.write_text(''.join(d+'  '+n+'\n' for n,d in sorted(entries.items())),encoding='utf-8')
     subprocess.run(['git','add','--',*owned],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
-    r=subprocess.run(['git','-c','core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol','diff','--cached','--check'],cwd=ROOT,capture_output=True,text=True)
+    # Raw experiment metadata intentionally preserves terminal padding/blank
+    # lines (kubectl top and Locust). Never rewrite evidence to satisfy style.
+    style_paths=[p for p in owned if p.endswith(('.py','.html')) or p in ['.gitignore','.gitattributes']]
+    style_paths += ['Testbed_Online_Boutique/detection/holdout-20261203/README.md','Testbed_Online_Boutique/detection/holdout-20261203/RESULTS.md']
+    r=subprocess.run(['git','-c','core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol','diff','--cached','--check','--',*style_paths],cwd=ROOT,capture_output=True,text=True)
     if r.returncode:raise ValueError('Whitespace check failed: '+r.stdout[:500])
     subprocess.run(['git','commit','-q','-m',message],cwd=ROOT,check=True)
     subprocess.run(['git','push','origin','main'],cwd=ROOT,check=True)

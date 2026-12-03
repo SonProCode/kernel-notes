@@ -1,11 +1,11 @@
 # Kiểm chứng v2.1 bằng dữ liệu mới
 
-Bản cập nhật lúc **2026-12-03T10:20:16.849926+00:00** theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.
+Bản cập nhật lúc **2026-12-03T10:32:13.351852+00:00** theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.
 
 **Đang thực hiện đợt kiểm chứng mới. Chưa có kết quả hiệu quả detector cuối cùng.**
 
-Đã thu và đóng gói **1/24 case**. Case được coordinator ghi gần nhất: `r1-s4-action`.
-Heartbeat từ VM (UTC): `2026-12-03T10:22:07.204312+00:00`. Trạng thái batch: `running`.
+Đã thu và đóng gói **2/24 case**. Case được coordinator ghi gần nhất: `r1-s2-action`.
+Heartbeat từ VM (UTC): `2026-12-03T10:34:08.605130+00:00`. Trạng thái batch: `running`.
 
 ## Mục đích của đợt này
 
