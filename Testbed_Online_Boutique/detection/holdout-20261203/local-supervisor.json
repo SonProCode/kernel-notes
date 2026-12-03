@@ -1,0 +1,11 @@
+{
+  "started_at_windows_utc": "2026-12-03T17:36:21.039604+07:00",
+  "observer_pid": 14624,
+  "observer_log": "D:\\DoAnThacSi\\holdout-transfer-20261203-background.log",
+  "scope": "one finite batch, no restarts of VM experiment, password passed to observer stdin in memory only",
+  "observer_hidden_window": true,
+  "finalizer_pid": 14868,
+  "finalizer_stdout": "D:/DoAnThacSi/holdout-finalizer-20261203-background.log",
+  "finalizer_stderr": "D:/DoAnThacSi/holdout-finalizer-20261203-background.err",
+  "finalizer_hidden_window": true
+}
