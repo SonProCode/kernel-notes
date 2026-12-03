@@ -1,0 +1,39 @@
+{
+  "assessed_at_windows_utc": "2026-12-03T18:11:48.692673+00:00",
+  "assessment": "GD5 checkpoint accepted; proceed to GD6 pilot preparation",
+  "assessor": "assistant technical assessment against the supplied proposal; not advisor sign-off",
+  "proposal_sha256": "dda71f3477262df9120d234105ba4d1ee555475a18fe453f0e8e1baa299643f9",
+  "proposal_gd5_deliverable": "Module phát hiện + kết quả ban đầu",
+  "proposal_gd6_deliverable": "Chặn/cô lập tự động trong một số kịch bản",
+  "baseline_files_verified_unchanged": 196,
+  "new_cases": 24,
+  "attack_runs_hit": 15,
+  "attack_runs_total": 15,
+  "r5_window_metrics": {
+    "f1": 0.7604084838963079,
+    "fn": 305,
+    "fp": 0,
+    "fpr": 0.0,
+    "precision": 1.0,
+    "recall": 0.6134347275031685,
+    "tn": 92582,
+    "total": 107638,
+    "tp": 484,
+    "unknown": 14267,
+    "unknown_alerts": 488
+  },
+  "evidence_sha256": {
+    "data-audit.json": "3aa41ce630e007df2d8bd51f9ef0d1ff13a404814de108219b94e6c08f253cb6",
+    "result-audit.json": "2526aa124b5f889e8e498294a3632f128f6048f8f5360b9e7eff8654942260ef",
+    "summary.json": "b19453ff664ba3670c976531de024d2c9e3f7ede474ea71fcadc928ebcc24f60"
+  },
+  "gd6_state": "read-only preflight passed and L4 candidate server dry-run passed; no enforcement/automatic mitigation acceptance yet",
+  "first_pilot": "S2 caller outside payment authorization; verify legitimate checkout, denied attempts, actual enforcement timing and rollback",
+  "preserved_limits": [
+    "fresh temporal cohort uses known scenarios on the same cluster",
+    "15/15 attack-run hits does not mean 100% event recall",
+    "current detector evidence is offline; live adapter/action/latency remain GD6 work",
+    "unknown labels remain excluded from normal/attack denominators",
+    "L4 label-based policy does not establish cryptographic caller identity or RPC method authorization"
+  ]
+}

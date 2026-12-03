@@ -1,0 +1,11 @@
+{
+  "checked_at_windows_utc": "2026-12-03T18:11:10.859120+00:00",
+  "passed": true,
+  "server_dry_run_return_code": 0,
+  "stdout": "networkpolicy.networking.k8s.io/gd6-payment-ingress created (server dry run)\n",
+  "stderr": "",
+  "candidate_sha256": "e20d39b3c79bf15521d3b336beb02fc9d464431c366e116f91d2dda6c222b0df",
+  "persisted_networkpolicies_count_after": 0,
+  "candidate_applied": false,
+  "enforcement_verified": false
+}

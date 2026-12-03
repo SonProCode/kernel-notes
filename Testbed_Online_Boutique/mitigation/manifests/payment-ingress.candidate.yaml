@@ -1,0 +1,28 @@
+# Candidate for the first L4 pilot; not applied by preflight.
+# Other NetworkPolicies can add allows; inventory and datapath tests are required.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gd6-payment-ingress
+  namespace: boutique
+  labels:
+    app.kubernetes.io/managed-by: kernel-notes-gd6
+  annotations:
+    lab.kernel-notes.io/stage: candidate-not-validated
+spec:
+  podSelector:
+    matchLabels:
+      app: paymentservice
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: boutique
+          podSelector:
+            matchLabels:
+              app: checkoutservice
+      ports:
+        - protocol: TCP
+          port: 50051
