@@ -1,10 +1,26 @@
 {
-  "status": "packaged",
+  "status": "published",
   "tag": "gd5-holdout-v1-20261203",
   "name": "gd5-holdout-20261203-evidence.zip",
   "sha256": "d59024577ff22a12dff2a1f755fa3ba23817da7028e96806bebf321d7d86a962",
   "size": 816480011,
   "members_verified": 1220,
   "all_24_raw_archives_included": true,
-  "canonical_labels_parquet_included": true
+  "canonical_labels_parquet_included": true,
+  "release_url": "https://github.com/SonProCode/kernel-notes/releases/tag/gd5-holdout-v1-20261203",
+  "source_commit": "992f2689a03805b98b12652d022019d24be17bf8",
+  "assets": [
+    {
+      "name": "gd5-holdout-20261203-evidence.zip",
+      "size": 816480011,
+      "digest": "sha256:d59024577ff22a12dff2a1f755fa3ba23817da7028e96806bebf321d7d86a962",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd5-holdout-v1-20261203/gd5-holdout-20261203-evidence.zip"
+    },
+    {
+      "name": "gd5-holdout-20261203-evidence.zip.sha256",
+      "size": 101,
+      "digest": "sha256:508c6ccdf188961da6839f1f12cb8311fc11120ac66bfd09ef9900162baaffbd",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd5-holdout-v1-20261203/gd5-holdout-20261203-evidence.zip.sha256"
+    }
+  ]
 }

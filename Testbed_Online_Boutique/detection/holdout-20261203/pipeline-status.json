@@ -1,5 +1,5 @@
 {
-  "stage": "packaging",
-  "status": "running",
-  "at_windows_utc": "2026-12-03T16:21:13.542231+00:00"
+  "stage": "published",
+  "status": "complete",
+  "completed_at_windows_utc": "2026-12-03T16:33:25.344446+00:00"
 }

@@ -1,6 +1,6 @@
 # Kiểm chứng v2.1 bằng dữ liệu mới
 
-Bản cập nhật lúc **2026-12-03T16:21:24.498129+00:00** theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.
+Bản cập nhật lúc **2026-12-03T16:33:24.440572+00:00** theo đồng hồ Windows quan sát. Đây là ảnh chụp trạng thái, không phải dashboard trực tiếp.
 
 **Đã hoàn tất thu mới, chuẩn bị dữ liệu và hậu kiểm kết quả detector.**
 
@@ -52,4 +52,6 @@ Cả ba VM báo NTP đã đồng bộ. Khi preflight, đồng hồ VM đi trư�
 
 Dự kiến 5–6 giờ thu và hậu kiểm, có thể lâu hơn do xác minh/đóng gói. Chỉ kết luận hoàn tất khi trạng thái và các gate thật sự đạt, không dựa vào thời gian đã chờ. Nếu một lượt lỗi, giữ dữ liệu và dừng; không tự chạy bù để làm đẹp kết quả.
 
-Raw archive và canonical/Parquet sẽ được phát hành bằng GitHub Release sau khi hoàn tất. Chúng được tách khỏi cây website để giữ dung lượng GitHub Pages; hiện chưa có gói kết quả cuối được xác nhận.
+## Tải toàn bộ bằng chứng
+
+[GitHub Release chứa raw archive và dataset chuẩn hóa](https://github.com/SonProCode/kernel-notes/releases/tag/gd5-holdout-v1-20261203). Gói có SHA-256 `d59024577ff22a12dff2a1f755fa3ba23817da7028e96806bebf321d7d86a962`. [Manifest phát hành](release.json) ghi kích thước và checksum do GitHub xác nhận.
