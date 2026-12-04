@@ -3,7 +3,7 @@
 No namespace-wide injection. On failure restore our exact Deployment templates.
 Istio CRDs/control plane remain installed for inspection, never broad-purged.
 """
-import argparse,copy,fcntl,hashlib,json,os,subprocess,time
+import argparse,copy,fcntl,hashlib,json,os,signal,subprocess,time
 from gd6_common import HERE,NS,OWNER,need,k,get,save
 
 
@@ -23,12 +23,15 @@ def restore(snapshot):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--istioctl');ap.add_argument('--rollback',type=__import__('pathlib').Path);a=ap.parse_args()
     need(os.geteuid()==0,'sudo required');os.umask(0o077)
+    def interrupted(*args):raise KeyboardInterrupt('Stop requested')
+    signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
     locks=[open('/run/lock/'+n,'w') for n in ['boutique-controls-batch.lock','boutique-s0-tetragon.lock']]
     for lock in locks:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     need(get('-n',NS,'get','deploy','loadgenerator')['spec']['replicas']==0,'Stop other load experiments first')
     if a.rollback:
         snap=json.loads(a.rollback.read_text());restore(snap);print('Restored pre-mesh Deployment templates. Remove only owned mesh policies separately.');return
     need(a.istioctl,'Provide the SHA-verified 1.32.1 istioctl binary')
+    need(hashlib.sha256(__import__('pathlib').Path(a.istioctl).read_bytes()).hexdigest()=='174aa1945b0a1ce8512c0cba81205e26602991522a5290b06b531ca801f63f8f','Unexpected istioctl binary SHA256')
     need(not get('-n',NS,'get','pods','-l','experiment-run')['items'],'Other experiment Pod exists')
     need(not get('-n',NS,'get','netpol')['items'],'Unexpected NetworkPolicy baseline')
     need('authorizationpolicies.security.istio.io' not in k('api-resources','-o','name'),'Existing mesh requires a separate upgrade plan')

@@ -40,7 +40,7 @@ Giữ loadgenerator ở 0, không chạy song song script GĐ4/GĐ5/GĐ6. Script
 ## Tái hiện pilot NetworkPolicy
 
 ```bash
-sudo python3 mitigation/run_s2.py --protocol mitigation/s2-pilot-protocol-v2.json
+sudo python3 mitigation/launch_pilot.py np
 ```
 
 Đây là lệnh **thực thi**: tạo Pod thử, bật Locust 10 users, warm-up 120 giây, thử policy tĩnh, rồi chạy chín ca và dọn tài nguyên của lượt. Không cần port-forward để sinh tải. Giữ terminal hoặc chạy qua `systemd-run` như ví dụ dưới để tránh mất phiên SSH làm gián đoạn:
@@ -49,12 +49,12 @@ sudo python3 mitigation/run_s2.py --protocol mitigation/s2-pilot-protocol-v2.jso
 sudo systemd-run --unit="gd6-np-$(date -u +%Y%m%dT%H%M%SZ)" \
   --property=WorkingDirectory="$PWD" --property=RuntimeMaxSec=45min \
   --property=TimeoutStopSec=180 --property=KillMode=mixed \
-  /usr/bin/python3 mitigation/run_s2.py --protocol mitigation/s2-pilot-protocol-v2.json
+  /usr/bin/python3 mitigation/launch_pilot.py np
 ```
 
 Script in đường dẫn `runs/gd6-s2-...`. Xem `status.json`: `setup` đang chuẩn bị, `running` đang đo, `completed` mới là chạy đủ. Phải đồng thời có `cleanup_errors: []` và đủ chín `cases`. `failed` không được đổi tay thành completed. Lần v1 lỗi vẫn giữ trong [PILOT-V1-FAILURE.md](PILOT-V1-FAILURE.md).
 
-Muốn có hậu kiểm độc lập đầy đủ, **trước khi chạy** mở một terminal ghi API watch và lưu context Service/EndpointSlice. Mẫu:
+`launch_pilot.py` bọc runner, tự chụp context Service/EndpointSlice, ghi API watch trong thư mục run và chụp trạng thái cuối. Nó chỉ làm nhân chứng, không truyền dữ liệu chấm kết quả cho detector. Nếu gọi trực tiếp `run_s2.py` thay vì wrapper, **trước khi intervention** cần tự mở một terminal ghi API watch và lưu context. Mẫu:
 
 ```bash
 sudo k3s kubectl -n boutique get networkpolicies \
@@ -102,9 +102,19 @@ NetworkPolicy chỉ dựa trên IP/cổng/label. Nó không xác thực ServiceA
 
 `setup_mesh.py` cài Istio 1.32.1 minimal bằng binary đã kiểm SHA, chỉ inject checkout/payment, giữ snapshot template trước thay đổi. Không bật injection cho toàn namespace. `PeerAuthentication STRICT` ở payment từ chối plaintext. `AuthorizationPolicy ALLOW` chỉ cho `boutique/checkoutservice` gọi POST `/hipstershop.PaymentService/Charge` trên cổng 50051. Caller thử đã có mTLS nhưng mang SA `default`: trước ALLOW phải gọi được, sau ALLOW phải nhận `PERMISSION_DENIED`. Probe hợp lệ dùng SA checkout nhưng **label khác checkout** để không gia nhập nhầm Service của ứng dụng.
 
+Nếu dựng lại trên máy mới, tải bản Linux amd64 từ release chính thức, kiểm SHA rồi giải nén binary. Không đưa file tải về vào Git:
+
+```bash
+mkdir -p mitigation/bin
+curl -fL https://github.com/istio/istio/releases/download/1.32.1/istio-1.32.1-linux-amd64.tar.gz -o /tmp/istio-1.32.1.tar.gz
+echo '8bacf029d2aa34503d0af3ed90e4fb1d2721d461840aa4557c0e858a0e3abb50  /tmp/istio-1.32.1.tar.gz' | sha256sum -c -
+tar -xOf /tmp/istio-1.32.1.tar.gz istio-1.32.1/bin/istioctl > mitigation/bin/istioctl-1.32.1
+chmod 755 mitigation/bin/istioctl-1.32.1
+```
+
 ```bash
 sudo python3 mitigation/setup_mesh.py --istioctl mitigation/bin/istioctl-1.32.1
-sudo python3 mitigation/run_mesh.py --protocol mitigation/mesh-pilot-protocol.json
+sudo python3 mitigation/launch_pilot.py mesh
 ```
 
 Chỉ chạy sau khi bộ NP hoàn tất và đã thu bằng chứng. Bộ NP yêu cầu môi trường không mesh; muốn tái hiện NP sau mesh phải rollback policy/template trước và xác nhận trạng thái sạch. Không trộn kết quả hai môi trường.

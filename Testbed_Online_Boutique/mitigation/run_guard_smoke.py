@@ -1,5 +1,5 @@
 """Supplementary real-API tests after the main pilot, never during a cohort."""
-import fcntl,json,os,subprocess,time,uuid
+import fcntl,json,os,signal,subprocess,time,uuid
 from pathlib import Path
 from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save,quarantine,delete_policy
 from run_s2 import pod_create,probe,finish,state
@@ -8,6 +8,8 @@ from live_s2 import LiveS2
 
 if __name__=='__main__':
     need(os.geteuid()==0,'sudo required')
+    def interrupted(*args):raise KeyboardInterrupt('Stop requested')
+    signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
     lock=open('/run/lock/boutique-controls-batch.lock','w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     need(get('-n',NS,'get','deploy','loadgenerator')['spec']['replicas']==0,'Another experiment is active')
     need(not get('-n',NS,'get','netpol')['items'],'Expected clean policy baseline')

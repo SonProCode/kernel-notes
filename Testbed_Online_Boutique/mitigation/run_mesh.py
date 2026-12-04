@@ -3,7 +3,7 @@
 Policy application is scheduled here, NOT claimed to be detector-triggered.
 The separately tested NP controller supplies the automatic-response branch.
 """
-import argparse,fcntl,hashlib,json,os,subprocess,time,uuid
+import argparse,fcntl,hashlib,json,os,signal,subprocess,time,uuid
 from pathlib import Path
 from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save
 from run_s2 import IMAGE,probe,finish,state,health
@@ -34,6 +34,8 @@ def create_probe(run,out,allowed=False,shopping=False,mesh=True):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--protocol',type=Path,required=True);a=ap.parse_args()
     need(os.geteuid()==0,'sudo required');os.umask(0o077)
+    def interrupted(*args):raise KeyboardInterrupt('Stop requested')
+    signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
     locks=[open('/run/lock/'+n,'w') for n in ['boutique-controls-batch.lock','boutique-s0-tetragon.lock']]
     for lock in locks:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     need(get('-n',NS,'get','deploy','loadgenerator')['spec']['replicas']==0,'Other load experiment active')

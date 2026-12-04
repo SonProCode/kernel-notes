@@ -1,0 +1,61 @@
+"""Independent read-only mesh audit: receipts, actual policies, peer SAN and RBAC logs."""
+import argparse,hashlib,json,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'detection'))
+from semantic_release_gate import timestamp
+
+def need(v,m):
+    if not v:raise ValueError(m)
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def rows(p):return [json.loads(s) for s in p.read_text(encoding='utf-8').splitlines() if s.strip()]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def audit(run):
+    status=read(run/'status.json');plan=read(run/'protocol.json')
+    need(status['status']=='completed' and not status['cleanup_errors'] and len(status['cases'])==3,'Mesh run not complete')
+    need(read(run/'application-before.json')==read(run/'application-after.json'),'Business Pod state changed')
+    for name,digest in plan['sha256'].items():need(sha(run/'source'/name)==digest,'Source snapshot differs: '+name)
+    need(read(run/'peer-authentication.json')['spec']=={'selector':{'matchLabels':{'app':'paymentservice'}},'mtls':{'mode':'STRICT'}},'Wrong TLS selector/mode')
+    need(len(rows(run/'plaintext-rejected.ndjson'))==3 and all(r['code']!='OK' for r in rows(run/'plaintext-rejected.ndjson')),'Plaintext negative control failed')
+    src=read(run/'source-pod.json');approved=read(run/'approved-probe.json')
+    need(src['spec']['serviceAccountName']=='default' and approved['spec']['serviceAccountName']=='checkoutservice','Caller identities unexpected')
+    need(approved['metadata']['labels']['app']!='checkoutservice','Approved probe would join actual checkout Service')
+    result=[]
+    for rec in status['cases']:
+        d=run/('r'+str(rec['round']));source=rows(d/'source-persistent.ndjson');good=rows(d/'approved-persistent.ndjson');orders=rows(d/'shopping.ndjson')
+        need(len(source)==len(good)==30 and len(orders)==5,'Receipt count differs')
+        need(all(r['persistent'] for r in source+good),'Client did not retain gRPC channel')
+        need(all(r['code']=='OK' and r['transaction_id'] for r in good+rows(d/'before.ndjson')+rows(d/'recovered.ndjson')),'Authorized/control/rollback RPC failed')
+        need(all(r['order_confirmed'] and r['status']==200 for r in orders),'Real checkout failed')
+        ack=rec['policy_ack_ns'];later=[r for r in source if r['started_ns']>ack+3*10**9]
+        need(len(later)>=10 and all(r['code']=='PERMISSION_DENIED' for r in later),'Sustained per-RPC authorization denial missing')
+        need(any(r['code']=='OK' and r['time_ns']<ack for r in source),'Existing channel was not exercised before policy')
+        pol=read(d/'authorization-policy.json');observed=read(d/'policy-observed.json')
+        need(pol['metadata']['uid']==observed['metadata']['uid'] and pol['spec']==observed['spec'],'Actual API policy differs')
+        need(pol['metadata']['annotations']['lab.kernel-notes.io/owner']==status['run_id'],'Policy ownership differs')
+        need(pol['spec']=={'selector':{'matchLabels':{'app':'paymentservice'}},'action':'ALLOW','rules':[{'from':[{'source':{'serviceAccounts':['boutique/checkoutservice']}}],'to':[{'operation':{'ports':['50051'],'methods':['POST'],'paths':['/hipstershop.PaymentService/Charge']}}]}]},'Wrong API/caller scope')
+        logs=[]
+        for line in (d/'payment-proxy.log').read_text(encoding='utf-8').splitlines():
+            try:r=json.loads(line)
+            except json.JSONDecodeError:continue
+            if not isinstance(r,dict) or 'start' not in r:continue
+            if rec['start_ns']-10**9<=timestamp(r['start'])<=source[-1]['time_ns']+2*10**9 and r.get('path')=='/hipstershop.PaymentService/Charge':logs.append(r)
+        bad=[r for r in logs if r.get('peer')=='spiffe://cluster.local/ns/boutique/sa/default' and r.get('tls','').startswith('TLS')]
+        accepted={r['connection'] for r in bad if r['http']=='200'}
+        denied={r['connection'] for r in bad if r['http']=='403' and 'rbac_access_denied' in r['details']}
+        need(bool(accepted & denied),'No server evidence of mTLS source accepted then RBAC-denied on SAME upstream HTTP/2 connection')
+        need(any(r.get('peer')=='spiffe://cluster.local/ns/boutique/sa/checkoutservice' and r.get('http')=='200' and r.get('tls','').startswith('TLS') for r in logs),'Authorized mTLS peer not witnessed')
+        need(not read(d/'adapter-stats.json')['error'],'Native collector failed')
+        result.append({'round':rec['round'],'source_ok':sum(r['code']=='OK' for r in source),'source_permission_denied':sum(r['code']=='PERMISSION_DENIED' for r in source),
+                       'approved_rpc_success':len(good),'real_checkout_success':len(orders),'rollback_success':len(rows(d/'recovered.ndjson')),
+                       'server_rbac_denials_in_interval':sum(r['http']=='403' and 'rbac_access_denied' in r['details'] for r in bad),
+                       'same_server_connection_success_then_denied':sorted(accepted & denied)})
+    final=read(run/'observer-final-context.json')
+    need(final['loadgenerator']['spec']['replicas']==0 and not any(p['metadata'].get('labels',{}).get('experiment-run') for p in final['pods']['items']),'Load/probe cleanup incomplete')
+    need(all(r['order_confirmed'] for r in rows(run/'deployed/shopping.ndjson')) and all(r['code']=='PERMISSION_DENIED' for r in rows(run/'deployed/source-denied.ndjson')),'Deployed guard not verified')
+    return {'passed':True,'run_id':status['run_id'],'scope':'Three scheduled mTLS/L7 authorization canaries; not detector-triggered AuthorizationPolicy or a formal performance benchmark','rounds':result,'plaintext_rejected':3,'business_preserved':True,'deployed_guard_checked':True,'auditor_sha256':sha(Path(__file__))}
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('run',type=Path);p.add_argument('--report',type=Path,required=True);a=p.parse_args();result=audit(a.run);a.report.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result))
