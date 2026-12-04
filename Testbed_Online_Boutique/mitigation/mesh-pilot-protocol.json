@@ -1,0 +1,25 @@
+{
+  "protocol_id": "gd6-s2-mtls-authz-pilot-v1-20261204",
+  "rounds": 3,
+  "scope": "Scheduled L7 canaries, not detector-triggered; automatic response tested in separate NP pilot",
+  "persistent_calls_per_round": 30,
+  "rpc_deadline_seconds": 3,
+  "interval_seconds": 2,
+  "settle_seconds": 3,
+  "strict_positive_controls": true,
+  "keep_protected_payment_after_success": true,
+  "istio": "1.32.1",
+  "distribution_sha256": "8bacf029d2aa34503d0af3ed90e4fb1d2721d461840aa4557c0e858a0e3abb50",
+  "istioctl_sha256": "174aa1945b0a1ce8512c0cba81205e26602991522a5290b06b531ca801f63f8f",
+  "sha256": {
+    "setup_mesh.py": "0aa226db559b841e4a93d831c86c7b51c91d8411e03d01f98080e8433aab5d83",
+    "mesh_policy.py": "c06170a9ddaf6f4c67ed90baab647c07e46801ee6f999d3ecb7a14e3ac8458b4",
+    "rollback_mesh.py": "c6b55a184ab9daf29f9e16c891cab53f1e861de132d9607fbdc3f7d5bd936226",
+    "run_mesh.py": "35140b45c47b15c06dac23bf6d2f1287035cc9b4325ceb193709f0db8efffb66",
+    "gd6_common.py": "10e021c4c1642230b7d15bc22be7374b441625c61aed459a7be75b1892501957",
+    "live_s2.py": "e845cd60e136c4dd4ea372a6eccde1ff576531820aed66a9299a68ca77ceeff7",
+    "probe_client.py": "53a292794c58c9ee8e419bd0d0374054c963d4a7417b548c1a21c19801c0d834",
+    "run_s2.py": "727761f1ee26034727b05c5ebe8a2915343b22a73672c139518578442bc36e81",
+    "manifests/istio-minimal.yaml": "239afdbbf9b3893d40556e9d0a5307fa4ae8f1997c3a3df3130add746a524106"
+  }
+}

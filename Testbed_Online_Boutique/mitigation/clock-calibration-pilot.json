@@ -1,0 +1,104 @@
+{
+  "method": "SSH timestamp bracket; best of three RTT intervals per host, common Windows reference; approximate bounds, no clocks changed",
+  "nodes": [
+    {
+      "host": "192.168.141.142",
+      "samples": [
+        {
+          "begin_pc_ns": 1796363036101592000,
+          "remote_ns": 1796363183276205394,
+          "end_pc_ns": 1796363036774471000,
+          "offset_low_ns": 146501734394,
+          "offset_high_ns": 147174613394
+        },
+        {
+          "begin_pc_ns": 1796363036774471000,
+          "remote_ns": 1796363183350375059,
+          "end_pc_ns": 1796363036847823000,
+          "offset_low_ns": 146502552059,
+          "offset_high_ns": 146575904059
+        },
+        {
+          "begin_pc_ns": 1796363036847823000,
+          "remote_ns": 1796363183425660191,
+          "end_pc_ns": 1796363036923404300,
+          "offset_low_ns": 146502255891,
+          "offset_high_ns": 146577837191
+        }
+      ],
+      "best": {
+        "begin_pc_ns": 1796363036774471000,
+        "remote_ns": 1796363183350375059,
+        "end_pc_ns": 1796363036847823000,
+        "offset_low_ns": 146502552059,
+        "offset_high_ns": 146575904059
+      }
+    },
+    {
+      "host": "192.168.141.143",
+      "samples": [
+        {
+          "begin_pc_ns": 1796363036463537800,
+          "remote_ns": 1796363185323540532,
+          "end_pc_ns": 1796363038823160300,
+          "offset_low_ns": 146500380232,
+          "offset_high_ns": 148860002732
+        },
+        {
+          "begin_pc_ns": 1796363038823160300,
+          "remote_ns": 1796363185394706452,
+          "end_pc_ns": 1796363038894127900,
+          "offset_low_ns": 146500578552,
+          "offset_high_ns": 146571546152
+        },
+        {
+          "begin_pc_ns": 1796363038894127900,
+          "remote_ns": 1796363185468718355,
+          "end_pc_ns": 1796363038969860300,
+          "offset_low_ns": 146498858055,
+          "offset_high_ns": 146574590455
+        }
+      ],
+      "best": {
+        "begin_pc_ns": 1796363038823160300,
+        "remote_ns": 1796363185394706452,
+        "end_pc_ns": 1796363038894127900,
+        "offset_low_ns": 146500578552,
+        "offset_high_ns": 146571546152
+      }
+    },
+    {
+      "host": "192.168.141.144",
+      "samples": [
+        {
+          "begin_pc_ns": 1796363036354324200,
+          "remote_ns": 1796363184346229882,
+          "end_pc_ns": 1796363037847030300,
+          "offset_low_ns": 146499199582,
+          "offset_high_ns": 147991905682
+        },
+        {
+          "begin_pc_ns": 1796363037847030300,
+          "remote_ns": 1796363184424694528,
+          "end_pc_ns": 1796363037924971400,
+          "offset_low_ns": 146499723128,
+          "offset_high_ns": 146577664228
+        },
+        {
+          "begin_pc_ns": 1796363037924971400,
+          "remote_ns": 1796363184504506716,
+          "end_pc_ns": 1796363038005225900,
+          "offset_low_ns": 146499280816,
+          "offset_high_ns": 146579535316
+        }
+      ],
+      "best": {
+        "begin_pc_ns": 1796363037847030300,
+        "remote_ns": 1796363184424694528,
+        "end_pc_ns": 1796363037924971400,
+        "offset_low_ns": 146499723128,
+        "offset_high_ns": 146577664228
+      }
+    }
+  ]
+}

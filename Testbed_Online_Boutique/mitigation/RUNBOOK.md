@@ -1,0 +1,114 @@
+# Hướng dẫn GĐ6 cho người mới
+
+## Hiểu đường đi trước khi chạy
+
+GĐ5 tạo bộ phát hiện. GĐ6 thêm hành động sau phát hiện. Ví dụ: một Pod thử nghiệm dùng ServiceAccount `default` gọi payment; ma trận quyền chỉ cho `checkoutservice` gọi payment. Tetragon ghi hoạt động TCP, adapter đối chiếu UID của Pod với Kubernetes để lấy ServiceAccount thật, rule đã khóa phát cảnh báo, actuator mới tạo policy cô lập nguồn.
+
+Một sự kiện `tcp_connect` chỉ là lần thử kết nối. Nó không chứng minh thanh toán thành công. Vì vậy mỗi lượt có thêm biên nhận gRPC chứa mã lỗi/transaction UUID, thử mua hàng thật qua frontend, và log policy thực tế từ API. Biên nhận dùng chấm kết quả sau đo; không đi vào bộ phát hiện.
+
+Ba chế độ của pilot NetworkPolicy:
+
+| Chế độ | Đọc Tetragon | Chạy rule | Tạo policy |
+| --- | --- | --- | --- |
+| `observe` | Có | Không | Không |
+| `watch` | Có | Có | Không |
+| `auto` | Có | Có | Có, tối đa một nguồn đã opt-in |
+
+`observe` vẫn có collector và parser, nên đây không phải baseline "không cài telemetry". Mỗi vòng chạy đủ ba chế độ, thứ tự thay đổi; nguồn được tạo mới. Cùng image, 30 RPC/nguồn, 30 RPC hợp lệ, 18 hành trình mua hàng và ba RPC hồi phục. Ba vòng chỉ là pilot tái lập, chưa đủ cho kết luận thống kê hiệu năng cuối luận văn.
+
+## Những thứ cần có trên lab-cp
+
+Thư mục làm việc là `~/Testbed_Online_Boutique`, chứa `mitigation/`, `experiments/`, `telemetry/`. Chạy lệnh ở máy control plane, không chạy Python điều khiển cluster trực tiếp trên Windows. Trên Windows, SSH vào trước:
+
+```powershell
+ssh sonth32@192.168.141.142
+```
+
+Sau đó trên VM:
+
+```bash
+cd ~/Testbed_Online_Boutique
+sudo python3 mitigation/00-preflight.py
+python3 -m pip install --no-deps --target mitigation/vendor pyarrow==24.0.0
+sudo python3 mitigation/test_guards.py
+```
+
+PyArrow được core offline import khi nạp module; adapter S2 không tính cửa sổ Parquet trong đường phản ứng. Cài vào `mitigation/vendor`, không thay package Python hệ thống. Nếu thư mục đã có đúng phiên bản thì bỏ qua bước cài; đừng ghi đè tùy tiện môi trường đã đo. Các wheel/proto S2 offline trong `experiments/s2/` phải còn nguyên. Không dùng `pip install -U` trong lúc đo.
+
+Giữ loadgenerator ở 0, không chạy song song script GĐ4/GĐ5/GĐ6. Script giữ khóa hệ điều hành, nhưng người dùng vẫn có thể can thiệp bằng kubectl; vì vậy không tự scale/apply/delete trong lúc đo.
+
+## Tái hiện pilot NetworkPolicy
+
+```bash
+sudo python3 mitigation/run_s2.py --protocol mitigation/s2-pilot-protocol-v2.json
+```
+
+Đây là lệnh **thực thi**: tạo Pod thử, bật Locust 10 users, warm-up 120 giây, thử policy tĩnh, rồi chạy chín ca và dọn tài nguyên của lượt. Không cần port-forward để sinh tải. Giữ terminal hoặc chạy qua `systemd-run` như ví dụ dưới để tránh mất phiên SSH làm gián đoạn:
+
+```bash
+sudo systemd-run --unit="gd6-np-$(date -u +%Y%m%dT%H%M%SZ)" \
+  --property=WorkingDirectory="$PWD" --property=RuntimeMaxSec=45min \
+  --property=TimeoutStopSec=180 --property=KillMode=mixed \
+  /usr/bin/python3 mitigation/run_s2.py --protocol mitigation/s2-pilot-protocol-v2.json
+```
+
+Script in đường dẫn `runs/gd6-s2-...`. Xem `status.json`: `setup` đang chuẩn bị, `running` đang đo, `completed` mới là chạy đủ. Phải đồng thời có `cleanup_errors: []` và đủ chín `cases`. `failed` không được đổi tay thành completed. Lần v1 lỗi vẫn giữ trong [PILOT-V1-FAILURE.md](PILOT-V1-FAILURE.md).
+
+Muốn có hậu kiểm độc lập đầy đủ, **trước khi chạy** mở một terminal ghi API watch và lưu context Service/EndpointSlice. Mẫu:
+
+```bash
+sudo k3s kubectl -n boutique get networkpolicies \
+  --watch --output-watch-events -o json > policy-watch.jsonstream
+```
+
+Lưu stream vào thư mục run sau khi đường dẫn được tạo, không ghi đè file đã có. `observer-service-context.json` chứa `observed_ns`, `payment` (Service) và `slices` (EndpointSlice list) chụp trước intervention. [collect_gd6.py](../../tools/collect_gd6.py) chờ trạng thái kết thúc, dừng witness do người dùng chỉ định, chụp trạng thái cuối, kiểm nguồn theo protocol, đóng gói, tải và kiểm SHA-256. Mật khẩu nhận từ prompt hoặc biến môi trường; không ghi vào Git.
+
+Trên máy quản trị có Paramiko, dùng đúng tên run/unit của mình:
+
+```powershell
+python tools/collect_gd6.py --run TEN_RUN --witness TEN_UNIT_WATCH --destination Testbed_Online_Boutique/derived/TEN_THU_MUC_MOI
+python Testbed_Online_Boutique/mitigation/audit_s2.py DUONG_DAN_RUN_DA_GIAI_NEN --report BAO_CAO_MOI.json
+```
+
+Auditor đọc dữ liệu gốc, đối chiếu hash của từng event cảnh báo, chấm lại rule bằng implementation tham chiếu độc lập, kiểm policy thực đã thêm/xóa và hiệu ứng client. Thiếu witness/context không đủ điều kiện nhận chứng chỉ từ auditor. Không chỉ nhìn `passed` do runner tự ghi.
+
+## Cơ chế cô lập và các chốt bảo vệ
+
+NetworkPolicy có `Ingress` và `Egress` rỗng chọn **một label ngẫu nhiên riêng của nguồn**. Hiệu quả là cắt lưu lượng được policy này cô lập theo trạng thái NetworkPolicy của lab. Kubernetes cộng quyền giữa các policy; pilot yêu cầu ban đầu không có policy khác. Không đem kết quả này áp cho cluster đã có allow-all.
+
+Adapter chỉ tự tác động Pod độc lập trong `boutique`, có annotation `lab.kernel-notes.io/allow-quarantine=true`, UID vẫn còn đúng, selector chỉ trúng một Pod, không hostNetwork và không thuộc controller. Các danh tính checkout/frontend/payment được bảo vệ. Đây là phạm vi opt-in của lab; không phải controller sản xuất đã bảo vệ mọi workload.
+
+Mỗi policy có owner/run ID, UID và lease 120 giây. Một timer systemd riêng xóa đúng UID khi hết hạn, ngay cả khi tiến trình collector/controller chết. Xóa sử dụng `DeleteOptions.preconditions.uid`: nếu tên policy được tái sử dụng với UID khác, API từ chối. Kết thúc bình thường rollback ngay rồi kiểm ba RPC hồi phục. Không xóa Pod ứng dụng.
+
+Chạy kiểm thử bổ sung sau pilot, trước khi cài mesh:
+
+```bash
+sudo python3 mitigation/run_guard_smoke.py
+```
+
+Nó thử opt-out có cảnh báo nhưng không chặn, Pod cùng tên đổi UID, API từ chối xóa sai UID, và timer tự hết hạn trên policy không chọn Pod thật. Không chạy đồng thời với lượt đo chính.
+
+Để dùng adapter riêng, mặc định chỉ quan sát:
+
+```bash
+sudo python3 mitigation/controller.py --mode watch --seconds 60
+```
+
+Đọc `--help` trước khi dùng `auto`. Không bật lâu dài không giám sát; mỗi lần chỉ tối đa một nguồn. Tất cả rule process ancestry và R5 vẫn chạy offline; controller live ở đây chỉ nối rule **S2 về danh tính caller tới payment**.
+
+## Mesh và quyền API là một thí nghiệm khác
+
+NetworkPolicy chỉ dựa trên IP/cổng/label. Nó không xác thực ServiceAccount bằng chứng chỉ, không hiểu `Charge`, và trong lab này channel HTTP/2 đã mở có thể tiếp tục gọi. Vì vậy nhánh Istio kiểm riêng mTLS (xác thực hai chiều) và AuthorizationPolicy (quyền mỗi request).
+
+`setup_mesh.py` cài Istio 1.32.1 minimal bằng binary đã kiểm SHA, chỉ inject checkout/payment, giữ snapshot template trước thay đổi. Không bật injection cho toàn namespace. `PeerAuthentication STRICT` ở payment từ chối plaintext. `AuthorizationPolicy ALLOW` chỉ cho `boutique/checkoutservice` gọi POST `/hipstershop.PaymentService/Charge` trên cổng 50051. Caller thử đã có mTLS nhưng mang SA `default`: trước ALLOW phải gọi được, sau ALLOW phải nhận `PERMISSION_DENIED`. Probe hợp lệ dùng SA checkout nhưng **label khác checkout** để không gia nhập nhầm Service của ứng dụng.
+
+```bash
+sudo python3 mitigation/setup_mesh.py --istioctl mitigation/bin/istioctl-1.32.1
+sudo python3 mitigation/run_mesh.py --protocol mitigation/mesh-pilot-protocol.json
+```
+
+Chỉ chạy sau khi bộ NP hoàn tất và đã thu bằng chứng. Bộ NP yêu cầu môi trường không mesh; muốn tái hiện NP sau mesh phải rollback policy/template trước và xác nhận trạng thái sạch. Không trộn kết quả hai môi trường.
+
+Mesh pilot áp policy theo lịch để kiểm thực thi API; **không gọi đó là policy do detector tự sinh**. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh đo trên channel giữ nguyên, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua `rollback_mesh.py`, rồi STRICT theo UID/owner và template qua `setup_mesh.py --rollback runs/.../snapshot.json` sau khi đã gỡ các guard liên quan.
+
+Các nguồn chính thức: [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [Istio AuthorizationPolicy](https://istio.io/latest/docs/reference/config/security/authorization-policy/), [Istio PeerAuthentication](https://istio.io/latest/docs/reference/config/security/peer_authentication/), [bản Istio được hỗ trợ](https://istio.io/latest/docs/releases/supported-releases/).

@@ -1,0 +1,37 @@
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+  tag: 1.32.1
+  components:
+    pilot:
+      k8s:
+        nodeSelector:
+          lab.slot: w2
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: "1"
+            memory: 768Mi
+        hpaSpec:
+          minReplicas: 1
+          maxReplicas: 1
+  values:
+    global:
+      proxy:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 192Mi
+  meshConfig:
+    trustDomain: cluster.local
+    accessLogFile: /dev/stdout
+    accessLogFormat: |
+      {"start":"%START_TIME%","method":"%REQ(:METHOD)%","path":"%REQ(:PATH)%","http":"%RESPONSE_CODE%","grpc":"%GRPC_STATUS%","details":"%RESPONSE_CODE_DETAILS%","peer":"%DOWNSTREAM_PEER_URI_SAN%","tls":"%DOWNSTREAM_TLS_VERSION%","connection":"%CONNECTION_ID%"}
+    defaultConfig:
+      holdApplicationUntilProxyStarts: true
