@@ -16,12 +16,12 @@ def charge(ip,calls,persistent):
             if channel is None:channel=grpc.insecure_channel(ip+':50051',options=[('grpc.enable_retries',0)])
             request=demo_pb2.ChargeRequest(amount=demo_pb2.Money(currency_code='USD',units=1,nanos=(i+1)*1000000),credit_card=demo_pb2.CreditCardInfo(**fixture['credit_card']))
             begin=time.time_ns();tick=time.monotonic();code='OK';error=None;transaction=None
-            try:transaction=str(uuid.UUID(demo_pb2_grpc.PaymentServiceStub(channel).Charge(request,timeout=1).transaction_id))
+            try:transaction=str(uuid.UUID(demo_pb2_grpc.PaymentServiceStub(channel).Charge(request,timeout=3).transaction_id))
             except grpc.RpcError as e:code=e.code().name;error=e.details()
             emit(kind='charge',index=i,started_ns=begin,code=code,error=error,transaction_id=transaction,
                  duration_ms=(time.monotonic()-tick)*1000,persistent=persistent,payload_sha256=hashlib.sha256(request.SerializeToString(deterministic=True)).hexdigest())
             if not persistent:channel.close();channel=None
-            time.sleep(max(0,1.2-(time.monotonic()-tick)))
+            time.sleep(max(0,2-(time.monotonic()-tick)))
     finally:
         if channel:channel.close()
 
