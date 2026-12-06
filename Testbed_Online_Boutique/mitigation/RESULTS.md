@@ -40,6 +40,14 @@ Smoke guard lần đầu (`gd6-guards-1796365176456176235`) dừng vì assertion
 
 Smoke guard thứ hai (`gd6-guards-1796564991257616460`) qua opt-out và kiểm UID nhưng chạm deadline 25 giây khi đợi timer lease 5 giây. `systemctl show` xác nhận `AccuracyUSec=1min`: timer mặc định có thể gom lịch. Cuối lượt đã dọn policy; journal timer được giữ. Bản hiện hành đặt `AccuracySec=1s`, `RandomizedDelaySec=0` cho cả NP và mesh lease. Kết quả NP v2 không được sửa thành v3: v2 kiểm rollback chủ động; expiry chính xác của bản mới được thử riêng bằng chính hàm quarantine. Hệ điều hành vẫn không cam kết real-time cứng.
 
+## Kiểm bảo vệ và expiry của bản hiện hành
+
+Run `gd6-guards-1796565167340918731` đã đạt. Có 25 cảnh báo native của nguồn opt-out, năm RPC vẫn thành công và không có lệnh cô lập từ những cảnh báo này. Khi tái tạo Pod cùng tên, UID mới khác UID cũ; thử cô lập theo snapshot cũ bị từ chối. API từ chối xóa policy với UID sai. Sau đó **chính hàm quarantine** tạo policy cho Pod thử rảnh với lease 5 giây; reaper độc lập xóa đúng UID sau **6,405 giây** tính từ ACK. Auditor kiểm biên nhận, hash raw, UID lease/reaper và thời gian. Kết quả từ chối stale UID/wrong-delete dựa vào thực thi runner; chưa có toàn bộ Kubernetes audit log để tái dựng độc lập hai phản hồi đó.
+
+CLI controller cũng đã chạy riêng ở watch-only trong 30 giây và kết thúc sạch (`gd6-live-c16a2b3a164649eba97b7d63c5dcc474`). Đây là thử vòng đời CLI; không dùng nó để tính detection recall.
+
+[Báo cáo guard](results-guards.json) · [Auditor guard](audit_guards.py).
+
 ## Phạm vi nghiệm thu
 
 Phản ứng tự động live chỉ nối rule S2 về ServiceAccount caller với cô lập một Pod độc lập đã opt-in. Toàn bộ rule ancestry và R5 vẫn offline. Không tự cô lập frontend vì cửa sổ tải cao, không gọi mọi cảnh báo là nguồn tấn công, không tuyên bố chặn đủ S1–S5. Điều kiện GĐ6 trong đề cương là chặn/cô lập tự động **trong một số kịch bản**; benchmark toàn diện thuộc GĐ7.

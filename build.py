@@ -40,7 +40,7 @@ ARTICLES = [
     ("29-detector-v2-identity", "Detector v2 · Danh tính và ngữ cảnh", "Bổ sung ServiceAccount cho S2, phân tầng shell quản trị và giữ đầy đủ bằng chứng hồi quy.", "GĐ5 · v2", "network"),
     ("30-detector-v21-hau-kiem", "Detector v2.1 · Hậu kiểm và sửa lỗi", "Tái hiện lỗi v2, khôi phục rule và kiểm lại metadata, thời gian cùng toàn bộ incident.", "GĐ5 · Hậu kiểm", "scope"),
     ("31-kiem-chung-du-lieu-moi", "Kiểm chứng bằng dữ liệu mới", "Thu mới 24 case S0–S5 và đối chứng, giữ nguyên baseline v2.1 rồi kiểm từng quyết định.", "GĐ5 · Kiểm chứng", "chart"),
-    ("32-gd6-chan-va-co-lap", "GĐ6 · Từ cảnh báo đến chặn và cô lập", "Chốt GĐ5, chuẩn bị pilot S2 và đặt điều kiện để chặn nguồn trái quyền mà checkout vẫn hoạt động.", "GĐ6 · Mitigation", "shield"),
+    ("32-gd6-chan-va-co-lap", "GĐ6 · Từ cảnh báo đến chặn và cô lập", "Pilot S2 thực tế: Tetragon → rule → cô lập nguồn, mTLS/phân quyền API, rollback và cách tự tái hiện.", "GĐ6 · Mitigation", "shield"),
 ]
 WEEKS = [
     (0, 3, "Nền tảng bảo mật", "Hiểu hệ thống, danh tính và đường đi của một cuộc tấn công."),
@@ -122,6 +122,9 @@ def read(slug):
         return (CONTENT/f"{slug}.md").read_text(encoding="utf-8-sig")
     source = LAB_SOURCES[slug]
     text = (ROOT/source).read_text(encoding="utf-8-sig")
+    if slug == "32-gd6-chan-va-co-lap":
+        for name in ["RESULTS.md", "RUNBOOK.md"]:
+            text += "\n\n" + (ROOT/"Testbed_Online_Boutique/mitigation"/name).read_text(encoding="utf-8-sig")
     if slug == "28-gd5-luat-phat-hien":
         text += "\n\n" + (ROOT/"Testbed_Online_Boutique/detection/RESULTS.md").read_text(encoding="utf-8").replace("# Kết quả", "## Kết quả", 1)
     if slug == "26-gd5-chuan-bi-du-lieu":

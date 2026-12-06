@@ -33,7 +33,9 @@ for _ in range(15):
  if not get('-n','boutique','get','pods','-l','app=loadgenerator')['items']:break
  time.sleep(2)
 final={'observed_ns':time.time_ns(),'networkpolicies':get('-n','boutique','get','networkpolicies'),'pods':get('-n','boutique','get','pods'),'loadgenerator':get('-n','boutique','get','deployment','loadgenerator'),'nodes':get('get','nodes'),'agents':get('-n','telemetry','get','pods','-l','app.kubernetes.io/name=tetragon'),'payment_service':get('-n','boutique','get','service','paymentservice')}
-(p/'observer-final-context.json').write_text(json.dumps(final,indent=2)+'\\n')
+final_path=p/('export-final-context.json' if (p/'observer-final-context.json').exists() else 'observer-final-context.json')
+if final_path.exists():raise ValueError('Refuse overwrite an existing final snapshot')
+final_path.write_text(json.dumps(final,indent=2)+'\\n')
 plan=json.loads((p/'protocol.json').read_text());source=p/'source';source.mkdir(exist_ok=True)
 for name,digest in plan['sha256'].items():
  target=source/name

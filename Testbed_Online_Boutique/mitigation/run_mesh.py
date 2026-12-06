@@ -76,7 +76,13 @@ def main():
             pod=get('-n',NS,'get','pods','-l','app=paymentservice')['items'];pod=next(p for p in pod if not p['metadata'].get('deletionTimestamp'))
             (d/'payment-proxy.log').write_text(k('-n',NS,'logs',pod['metadata']['name'],'-c','istio-proxy','--since=3m'))
             save(d/'payment-pod.json',pod);save(d/'policy-observed.json',get('-n',NS,'get','authorizationpolicy',lease['name']))
-            remove_lease();time.sleep(3);recovered=finish(probe(badname,'charge',payment,3,d/'recovered.ndjson',True));need(all(r['code']=='OK' for r in recovered),'Authorization rollback did not restore RPC')
+            remove_lease();removed_ns=time.time_ns();deadline=time.monotonic()+30;transition=[];streak=0
+            while streak<3:
+                need(time.monotonic()<deadline,'Authorization rollback did not converge within 30 seconds')
+                trial=finish(probe(badname,'charge',payment,1,d/('recovery-transition-'+str(len(transition))+'.ndjson'),True))[0]
+                transition.append(trial);streak=streak+1 if trial['code']=='OK' else 0
+            save(d/'recovery-convergence.json',{'delete_ack_ns':removed_ns,'stable_ns':time.time_ns(),'receipts':transition,'required_consecutive_successes':3,'deadline_seconds':30})
+            recovered=finish(probe(badname,'charge',payment,3,d/'recovered.ndjson',True));need(all(r['code']=='OK' for r in recovered),'Authorization rollback did not remain stable')
             record={'round':round_no,'passed':True,'source_success':sum(r['code']=='OK' for r in source),'source_permission_denied':sum(r['code']=='PERMISSION_DENIED' for r in source),'approved_success':len(approved),'real_checkout_success':len(orders),'rollback_success':len(recovered),'start_ns':start_ns,'policy_ack_ns':ack}
             save(d/'acceptance.json',record);status['cases'].append(record);status['status']='running';save(out/'status.json',status);(d/'top-nodes.txt').write_text(k('top','nodes'));print('Passed mesh round '+str(round_no),flush=True)
         # Leave a clearly owned, durable payment guard after the pilot.

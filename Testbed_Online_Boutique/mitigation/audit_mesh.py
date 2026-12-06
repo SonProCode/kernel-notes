@@ -43,14 +43,17 @@ def audit(run):
             if not isinstance(r,dict) or 'start' not in r:continue
             if rec['start_ns']-10**9<=timestamp(r['start'])<=source[-1]['time_ns']+2*10**9 and r.get('path')=='/hipstershop.PaymentService/Charge':logs.append(r)
         bad=[r for r in logs if r.get('peer')=='spiffe://cluster.local/ns/boutique/sa/default' and r.get('tls','').startswith('TLS')]
-        accepted={r['connection'] for r in bad if r['http']=='200'}
-        denied={r['connection'] for r in bad if r['http']=='403' and 'rbac_access_denied' in r['details']}
+        accepted={r['connection'] for r in bad if r['http']=='200' and r['grpc']=='OK' and r['details']=='via_upstream'}
+        denied={r['connection'] for r in bad if r['grpc'] in ['PermissionDenied','7'] and 'rbac_access_denied' in r['details']}
         need(bool(accepted & denied),'No server evidence of mTLS source accepted then RBAC-denied on SAME upstream HTTP/2 connection')
         need(any(r.get('peer')=='spiffe://cluster.local/ns/boutique/sa/checkoutservice' and r.get('http')=='200' and r.get('tls','').startswith('TLS') for r in logs),'Authorized mTLS peer not witnessed')
         need(not read(d/'adapter-stats.json')['error'],'Native collector failed')
+        converge=read(d/'recovery-convergence.json');need(converge['stable_ns']-converge['delete_ack_ns']<=35*10**9,'Recovery exceeded bounded convergence measurement')
+        need(len(converge['receipts'])>=3 and all(r['code']=='OK' for r in converge['receipts'][-3:]),'Recovery did not reach three consecutive successful probes')
         result.append({'round':rec['round'],'source_ok':sum(r['code']=='OK' for r in source),'source_permission_denied':sum(r['code']=='PERMISSION_DENIED' for r in source),
                        'approved_rpc_success':len(good),'real_checkout_success':len(orders),'rollback_success':len(rows(d/'recovered.ndjson')),
-                       'server_rbac_denials_in_interval':sum(r['http']=='403' and 'rbac_access_denied' in r['details'] for r in bad),
+                       'server_rbac_denials_in_interval':sum(r['grpc'] in ['PermissionDenied','7'] and 'rbac_access_denied' in r['details'] for r in bad),
+                       'recovery_convergence_ms':(converge['stable_ns']-converge['delete_ack_ns'])/1e6,'recovery_transition_codes':[r['code'] for r in converge['receipts']],
                        'same_server_connection_success_then_denied':sorted(accepted & denied)})
     final=read(run/'observer-final-context.json')
     need(final['loadgenerator']['spec']['replicas']==0 and not any(p['metadata'].get('labels',{}).get('experiment-run') for p in final['pods']['items']),'Load/probe cleanup incomplete')

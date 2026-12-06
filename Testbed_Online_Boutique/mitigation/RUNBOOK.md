@@ -48,7 +48,7 @@ sudo python3 mitigation/launch_pilot.py np
 ```bash
 sudo systemd-run --unit="gd6-np-$(date -u +%Y%m%dT%H%M%SZ)" \
   --property=WorkingDirectory="$PWD" --property=RuntimeMaxSec=45min \
-  --property=TimeoutStopSec=180 --property=KillMode=mixed \
+  --property=TimeoutStopSec=180 --property=KillMode=control-group \
   /usr/bin/python3 mitigation/launch_pilot.py np
 ```
 
@@ -122,5 +122,15 @@ sudo python3 mitigation/launch_pilot.py mesh
 Chỉ chạy sau khi bộ NP hoàn tất và đã thu bằng chứng. Bộ NP yêu cầu môi trường không mesh; muốn tái hiện NP sau mesh phải rollback policy/template trước và xác nhận trạng thái sạch. Không trộn kết quả hai môi trường.
 
 Mesh pilot áp policy theo lịch để kiểm thực thi API; **không gọi đó là policy do detector tự sinh**. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh đo trên channel giữ nguyên, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua `rollback_mesh.py`, rồi STRICT theo UID/owner và template qua `setup_mesh.py --rollback runs/.../snapshot.json` sau khi đã gỡ các guard liên quan.
+
+Để rollback cả cấu hình bảo vệ đã giữ sau pilot, dùng script chỉ xóa đúng policy/UID/owner và phục hồi đúng hai template snapshot; nó từ chối nếu có thay đổi ngoài lượt triển khai:
+
+```bash
+sudo python3 mitigation/rollback_deployed.py \
+  --run runs/TEN_RUN_MESH_THANH_CONG \
+  --setup-snapshot runs/TEN_SETUP_THANH_CONG/snapshot.json
+```
+
+Istiod/CRD vẫn được giữ. Lệnh rollback làm mất cấu hình bảo vệ payment vừa triển khai, chỉ dùng khi muốn quay lại lab không sidecar. Sau đó kiểm lại Pod và checkout trước khi đo mới. Bộ số liệu đã công bố vẫn dùng snapshot môi trường lúc đo.
 
 Các nguồn chính thức: [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [Istio AuthorizationPolicy](https://istio.io/latest/docs/reference/config/security/authorization-policy/), [Istio PeerAuthentication](https://istio.io/latest/docs/reference/config/security/peer_authentication/), [bản Istio được hỗ trợ](https://istio.io/latest/docs/releases/supported-releases/).

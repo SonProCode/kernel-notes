@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import publish_gd5 as github
 
-ROOT=Path(__file__).resolve().parents[1];LAB=ROOT/'Testbed_Online_Boutique';M=LAB/'mitigation';TAG='gd6-s2-pilot-v1-20261204'
+ROOT=Path(__file__).resolve().parents[1];LAB=ROOT/'Testbed_Online_Boutique';M=LAB/'mitigation';TAG='gd6-s2-pilot-v1-20261206'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 
