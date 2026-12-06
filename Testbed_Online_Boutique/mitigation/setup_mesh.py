@@ -21,7 +21,7 @@ def restore(snapshot):
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--istioctl');ap.add_argument('--rollback',type=__import__('pathlib').Path);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--istioctl');ap.add_argument('--rollback',type=__import__('pathlib').Path);ap.add_argument('--resume',type=__import__('pathlib').Path);a=ap.parse_args()
     need(os.geteuid()==0,'sudo required');os.umask(0o077)
     def interrupted(*args):raise KeyboardInterrupt('Stop requested')
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
@@ -34,7 +34,14 @@ def main():
     need(hashlib.sha256(__import__('pathlib').Path(a.istioctl).read_bytes()).hexdigest()=='174aa1945b0a1ce8512c0cba81205e26602991522a5290b06b531ca801f63f8f','Unexpected istioctl binary SHA256')
     need(not get('-n',NS,'get','pods','-l','experiment-run')['items'],'Other experiment Pod exists')
     need(not get('-n',NS,'get','netpol')['items'],'Unexpected NetworkPolicy baseline')
-    need('authorizationpolicies.security.istio.io' not in k('api-resources','-o','name'),'Existing mesh requires a separate upgrade plan')
+    existing='authorizationpolicies.security.istio.io' in k('api-resources','-o','name')
+    if existing:
+        need(a.resume,'Existing mesh requires the failed setup snapshot to resume')
+        previous=json.loads(a.resume.read_text());need(previous['status']=='failed' and previous['istio_version']=='1.32.1','Resume only this failed pinned setup')
+        for name,entry in previous['deployments'].items():
+            dep=get('-n',NS,'get','deploy',name);need(dep['metadata']['uid']==entry['uid'] and dep['spec']['template']==entry['original_template'],'Failed setup rollback is incomplete or template changed')
+        pilot=get('-n','istio-system','get','deploy','istiod');need(all(c['image'].endswith(':1.32.1') for c in pilot['spec']['template']['spec']['containers']),'Unexpected existing mesh version')
+        need(not get('-n',NS,'get','authorizationpolicies')['items'] and not get('-n',NS,'get','peerauthentications')['items'],'Unknown mesh policies exist')
     out=HERE.parent/'runs'/('gd6-mesh-setup-'+str(time.time_ns()));out.mkdir(mode=0o700)
     snapshot={'run_id':out.name,'deployments':{},'started_ns':time.time_ns(),'status':'setup','istio_version':'1.32.1','istioctl_sha256':hashlib.sha256(__import__('pathlib').Path(a.istioctl).read_bytes()).hexdigest()}
     for name in ['paymentservice','checkoutservice']:
@@ -54,7 +61,7 @@ def main():
             entry['installed_template']=get('-n',NS,'get','deploy',name)['spec']['template'];save(out/'snapshot.json',snapshot)
             k('-n',NS,'rollout','status','deployment/'+name,'--timeout=240s',timeout=250)
             pods=get('-n',NS,'get','pods','-l','app='+name)['items']
-            need(any(any(c['name']=='istio-proxy' and c['ready'] for c in p['status'].get('containerStatuses',[])) for p in pods),'Sidecar not ready: '+name)
+            need(any(any(c['name']=='istio-proxy' and c['ready'] for c in p['status'].get('containerStatuses',[])+p['status'].get('initContainerStatuses',[])) for p in pods if not p['metadata'].get('deletionTimestamp')),'Sidecar not ready: '+name)
         snapshot.update(status='completed',finished_ns=time.time_ns());save(out/'snapshot.json',snapshot)
         save(out/'nodes.json',get('get','nodes'));save(out/'pods.json',get('-n',NS,'get','pods'))
         (out/'top-nodes.txt').write_text(k('top','nodes'));print('Mesh setup completed: '+str(out),flush=True)

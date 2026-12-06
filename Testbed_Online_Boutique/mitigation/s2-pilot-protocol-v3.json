@@ -63,7 +63,7 @@
     "live_s2.py": "e845cd60e136c4dd4ea372a6eccde1ff576531820aed66a9299a68ca77ceeff7",
     "probe_client.py": "53a292794c58c9ee8e419bd0d0374054c963d4a7417b548c1a21c19801c0d834",
     "rollback.py": "13a96bac305fdaeba9c9d0681698ff0ba086b03853ec96fafae48931735be443",
-    "run_s2.py": "92f4d12883036c1326feac0849b747d5043751db25fadacec4b194df878ca9c1",
+    "run_s2.py": "6504efd1d909bf09b9abe853cdb064508d3d3fc713aeaa1fae2e1acd6618a7d1",
     "test_guards.py": "564af1d540ae7e456e7b06ab5a128dd5e9bea9849c91fa1f170ff9b15c0f8f4a",
     "frozen-core/detect.py": "ffa6da0df60d2f9760a5ec80bd2c75435843227a933cedbbc800e42125d3a036",
     "frozen-core/harden_v21.py": "3413001929c82dfdd5ec855d4dd7369718e1f1b259c1f1ec5d470402a950a4c6",
@@ -79,5 +79,6 @@
   "existing_connections": "separate static-policy experiment reports actual persistent-channel outcomes; no guaranteed revocation claim",
   "parent_protocol": "gd6-s2-np-pilot-v2-20261204",
   "acquisition_policy": "All nine cases new; retain failed v1 without carrying its successful case or overwriting evidence",
-  "change_reason": "Timer precision only: AccuracySec=1s and RandomizedDelaySec=0; independently verify actual quarantine expiry. Nine-condition transport results remain v2, not relabeled v3."
+  "change_reason": "Timer precision only: AccuracySec=1s and RandomizedDelaySec=0; independently verify actual quarantine expiry. Nine-condition transport results remain v2, not relabeled v3.",
+  "native_sidecar_health": "Account for restartPolicy=Always sidecars in initContainerStatuses; regular completed init containers excluded"
 }

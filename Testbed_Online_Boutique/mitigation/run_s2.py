@@ -42,9 +42,14 @@ def finish(job):
 
 def state():
     pods=get('-n',NS,'get','pods')['items']
-    return {p['metadata']['uid']:{'name':p['metadata']['name'],'restarts':sum(c.get('restartCount',0) for c in p.get('status',{}).get('containerStatuses',[])),
-            'ready':bool(p.get('status',{}).get('containerStatuses')) and all(c['ready'] for c in p['status']['containerStatuses'])}
-            for p in pods if not p['metadata'].get('labels',{}).get('experiment-run') and p['metadata'].get('labels',{}).get('app')!='loadgenerator'}
+    result={}
+    for p in pods:
+        if p['metadata'].get('labels',{}).get('experiment-run') or p['metadata'].get('labels',{}).get('app')=='loadgenerator':continue
+        native={c['name'] for c in p['spec'].get('initContainers',[]) if c.get('restartPolicy')=='Always'}
+        statuses=p.get('status',{}).get('containerStatuses',[])+[c for c in p.get('status',{}).get('initContainerStatuses',[]) if c['name'] in native]
+        result[p['metadata']['uid']]={'name':p['metadata']['name'],'restarts':sum(c.get('restartCount',0) for c in statuses),
+           'ready':bool(statuses) and native.issubset({c['name'] for c in statuses}) and all(c['ready'] for c in statuses)}
+    return result
 
 
 def health(baseline):
