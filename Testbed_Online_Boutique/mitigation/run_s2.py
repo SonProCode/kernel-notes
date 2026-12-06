@@ -2,12 +2,13 @@
 import argparse,copy,fcntl,hashlib,json,os,resource,signal,subprocess,sys,time,uuid
 from datetime import datetime,timezone
 from pathlib import Path
-from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save,delete_policy
+from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save,delete_policy,wait_lab_cleanup
 sys.path.insert(0,str(HERE.parent/'experiments'))
 from s2_support import prepare_s2
 from live_s2 import LiveS2
 
 IMAGE='docker.io/library/python@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0'
+PROBE_JOBS=[]
 
 
 def pod_create(name,run,node,allowed=False,shopping=False):
@@ -27,7 +28,19 @@ def probe(pod,kind,ip,count,out,persistent=False):
     out.parent.mkdir(parents=True,exist_ok=True);f=open(out,'w');e=open(out.with_suffix('.stderr'),'w')
     args=['k3s','kubectl','-n',NS,'exec',pod,'-c','actor','--','python3','/tmp/gd6-client.py',kind,'--ip',ip,'--calls',str(count)]
     if persistent:args.append('--persistent')
-    p=subprocess.Popen(args,stdout=f,stderr=e,text=True);return p,f,e
+    try:p=subprocess.Popen(args,stdout=f,stderr=e,text=True)
+    except BaseException:f.close();e.close();raise
+    result=(p,f,e);PROBE_JOBS.append(result);return result
+
+
+def stop_probe_jobs():
+    for p,f,e in PROBE_JOBS:
+        if p.poll() is None:
+            p.terminate()
+            try:p.wait(timeout=10)
+            except subprocess.TimeoutExpired:p.kill();p.wait(timeout=10)
+        if not f.closed:f.close()
+        if not e.closed:e.close()
 
 
 def finish(job):
@@ -46,13 +59,15 @@ def state():
     for p in pods:
         if p['metadata'].get('labels',{}).get('experiment-run') or p['metadata'].get('labels',{}).get('app')=='loadgenerator':continue
         native={c['name'] for c in p['spec'].get('initContainers',[]) if c.get('restartPolicy')=='Always'}
+        expected=native|{c['name'] for c in p['spec']['containers']}
         statuses=p.get('status',{}).get('containerStatuses',[])+[c for c in p.get('status',{}).get('initContainerStatuses',[]) if c['name'] in native]
         result[p['metadata']['uid']]={'name':p['metadata']['name'],'restarts':sum(c.get('restartCount',0) for c in statuses),
-           'ready':bool(statuses) and native.issubset({c['name'] for c in statuses}) and all(c['ready'] for c in statuses)}
+           'ready':not p['metadata'].get('deletionTimestamp') and expected.issubset({c['name'] for c in statuses}) and all(c['ready'] for c in statuses)}
     return result
 
 
 def health(baseline):
+    need(bool(baseline) and all(p['ready'] for p in baseline.values()),'Baseline contains unready/terminating application Pods')
     need(state()==baseline,'Application UID/readiness/restart changed')
     for n in get('get','nodes')['items']:
         conditions={c['type']:c['status'] for c in n['status']['conditions']}
@@ -78,6 +93,9 @@ def main():
     need(get('-n',NS,'get','deploy','loadgenerator')['spec']['replicas']==0,'Another load experiment is active')
     need(not get('-n',NS,'get','pods','-l','experiment-run')['items'],'Other experiment Pod exists')
     need(not get('-n',NS,'get','networkpolicies')['items'],'Pilot requires known empty NetworkPolicy baseline')
+    need(not any(c['name']=='istio-proxy' for p in get('-n',NS,'get','pods')['items'] for c in p['spec'].get('containers',[])+p['spec'].get('initContainers',[])),'NP comparison requires application templates without mesh sidecars')
+    if 'authorizationpolicies.security.istio.io' in k('api-resources','-o','name'):
+        need(not get('-n',NS,'get','authorizationpolicies')['items'] and not get('-n',NS,'get','peerauthentications')['items'],'NP comparison requires no active mesh guard')
     run='gd6-s2-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+str(os.getpid());out=HERE.parent/'runs'/run;out.mkdir(mode=0o700)
     print('Run: '+str(out),flush=True);save(out/'protocol.json',plan)
     status={'run_id':run,'status':'setup','cases':[],'source_scope':'S2 stateless identity rule only; process ancestry/R5 not live','started_ns':time.time_ns()};save(out/'status.json',status)
@@ -91,7 +109,8 @@ def main():
         return name
     def delete_owned_pod(name):
         uid=next(uid for n,uid in owned_pods if n==name);p=get('-n',NS,'get','pod',name);need(p['metadata']['uid']==uid and p['metadata']['annotations'][OWNER]==run,'Pod ownership changed')
-        k('-n',NS,'delete','pod',name,'--wait=true',timeout=60);owned_pods.remove((name,uid))
+        k('delete','--raw',f'/api/v1/namespaces/{NS}/pods/'+name,'-f','-',body={'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':uid}})
+        k('-n',NS,'wait','--for=delete','pod/'+name,'--timeout=90s',timeout=100);owned_pods.remove((name,uid))
     try:
         allowed=add('gd6-ok-'+str(os.getpid()),'w1',True);shop=add('gd6-shop-'+str(os.getpid()),'w1',shopping=True)
         save(out/'approved-probe.json',get('-n',NS,'get','pod',allowed));save(out/'shopping-probe.json',get('-n',NS,'get','pod',shop))
@@ -145,6 +164,8 @@ def main():
         status.update(status='failed',error=type(error).__name__+': '+str(error));raise
     finally:
         cleanup=[]
+        try:stop_probe_jobs()
+        except Exception as e:cleanup.append(str(e))
         if active:
             try:active.close()
             except Exception as e:cleanup.append(str(e))
@@ -158,6 +179,8 @@ def main():
             try:delete_owned_pod(name)
             except Exception as e:cleanup.append(str(e))
         if scaled:k('-n',NS,'scale','deployment/loadgenerator','--replicas=0')
+        try:save(out/'cleanup-witness.json',wait_lab_cleanup())
+        except Exception as e:cleanup.append(str(e))
         try:health(baseline)
         except Exception as e:cleanup.append(str(e))
         status.update(finished_ns=time.time_ns(),cleanup_errors=cleanup);save(out/'application-after.json',state());save(out/'status.json',status)

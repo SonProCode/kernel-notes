@@ -1,0 +1,15 @@
+test_cleanup_deadline_never_reports_success_with_remaining_pod (__main__.RuntimeSafety) ... ok
+test_fresh_healthy_action_gate_accepts (__main__.RuntimeSafety) ... ok
+test_lease_write_failure_removes_created_policy (__main__.RuntimeSafety) ... ok
+test_loss_during_api_create_compensates_by_uid (__main__.RuntimeSafety) ... ok
+test_loss_stop_and_aged_events_disarm (__main__.RuntimeSafety) ... ok
+test_mesh_evidence_write_failure_rolls_back_even_without_ttl (__main__.RuntimeSafety) ... ok
+test_native_sidecar_does_not_hide_missing_application_status (__main__.RuntimeSafety) ... ok
+test_partial_collector_start_closes_without_masking_original_error (__main__.RuntimeSafety) ... ok
+test_precreate_gate_prevents_any_mutation (__main__.RuntimeSafety) ... ok
+test_timer_registration_failure_removes_created_policy (__main__.RuntimeSafety) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.022s
+
+OK

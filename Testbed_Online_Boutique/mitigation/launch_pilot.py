@@ -4,12 +4,12 @@ This wrapper is not detector input. It leaves all failures and raw evidence.
 """
 import argparse,hashlib,json,os,shutil,subprocess,sys,time
 from pathlib import Path
-from gd6_common import HERE,NS,need,k,get,save
+from gd6_common import HERE,NS,need,k,get,save,wait_lab_cleanup
 
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('kind',choices=['np','mesh']);a=ap.parse_args();need(os.geteuid()==0,'sudo required');os.umask(0o077)
-    script,protocol=('run_s2.py','s2-pilot-protocol-v3.json') if a.kind=='np' else ('run_mesh.py','mesh-pilot-protocol-v3.json')
+    script,protocol=('run_s2.py','s2-pilot-protocol-v4.json') if a.kind=='np' else ('run_mesh.py','mesh-pilot-protocol-v4.json')
     context={'observed_ns':time.time_ns(),'payment':get('-n',NS,'get','svc','paymentservice'),'slices':get('-n',NS,'get','endpointslices','-l','kubernetes.io/service-name=paymentservice')}
     p=subprocess.Popen([sys.executable,str(HERE/script),'--protocol',str(HERE/protocol)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1);out=None;witness=None;fh=None;eh=None
     try:
@@ -27,9 +27,7 @@ def main():
         if p.poll() is None:p.terminate();p.wait(timeout=180)
         if witness:witness.terminate();witness.wait(timeout=15);fh.close();eh.close()
         if out:
-            for _ in range(20):
-                if not get('-n',NS,'get','pods','-l','experiment-run')['items'] and not get('-n',NS,'get','pods','-l','app=loadgenerator')['items']:break
-                time.sleep(2)
+            settled=wait_lab_cleanup();save(out/'wrapper-cleanup-witness.json',settled)
             final={'observed_ns':time.time_ns(),'networkpolicies':get('-n',NS,'get','networkpolicies'),'pods':get('-n',NS,'get','pods'),'loadgenerator':get('-n',NS,'get','deploy','loadgenerator'),'nodes':get('get','nodes'),'agents':get('-n','telemetry','get','pods','-l','app.kubernetes.io/name=tetragon'),'payment_service':get('-n',NS,'get','svc','paymentservice')}
             if a.kind=='mesh':final.update(authorizationpolicies=get('-n',NS,'get','authorizationpolicies'),peerauthentications=get('-n',NS,'get','peerauthentications'))
             save(out/'observer-final-context.json',final)

@@ -43,7 +43,21 @@ def shopping(ip,calls):
         emit(kind='shopping_checkout',index=i,started_ns=start,status=status,order_confirmed=ok,error=error,duration_ms=(time.monotonic()-tick)*1000,checkout_http_ms=checkout_ms if ok else None)
         time.sleep(2)
 
+def unlisted_method(ip,calls):
+    if __import__('ipaddress').ip_address(ip) not in __import__('ipaddress').ip_network('10.43.0.0/16'):raise ValueError('Target outside lab')
+    sys.path.insert(0,'/tmp/gd4-s2/deps');import grpc
+    method='/hipstershop.PaymentService/NotAnAllowedMethod'
+    for i in range(calls):
+        begin=time.time_ns();tick=time.monotonic();code='OK';error=None
+        with grpc.insecure_channel(ip+':50051',options=[('grpc.enable_retries',0)]) as channel:
+            try:channel.unary_unary(method,request_serializer=lambda x:x,response_deserializer=lambda x:x)(b'',timeout=3)
+            except grpc.RpcError as e:code=e.code().name;error=e.details()
+        emit(kind='unlisted_method',index=i,started_ns=begin,code=code,error=error,method=method,duration_ms=(time.monotonic()-tick)*1000)
+        time.sleep(max(0,2-(time.monotonic()-tick)))
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('kind',choices=['charge','shopping']);p.add_argument('--ip',required=True);p.add_argument('--calls',type=int,default=30);p.add_argument('--persistent',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('kind',choices=['charge','shopping','unlisted_method']);p.add_argument('--ip',required=True);p.add_argument('--calls',type=int,default=30);p.add_argument('--persistent',action='store_true');a=p.parse_args()
     if not 1<=a.calls<=100:raise ValueError('Bounded calls 1..100 required')
-    charge(a.ip,a.calls,a.persistent) if a.kind=='charge' else shopping(a.ip,a.calls)
+    if a.kind=='charge':charge(a.ip,a.calls,a.persistent)
+    elif a.kind=='shopping':shopping(a.ip,a.calls)
+    else:unlisted_method(a.ip,a.calls)

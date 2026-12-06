@@ -1,0 +1,25 @@
+test_cleanup_deadline_never_reports_success_with_remaining_pod (__main__.RuntimeSafety) ... ok
+test_fresh_healthy_action_gate_accepts (__main__.RuntimeSafety) ... ok
+test_lease_write_failure_removes_created_policy (__main__.RuntimeSafety) ... ok
+test_loss_during_api_create_compensates_by_uid (__main__.RuntimeSafety) ... ok
+test_loss_stop_and_aged_events_disarm (__main__.RuntimeSafety) ... ok
+test_mesh_evidence_write_failure_rolls_back_even_without_ttl (__main__.RuntimeSafety) ... ERROR
+test_native_sidecar_does_not_hide_missing_application_status (__main__.RuntimeSafety) ... ok
+test_partial_collector_start_closes_without_masking_original_error (__main__.RuntimeSafety) ... ok
+test_precreate_gate_prevents_any_mutation (__main__.RuntimeSafety) ... ok
+test_timer_registration_failure_removes_created_policy (__main__.RuntimeSafety) ... ok
+
+======================================================================
+ERROR: test_mesh_evidence_write_failure_rolls_back_even_without_ttl (__main__.RuntimeSafety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/sonth32/Testbed_Online_Boutique/mitigation/test_runtime_safety.py", line 58, in test_mesh_evidence_write_failure_rolls_back_even_without_ttl
+    with self.assertRaisesRegex(OSError,'disk full'):authorization('owner',self.out,ttl=0)
+  File "/home/sonth32/Testbed_Online_Boutique/mitigation/mesh_policy.py", line 18, in authorization
+    lease={'kind':'authorizationpolicy','plural':'authorizationpolicies','name':p['metadata']['name'],'uid':p['metadata']['uid'],'owner':owner,'requested_ns':requested,'ack_ns':ack,'ttl_seconds':ttl}
+KeyError: 'name'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.024s
+
+FAILED (errors=1)

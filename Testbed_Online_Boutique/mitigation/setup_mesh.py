@@ -4,7 +4,7 @@ No namespace-wide injection. On failure restore our exact Deployment templates.
 Istio CRDs/control plane remain installed for inspection, never broad-purged.
 """
 import argparse,copy,fcntl,hashlib,json,os,signal,subprocess,time
-from gd6_common import HERE,NS,OWNER,need,k,get,save
+from gd6_common import HERE,NS,OWNER,need,k,get,save,wait_application_stable
 
 
 def restore(snapshot):
@@ -18,10 +18,11 @@ def restore(snapshot):
             {'op':'test','path':'/spec/template','value':entry['installed_template']},
             {'op':'replace','path':'/spec/template','value':entry['original_template']}]))
         k('-n',NS,'rollout','status','deployment/'+name,'--timeout=180s',timeout=190)
+    wait_application_stable()
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--istioctl');ap.add_argument('--rollback',type=__import__('pathlib').Path);ap.add_argument('--resume',type=__import__('pathlib').Path);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--istioctl');ap.add_argument('--rollback',type=__import__('pathlib').Path);ap.add_argument('--resume',type=__import__('pathlib').Path);ap.add_argument('--reuse-control-plane',type=__import__('pathlib').Path);a=ap.parse_args()
     need(os.geteuid()==0,'sudo required');os.umask(0o077)
     def interrupted(*args):raise KeyboardInterrupt('Stop requested')
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
@@ -36,8 +37,8 @@ def main():
     need(not get('-n',NS,'get','netpol')['items'],'Unexpected NetworkPolicy baseline')
     existing='authorizationpolicies.security.istio.io' in k('api-resources','-o','name')
     if existing:
-        need(a.resume,'Existing mesh requires the failed setup snapshot to resume')
-        previous=json.loads(a.resume.read_text());need(previous['status']=='failed' and previous['istio_version']=='1.32.1','Resume only this failed pinned setup')
+        need(bool(a.resume) != bool(a.reuse_control_plane),'Provide either failed --resume or successful --reuse-control-plane snapshot')
+        previous=json.loads((a.resume or a.reuse_control_plane).read_text());need(previous['status']==('failed' if a.resume else 'completed') and previous['istio_version']=='1.32.1','Snapshot status/version differs from requested recovery mode')
         for name,entry in previous['deployments'].items():
             dep=get('-n',NS,'get','deploy',name);need(dep['metadata']['uid']==entry['uid'] and dep['spec']['template']==entry['original_template'],'Failed setup rollback is incomplete or template changed')
         pilot=get('-n','istio-system','get','deploy','istiod');need(all(c['image'].endswith(':1.32.1') for c in pilot['spec']['template']['spec']['containers']),'Unexpected existing mesh version')
@@ -62,6 +63,7 @@ def main():
             k('-n',NS,'rollout','status','deployment/'+name,'--timeout=240s',timeout=250)
             pods=get('-n',NS,'get','pods','-l','app='+name)['items']
             need(any(any(c['name']=='istio-proxy' and c['ready'] for c in p['status'].get('containerStatuses',[])+p['status'].get('initContainerStatuses',[])) for p in pods if not p['metadata'].get('deletionTimestamp')),'Sidecar not ready: '+name)
+        save(out/'rollout-settled.json',{'pods':wait_application_stable(),'observed_ns':time.time_ns()})
         snapshot.update(status='completed',finished_ns=time.time_ns());save(out/'snapshot.json',snapshot)
         save(out/'nodes.json',get('get','nodes'));save(out/'pods.json',get('-n',NS,'get','pods'))
         (out/'top-nodes.txt').write_text(k('top','nodes'));print('Mesh setup completed: '+str(out),flush=True)

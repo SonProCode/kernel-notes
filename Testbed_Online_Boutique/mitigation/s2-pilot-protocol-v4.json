@@ -1,0 +1,95 @@
+{
+  "protocol_id": "gd6-s2-strict-recheck-v4-20261206",
+  "rounds": 3,
+  "cases": [
+    {
+      "id": "r1-observe",
+      "round": 1,
+      "mode": "observe",
+      "node": "w1"
+    },
+    {
+      "id": "r1-watch",
+      "round": 1,
+      "mode": "watch",
+      "node": "w1"
+    },
+    {
+      "id": "r1-auto",
+      "round": 1,
+      "mode": "auto",
+      "node": "w1"
+    },
+    {
+      "id": "r2-auto",
+      "round": 2,
+      "mode": "auto",
+      "node": "w2"
+    },
+    {
+      "id": "r2-observe",
+      "round": 2,
+      "mode": "observe",
+      "node": "w2"
+    },
+    {
+      "id": "r2-watch",
+      "round": 2,
+      "mode": "watch",
+      "node": "w2"
+    },
+    {
+      "id": "r3-watch",
+      "round": 3,
+      "mode": "watch",
+      "node": "w1"
+    },
+    {
+      "id": "r3-auto",
+      "round": 3,
+      "mode": "auto",
+      "node": "w1"
+    },
+    {
+      "id": "r3-observe",
+      "round": 3,
+      "mode": "observe",
+      "node": "w1"
+    }
+  ],
+  "sha256": {
+    "00-preflight.py": "d5f57967d7a2912581e2f87e52f573c528bdceeb9eec9c8347cedf3fc03bbe5c",
+    "gd6_common.py": "2d62e1c13ae45ae8729d5689b696f7070460793413a7002bf1c288d22a59d5f1",
+    "live_s2.py": "4678ee7b3052661947bc5cf02003bcac6d263f1da4a3a90c1404b94798ef9f86",
+    "probe_client.py": "1503d8709fb300248f121f24c8bd6bfdf9637736a806fbc035d0d68beef0114b",
+    "rollback.py": "13a96bac305fdaeba9c9d0681698ff0ba086b03853ec96fafae48931735be443",
+    "run_s2.py": "d04adb52838412230101b2b1d2f1c6e8217a4d44c9af3c8cd8d4f741b3e08339",
+    "test_guards.py": "564af1d540ae7e456e7b06ab5a128dd5e9bea9849c91fa1f170ff9b15c0f8f4a",
+    "frozen-core/detect.py": "ffa6da0df60d2f9760a5ec80bd2c75435843227a933cedbbc800e42125d3a036",
+    "frozen-core/harden_v21.py": "3413001929c82dfdd5ec855d4dd7369718e1f1b259c1f1ec5d470402a950a4c6",
+    "frozen-core/improve_v2.py": "55b1feeb5ff69f6760dd64488221eea1b7c0055e1d8dcf8d8b4ef03a3de97944",
+    "frozen-core/model.json": "cf2d8bfa94e6880d02fbffaed56ab79271a8025954e9cbe69776236fa6e7e656",
+    "frozen-core/policy-v2.json": "75771f6f99435bf4f37b9bbb00b236d9262ce2da921866bb3a925c1b2eccb551",
+    "run_mesh.py": "bdce17c539d6a69a960c53dbba641cb292a52ba0c653eff73c7290f612fc882a",
+    "mesh_policy.py": "791ad160cae25d64e23bf14ef763dcab307f5c319494cdf2cb5a4fed5ea4dac2",
+    "setup_mesh.py": "99c8f8669ee83ecf40c8b76b60edf8776fd53757beab2a059ed29fe4c4f3bb37",
+    "launch_pilot.py": "5358f91ed2182ec282f5ece8a4e48470341cc989745c6ac776aaff6f30f602f7",
+    "run_guard_smoke.py": "93426cbf3d443c4fc6795a899e89a483188d3ce4318217553f313d036aa4f278",
+    "run_crash_smoke.py": "dc70be487c820e06d2deb46e474ee7cea393888e569d0822ff6a1a16015b261a",
+    "test_runtime_safety.py": "f407fcc2e41810c0cb74b99195f491a9569f54ec04e630f193d098f9d94f3d4a"
+  },
+  "profile": "pilot, 120s global warm-up, 10 original Locust users; 30 fresh-channel RPC attempts per source/approved probe, deadline3s and min interval2s; 18 real shopping journeys",
+  "primary_enforcement": "NetworkPolicy opt-in source isolation on frozen S2 identity rule; no mesh and no L7/mTLS assertion",
+  "model_fit_allowed": false,
+  "policy_ttl_seconds": 120,
+  "max_simultaneous_quarantines": 1,
+  "existing_connections": "separate static-policy experiment reports actual persistent-channel outcomes; no guaranteed revocation claim",
+  "parent_protocol": "gd6-s2-np-pilot-v3-20261206",
+  "acquisition_policy": "All conditions freshly acquired. No previous successful or failed cases carried forward.",
+  "change_reason": "Fresh complete rerun after runtime safety/atomic lease/UID cleanup hardening; mandatory graceful cleanup witness; frozen detector unchanged.",
+  "native_sidecar_health": "Account for restartPolicy=Always sidecars in initContainerStatuses; regular completed init containers excluded",
+  "cleanup_witness_required": true,
+  "background_locust_random_seed_locked": false,
+  "retained_istiod_control_plane": true,
+  "application_mesh_sidecars": false
+}

@@ -1,7 +1,7 @@
 """Supplementary real-API tests after the main pilot, never during a cohort."""
 import fcntl,json,os,signal,subprocess,time,uuid
 from pathlib import Path
-from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save,quarantine,delete_policy
+from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save,quarantine,delete_policy,wait_lab_cleanup
 from run_s2 import pod_create,probe,finish,state
 from s2_support import prepare_s2
 from live_s2 import LiveS2
@@ -48,5 +48,6 @@ if __name__=='__main__':
         if policy and any(p['metadata']['uid']==policy['metadata']['uid'] for p in get('-n',NS,'get','netpol')['items']):delete_policy(policy['metadata']['name'],policy['metadata']['uid'],run)
         if src:
             p=get('-n',NS,'get','pod',src['metadata']['name']);need(p['metadata']['uid']==src['metadata']['uid'],'Guard cleanup UID differs');k('delete','--raw',f'/api/v1/namespaces/{NS}/pods/'+p['metadata']['name'],'-f','-',body={'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':src['metadata']['uid']}})
+        save(out/'cleanup-witness.json',wait_lab_cleanup())
         need(state()==base,'Guard smoke changed application state')
     print('Guard run: '+str(out),flush=True)

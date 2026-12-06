@@ -5,8 +5,8 @@ The separately tested NP controller supplies the automatic-response branch.
 """
 import argparse,fcntl,hashlib,json,os,signal,subprocess,time,uuid
 from pathlib import Path
-from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save
-from run_s2 import IMAGE,probe,finish,state,health
+from gd6_common import HERE,NS,OWNER,SUBJECT,OPTIN,need,k,get,save,wait_lab_cleanup
+from run_s2 import IMAGE,probe,finish,state,health,stop_probe_jobs
 from s2_support import prepare_s2
 from live_s2 import LiveS2
 from mesh_policy import authorization,delete
@@ -65,9 +65,11 @@ def main():
         for round_no in range(1,4):
             health(baseline);d=out/('r'+str(round_no));d.mkdir();adapter=LiveS2(d,run,'watch');adapter.start();time.sleep(2)
             before=finish(probe(badname,'charge',payment,3,d/'before.ndjson',True));need(all(r['code']=='OK' for r in before),'Wrong-SA mTLS caller not allowed in authorization-off control')
+            unlisted=finish(probe(goodname,'unlisted_method',payment,3,d/'unlisted-before.ndjson'));need(all(r['code']=='UNIMPLEMENTED' for r in unlisted),'Unlisted method baseline did not reach the gRPC server')
             start_ns=time.time_ns();jobs=[probe(badname,'charge',payment,30,d/'source-persistent.ndjson',True),probe(goodname,'charge',payment,30,d/'approved-persistent.ndjson',True)]
             time.sleep(6);lease=authorization(run,d,ttl=120);time.sleep(3)
             orders=finish(probe(shopname,'shopping',frontend,5,d/'shopping.ndjson'))
+            unlisted=finish(probe(goodname,'unlisted_method',payment,3,d/'unlisted-denied.ndjson'));need(all(r['code']=='PERMISSION_DENIED' for r in unlisted),'Allowed SA was incorrectly authorized for an unlisted RPC path')
             source,approved=[finish(j) for j in jobs];time.sleep(2);adapter.close();need(not adapter.failed,'Live watcher failed: '+str(adapter.failed));adapter=None
             ack=lease['ack_ns'];later=[r for r in source if r['started_ns']>ack+3*10**9]
             need(any(r['code']=='OK' and r['time_ns']<ack for r in source),'No success before authorization activation on same channel')
@@ -102,6 +104,8 @@ def main():
         status.update(status='failed',error=type(e).__name__+': '+str(e));raise
     finally:
         errors=[]
+        try:stop_probe_jobs()
+        except Exception as e:errors.append(str(e))
         if adapter:
             try:adapter.close()
             except Exception as e:errors.append(str(e))
@@ -114,7 +118,10 @@ def main():
             if pod['metadata'].get('annotations',{}).get(OWNER)==run:
                 try:k('delete','--raw',f'/api/v1/namespaces/{NS}/pods/'+pod['metadata']['name'],'-f','-',body={'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':pod['metadata']['uid']}})
                 except Exception as e:errors.append(str(e))
-        k('-n',NS,'scale','deployment/loadgenerator','--replicas=0');save(out/'application-after.json',state());status.update(cleanup_errors=errors,finished_ns=time.time_ns())
+        k('-n',NS,'scale','deployment/loadgenerator','--replicas=0')
+        try:save(out/'cleanup-witness.json',wait_lab_cleanup());health(baseline)
+        except Exception as e:errors.append(str(e))
+        save(out/'application-after.json',state());status.update(cleanup_errors=errors,finished_ns=time.time_ns())
         if errors:status['status']='failed_cleanup'
         save(out/'status.json',status);print('Final: '+status['status'],flush=True)
 

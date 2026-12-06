@@ -16,7 +16,7 @@ class LiveS2:
     def __init__(self,out,owner,mode):
         need(mode in ['observe','watch','auto'],'Unsupported mode')
         self.out,self.owner,self.mode=out,owner,mode;self.stop=threading.Event();self.q=queue.Queue(maxsize=20000)
-        self.failed=None;self.processes=[];self.readers=[];self.actions=[];self.seen=set();self.last_refresh=0
+        self.failed=None;self.processes=[];self.readers=[];self.actions=[];self.seen=set();self.last_refresh=0;self.thread=None;self.closed=False
         self.policy=core.policy();self.model=json.loads((HERE/'frozen-core/model.json').read_text())
         self.events=open(out/'decisions.ndjson','w',buffering=1);self.handles=[];self.ready=threading.Event()
         self.stats={'raw_lines':0,'s2_eligible_events':0,'violations':0,'stale_or_future_abstained':0,'unknown_identity_abstained':0}
@@ -91,11 +91,16 @@ class LiveS2:
                     self.seen.add(uid)
                     if source['metadata'].get('annotations',{}).get(OPTIN)=='true':
                         need(not self.actions,'This lab responder allows at most one quarantined source at a time')
-                        lease=quarantine(source,self.owner,self.out,ttl=120);self.actions.append(lease);record.update(action='quarantined',lease=lease)
+                        lease=quarantine(source,self.owner,self.out,ttl=120,action_gate=lambda:self.action_gate(ts));self.actions.append(lease);record.update(action='quarantined',lease=lease)
                     else:record['action']='abstain_outside_optin_scope'
                 self.events.write(json.dumps(record)+'\n')
         except BaseException as error:self.failed=type(error).__name__+': '+str(error)
+    def action_gate(self,event_ns):
+        need(not self.failed and not self.stop.is_set(),'Collector unhealthy/stopping; action disarmed')
+        age=time.time_ns()-event_ns
+        need(-2*10**9<=age<=15*10**9,'Event became stale/future before policy mutation; action disarmed')
     def close(self):
+        if self.closed:return
         self.stop.set()
         for p in self.processes:
             p.terminate()
@@ -103,8 +108,11 @@ class LiveS2:
             try:p.wait(timeout=10)
             except subprocess.TimeoutExpired:p.kill();p.wait()
         for t in self.readers:t.join(timeout=5)
-        self.thread.join(timeout=45)
-        need(not self.thread.is_alive(),'Live worker did not stop')
+        if self.thread:
+            self.thread.join(timeout=45)
+            need(not self.thread.is_alive(),'Live worker did not stop')
         self.events.close()
         for f in self.handles:f.close()
+        self.closed=True
+        self.stats['unprocessed_queue_on_close']=self.q.qsize()
         (self.out/'adapter-stats.json').write_text(json.dumps({'stats':self.stats,'error':self.failed},indent=2)+'\n')
