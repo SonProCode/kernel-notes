@@ -88,6 +88,13 @@ def main():
             save(d/'acceptance.json',record);status['cases'].append(record);status['status']='running';save(out/'status.json',status);(d/'top-nodes.txt').write_text(k('top','nodes'));print('Passed mesh round '+str(round_no),flush=True)
         # Leave a clearly owned, durable payment guard after the pilot.
         final=out/'deployed';final.mkdir();lease=authorization(run,final,ttl=0);time.sleep(3)
+        deadline=time.monotonic()+30;activation=[];streak=0
+        while streak<3:
+            need(time.monotonic()<deadline,'Final authorization did not become observably active within 30 seconds')
+            trial=finish(probe(badname,'charge',payment,1,final/('activation-'+str(len(activation))+'.ndjson'),True))[0]
+            activation.append(trial);streak=streak+1 if trial['code']=='PERMISSION_DENIED' else 0
+        need(time.monotonic()<=deadline,'Final authorization activation exceeded 30 seconds')
+        save(final/'activation-convergence.json',{'policy_ack_ns':lease['ack_ns'],'observation_started_ns':activation[0]['started_ns'],'stable_ns':time.time_ns(),'receipts':activation,'required_consecutive_denials':3,'deadline_seconds':30})
         finalorders=finish(probe(shopname,'shopping',frontend,5,final/'shopping.ndjson'));need(all(r['order_confirmed'] for r in finalorders),'Final protected checkout failed')
         need(all(r['code']=='PERMISSION_DENIED' for r in finish(probe(badname,'charge',payment,3,final/'source-denied.ndjson',True))),'Final guard not active')
         health(baseline);success=True;status['status']='completed';status['deployed_authorization']=lease;lease=None

@@ -9,7 +9,7 @@ from gd6_common import HERE,NS,need,k,get,save
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('kind',choices=['np','mesh']);a=ap.parse_args();need(os.geteuid()==0,'sudo required');os.umask(0o077)
-    script,protocol=('run_s2.py','s2-pilot-protocol-v3.json') if a.kind=='np' else ('run_mesh.py','mesh-pilot-protocol-v2.json')
+    script,protocol=('run_s2.py','s2-pilot-protocol-v3.json') if a.kind=='np' else ('run_mesh.py','mesh-pilot-protocol-v3.json')
     context={'observed_ns':time.time_ns(),'payment':get('-n',NS,'get','svc','paymentservice'),'slices':get('-n',NS,'get','endpointslices','-l','kubernetes.io/service-name=paymentservice')}
     p=subprocess.Popen([sys.executable,str(HERE/script),'--protocol',str(HERE/protocol)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1);out=None;witness=None;fh=None;eh=None
     try:
