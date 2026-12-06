@@ -36,7 +36,8 @@ final={'observed_ns':time.time_ns(),'networkpolicies':get('-n','boutique','get',
 (p/'observer-final-context.json').write_text(json.dumps(final,indent=2)+'\\n')
 plan=json.loads((p/'protocol.json').read_text());source=p/'source';source.mkdir(exist_ok=True)
 for name,digest in plan['sha256'].items():
- data=(base/'mitigation'/name).read_bytes()
+ target=source/name
+ data=(target if target.exists() else base/'mitigation'/name).read_bytes()
  if hashlib.sha256(data).hexdigest()!=digest:raise ValueError('Source changed before export: '+name)
  target=source/name;target.parent.mkdir(parents=True,exist_ok=True)
  if target.exists() and target.read_bytes()!=data:raise ValueError('Source snapshot differs')

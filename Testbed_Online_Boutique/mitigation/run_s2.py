@@ -102,7 +102,7 @@ def main():
               'spec':{'podSelector':{'matchLabels':{'app':'paymentservice'}},'policyTypes':['Ingress'],'ingress':[{'from':[{'podSelector':{'matchLabels':{'app':'checkoutservice'}},'namespaceSelector':{'matchLabels':{'kubernetes.io/metadata.name':NS}}}], 'ports':[{'protocol':'TCP','port':50051}]}]}}
         static=json.loads(k('create','-f','-','-o','json',body=body));ack=time.time_ns();save(d/'policy.json',static)
         static_lease=d/'static-lease.json';save(static_lease,{'policy_name':static['metadata']['name'],'policy_uid':static['metadata']['uid'],'owner':run})
-        subprocess.run(['systemd-run','--quiet','--collect','--unit='+static['metadata']['name']+'-rollback','--on-active=90s','/usr/bin/python3',str(HERE/'rollback.py'),str(static_lease)],check=True,capture_output=True,timeout=15)
+        subprocess.run(['systemd-run','--quiet','--collect','--unit='+static['metadata']['name']+'-rollback','--on-active=90s','--timer-property=AccuracySec=1s','--timer-property=RandomizedDelaySec=0','/usr/bin/python3',str(HERE/'rollback.py'),str(static_lease)],check=True,capture_output=True,timeout=15)
         time.sleep(3)
         new=finish(probe(bad,'charge',payment,5,d/'new-blocked.ndjson'));ok=finish(probe(allowed,'charge',payment,3,d/'allowed.ndjson'));orders=finish(probe(shop,'shopping',frontend,3,d/'shopping.ndjson'));old=finish(persistent)
         delete_policy(static['metadata']['name'],static['metadata']['uid'],run);static=None;time.sleep(2)

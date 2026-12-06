@@ -3,7 +3,7 @@
 Uses the independent GD5 reference, never the production predictor. Does not
 claim full live event recall or cryptographic/L7 authorization.
 """
-import argparse,hashlib,json,sys,statistics
+import argparse,hashlib,ipaddress,json,sys,statistics
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;LAB=HERE.parent
 sys.path.insert(0,str(LAB/'detection'))
@@ -27,7 +27,7 @@ def audit(run):
     require([x['id'] for x in state['cases']]==[x['id'] for x in plan['cases']],'Case support differs')
     require(read(run/'application-before.json')==read(run/'application-after.json'),'Application changed')
     require(sha(HERE/'frozen-core/model.json')==sha(LAB/'detection/results/v1/fitted.json'),'Original fitted model changed')
-    for name,h in plan['sha256'].items():require(sha(HERE/name)==h,'Pilot implementation differs from protocol: '+name)
+    for name,h in plan['sha256'].items():require(sha(run/'source'/name)==h,'Archived pilot implementation differs from protocol: '+name)
     policy=read(LAB/'detection/results/v2.1/policy.json');model=read(HERE/'frozen-core/model.json')
     context=read(run/'observer-service-context.json');payment=context['payment'];addresses={(ip,p['port']) for ip in payment['spec']['clusterIPs'] for p in payment['spec']['ports']}
     final=read(run/'observer-final-context.json')
@@ -73,7 +73,9 @@ def audit(run):
             raw=evidence[record['raw_sha256']];native=raw['process_kprobe'];proc=native['process'];sock=next(a['sock_arg'] for a in native['args'] if 'sock_arg' in a)
             e=record['observation'];require(e['timestamp_ns']==timestamp(raw['time']) and e['pod_uid']==proc['pod']['uid']==uid,'Native time/UID differs')
             require(e['binary']==proc.get('binary') and e['exec_id']==proc.get('exec_id') and proc['pod']['namespace']=='boutique','Native process identity differs')
-            require((sock['daddr'],sock['dport']) in addresses and e['destination_service']=='paymentservice','Native target is not payment')
+            destination=ipaddress.ip_address(sock['daddr'])
+            if isinstance(destination,ipaddress.IPv6Address) and destination.ipv4_mapped:destination=destination.ipv4_mapped
+            require((str(destination),sock['dport']) in addresses and e['destination_service']=='paymentservice','Native target is not payment')
             expected=Reference([e],policy,model,{uid:identity}).decision(0)
             require(record['identity']==identity and record['high']==expected[0] and 'serviceaccount_policy_deviation' in expected[0],'Native evidence does not support identity alert')
             require(0<=record['decision_ns']-record['received_ns']<20*10**9,'Invalid controller delay')

@@ -55,6 +55,7 @@ def quarantine(pod,owner,output,ttl=120):
     path=output/(policy_name+'-lease.json');save(path,lease)
     try:
         subprocess.run(['systemd-run','--quiet','--collect','--unit='+policy_name+'-rollback','--on-active='+str(ttl)+'s',
+                        '--timer-property=AccuracySec=1s','--timer-property=RandomizedDelaySec=0',
                         '/usr/bin/python3',str(HERE/'rollback.py'),str(path)],check=True,capture_output=True,text=True,timeout=15)
     except BaseException:
         delete_policy(policy_name,lease['policy_uid'],owner);raise

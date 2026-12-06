@@ -1,6 +1,8 @@
 # GĐ6: từ phát hiện tới chặn và cô lập
 
-Ngày 04/12/2026. **GĐ5 đủ điều kiện chuyển giai đoạn.** Hiện trạng GĐ6: chuẩn bị pilot, đã có script đọc trạng thái lab và một manifest L4 ứng viên; chưa nghiệm thu khả năng chặn hoặc phản ứng tự động.
+Cập nhật 06/12/2026. **GĐ6 đã thực thi nhánh cô lập tự động S2 bằng NetworkPolicy:** chín ca đủ, ba lượt auto chặn 87/90 RPC nguồn thử, 270/270 RPC hợp lệ và 162/162 checkout thành công. Auditor độc lập đã kiểm 542 cảnh báo với telemetry gốc và các policy thực trên API. Nhánh mTLS/phân quyền API đang được hoàn tất riêng.
+
+[Kết quả và giới hạn](RESULTS.md) · [Hướng dẫn từng bước cho người mới](RUNBOOK.md) · [Báo cáo máy đọc](results-np-v2.json).
 
 ## 1. Vì sao chốt GĐ5?
 
@@ -23,9 +25,9 @@ Ví dụ đích đầu tiên: actor ngoài quyền gọi paymentservice thì b�
 | Bước | Công việc | Sản phẩm/điều kiện qua bước |
 | --- | --- | --- |
 | 0. Preflight | Đọc node, Pod, ServiceAccount, policy hiện có và tài nguyên | Lab sẵn sàng; chưa coi là đã kiểm chứng enforcement |
-| 1. Pilot L4 trên S2 | Kiểm canary allow/deny, rồi thử giới hạn ingress payment về checkout | Kết nối mới trái quyền bị chặn; checkout thật vẫn thành công; rollback đạt |
+| 1. Pilot L4 trên S2 | Đã đo allow/deny, giới hạn ingress payment về checkout | Kết nối mới trái quyền bị chặn; checkout thật và rollback đạt; channel cũ vẫn gọi được |
 | 2. Danh tính/phương thức API | Kiểm tương thích/tài nguyên trước khi chọn bản Istio; pilot mTLS và AuthorizationPolicy trên luồng liên quan | Đúng caller được gọi Charge; caller khác bị từ chối với bằng chứng tại proxy/API |
-| 3. Phản ứng tự động S2 | Adapter live nhận telemetry, dùng rule core đã khóa và danh tính Pod đáng tin cậy; trước hết watch-only rồi mới bật action | Có đủ chuỗi event → quyết định → policy → hiệu lực → rollback |
+| 3. Phản ứng tự động S2 | Đã chạy collector/watch/auto × ba vòng bằng rule core đã khóa | Đã kiểm event → quyết định → policy → client lỗi → rollback; giữ lượt v1 lỗi |
 | 4. Mở rộng có kiểm soát | Sau S2, xem S5 egress theo allowlist; cân nhắc S1/S4 theo nguồn gây hành vi | Không biến mọi cửa sổ vượt ngưỡng thành lệnh cô lập |
 
 S2 được ưu tiên vì high tìm đủ 102/102 sự kiện attack có nhãn ở ba lượt mới, và có chính sách caller rõ ràng. Với S4, tín hiệu tăng tải còn có thể xuất hiện ở Pod đang chịu tải; không tự cô lập frontend chỉ vì tốc độ gửi tăng. Notice shell/công cụ mạng cũng không tự kích hoạt chặn.
@@ -45,7 +47,7 @@ NetworkPolicy kiểm soát IP/cổng và cần plugin thực thi. Manifest [paym
 - Đo CPU/RAM, request error/latency người mua, số thao tác/byte còn lọt và thời gian hồi phục; giữ mọi lượt lỗi.
 - Không dùng verifier S2 cũ vốn yêu cầu API thành công để chấm lượt mitigation kỳ vọng bị từ chối. Tạo manifest/verifier riêng cho GĐ6.
 
-Chỉ sau pilot mới chốt protocol lặp chính thức của GĐ6. Không sửa cohort GĐ4/GĐ5, không đổi ngưỡng v2.1 để làm đẹp kết quả mitigation.
+Protocol pilot v2 và source lúc đo được giữ trong archive. V3 hiện hành chỉ sửa độ chính xác timer sau kiểm thực API; số đo chín ca vẫn ghi đúng là v2. Cohort hiệu năng chính thức cho GĐ7 cần đăng ký riêng. Không sửa cohort GĐ4/GĐ5, không đổi ngưỡng v2.1 để làm đẹp kết quả mitigation.
 
 ## 5. Chạy bước chuẩn bị
 

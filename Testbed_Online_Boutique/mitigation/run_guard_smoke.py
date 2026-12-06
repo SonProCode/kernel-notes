@@ -10,7 +10,8 @@ if __name__=='__main__':
     need(os.geteuid()==0,'sudo required')
     def interrupted(*args):raise KeyboardInterrupt('Stop requested')
     signal.signal(signal.SIGTERM,interrupted);signal.signal(signal.SIGINT,interrupted)
-    lock=open('/run/lock/boutique-controls-batch.lock','w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    locks=[open('/run/lock/'+n,'w') for n in ['boutique-controls-batch.lock','boutique-s0-tetragon.lock']]
+    for lock in locks:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     need(get('-n',NS,'get','deploy','loadgenerator')['spec']['replicas']==0,'Another experiment is active')
     need(not get('-n',NS,'get','netpol')['items'],'Expected clean policy baseline')
     run='gd6-guards-'+str(time.time_ns());out=HERE.parent/'runs'/run;out.mkdir(mode=0o700);base=state();src=None;adapter=None;policy=None
@@ -24,30 +25,28 @@ if __name__=='__main__':
         ip=get('-n',NS,'get','svc','paymentservice')['spec']['clusterIP'];r=finish(probe(name,'charge',ip,5,out/'optout-source.ndjson'))
         time.sleep(2);adapter.close();need(not adapter.failed and adapter.stats['violations']>0 and not adapter.actions,'Opt-out scope guard did not abstain correctly')
         need(all(x['code']=='OK' for x in r),'Opt-out probe connectivity changed')
-        need(all(x['action']=='abstain_outside_optin_scope' for x in [json.loads(s) for s in (out/'decisions.ndjson').read_text().splitlines()]),'Unexpected opted-out action')
-        old=src;k('-n',NS,'delete','pod',name,'--wait=true');src=pod_create(name,run,'w2')
+        decisions=[json.loads(s) for s in (out/'decisions.ndjson').read_text().splitlines()]
+        need(decisions[0]['action']=='abstain_outside_optin_scope' and all(x['action'] in ['abstain_outside_optin_scope','observe'] and x['source_uid']==src['metadata']['uid'] and 'lease' not in x for x in decisions),'Unexpected opted-out action')
+        old=src;k('-n',NS,'delete','pod',name,'--wait=true','--timeout=60s',timeout=70);src=None;src=pod_create(name,run,'w2')
         rejected=False
         try:quarantine(old,run,out)
         except ValueError as error:rejected='UID' in str(error)
         need(rejected and not get('-n',NS,'get','netpol')['items'],'Stale Pod UID not rejected before action')
-        token=uuid.uuid4().hex;need(not get('-n',NS,'get','pods','-l',SUBJECT+'='+token)['items'],'TTL fixture would select a real Pod')
-        policy=json.loads(k('create','-f','-','-o','json',body={'apiVersion':'networking.k8s.io/v1','kind':'NetworkPolicy','metadata':{'name':'gd6-ttl-'+uuid.uuid4().hex[:12],'namespace':NS,'annotations':{OWNER:run}},
-             'spec':{'podSelector':{'matchLabels':{SUBJECT:token}},'policyTypes':['Egress'],'egress':[]}}));save(out/'ttl-policy.json',policy)
+        lease=quarantine(src,run,out,ttl=5);policy=get('-n',NS,'get','networkpolicy',lease['policy_name']);save(out/'ttl-policy.json',policy)
         bad_delete_rejected=False
         try:k('delete','--raw',f'/apis/networking.k8s.io/v1/namespaces/{NS}/networkpolicies/'+policy['metadata']['name'],'-f','-',body={'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':str(uuid.uuid4())}})
         except RuntimeError as error:bad_delete_rejected='Conflict' in str(error)
         need(bad_delete_rejected,'API accepted wrong UID precondition')
-        lease={'policy_name':policy['metadata']['name'],'policy_uid':policy['metadata']['uid'],'owner':run};path=out/'ttl-lease.json';save(path,lease)
-        start=time.time_ns();subprocess.run(['systemd-run','--quiet','--collect','--unit='+policy['metadata']['name'],'--on-active=5s','/usr/bin/python3',str(HERE/'rollback.py'),str(path)],check=True,capture_output=True,timeout=15)
+        path=out/(lease['policy_name']+'-lease.json');save(out/'ttl-lease.json',lease);start=lease['requested_ns']
         deadline=time.monotonic()+25
         while any(p['metadata']['uid']==policy['metadata']['uid'] for p in get('-n',NS,'get','netpol')['items']):
             need(time.monotonic()<deadline,'Independent TTL reaper did not remove policy');time.sleep(1)
-        need((out/'ttl-lease-expired.json').exists(),'TTL deletion was not recorded by independent reaper')
+        need(path.with_name(path.stem+'-expired.json').exists(),'TTL deletion was not recorded by independent reaper')
         save(out/'acceptance.json',{'passed':True,'optout_alerts_but_no_action':True,'optout_rpc_successes':len(r),'stale_source_uid_rejected':True,'wrong_policy_uid_api_delete_rejected':True,'independent_ttl_expiry_verified':True,'ttl_observed_ms':(time.time_ns()-start)/1e6})
     finally:
         if adapter and not adapter.stop.is_set():adapter.close()
         if policy and any(p['metadata']['uid']==policy['metadata']['uid'] for p in get('-n',NS,'get','netpol')['items']):delete_policy(policy['metadata']['name'],policy['metadata']['uid'],run)
         if src:
-            p=get('-n',NS,'get','pod',src['metadata']['name']);need(p['metadata']['uid']==src['metadata']['uid'],'Guard cleanup UID differs');k('-n',NS,'delete','pod',p['metadata']['name'],'--wait=true')
+            p=get('-n',NS,'get','pod',src['metadata']['name']);need(p['metadata']['uid']==src['metadata']['uid'],'Guard cleanup UID differs');k('delete','--raw',f'/api/v1/namespaces/{NS}/pods/'+p['metadata']['name'],'-f','-',body={'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':src['metadata']['uid']}})
         need(state()==base,'Guard smoke changed application state')
     print('Guard run: '+str(out),flush=True)

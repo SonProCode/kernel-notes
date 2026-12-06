@@ -13,14 +13,15 @@
   "istioctl_sha256": "174aa1945b0a1ce8512c0cba81205e26602991522a5290b06b531ca801f63f8f",
   "sha256": {
     "setup_mesh.py": "e0d57db198275f8605ccc8507e1acd29ec43c517ddefb53c546c9f7b9f43b5f3",
-    "mesh_policy.py": "c06170a9ddaf6f4c67ed90baab647c07e46801ee6f999d3ecb7a14e3ac8458b4",
+    "mesh_policy.py": "ddc834676f5374ca95ab50237bc424a2e420107887b41232ad86b52d99eef79e",
     "rollback_mesh.py": "c6b55a184ab9daf29f9e16c891cab53f1e861de132d9607fbdc3f7d5bd936226",
     "run_mesh.py": "ec56a053bd5720f957dbb3a27b30fcd6db1bb42b0857565001990177e5a74ef7",
-    "gd6_common.py": "10e021c4c1642230b7d15bc22be7374b441625c61aed459a7be75b1892501957",
+    "gd6_common.py": "a6258616885789cc51898fa1ec781abcda0c559f77fe2275cbf4e60db76e6611",
     "live_s2.py": "e845cd60e136c4dd4ea372a6eccde1ff576531820aed66a9299a68ca77ceeff7",
     "probe_client.py": "53a292794c58c9ee8e419bd0d0374054c963d4a7417b548c1a21c19801c0d834",
-    "run_s2.py": "727761f1ee26034727b05c5ebe8a2915343b22a73672c139518578442bc36e81",
+    "run_s2.py": "92f4d12883036c1326feac0849b747d5043751db25fadacec4b194df878ca9c1",
     "manifests/istio-minimal.yaml": "239afdbbf9b3893d40556e9d0a5307fa4ae8f1997c3a3df3130add746a524106",
-    "launch_pilot.py": "1f8567d9273b2d8f98f3484d15a9ca1a68e05cc910aa2c9aaf06f726825a950f"
-  }
+    "launch_pilot.py": "9297b6c4c44e968398b5abaec84edd61c260615cbb4dd77789318adf96e88479"
+  },
+  "revision_note": "Before first mesh execution, 2026-12-06: explicit timer AccuracySec=1s/RandomizedDelaySec=0 after supplementary real-API TTL test exposed default 1-minute coalescing."
 }

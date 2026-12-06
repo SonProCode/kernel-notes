@@ -78,7 +78,9 @@ NetworkPolicy có `Ingress` và `Egress` rỗng chọn **một label ngẫu nhi�
 
 Adapter chỉ tự tác động Pod độc lập trong `boutique`, có annotation `lab.kernel-notes.io/allow-quarantine=true`, UID vẫn còn đúng, selector chỉ trúng một Pod, không hostNetwork và không thuộc controller. Các danh tính checkout/frontend/payment được bảo vệ. Đây là phạm vi opt-in của lab; không phải controller sản xuất đã bảo vệ mọi workload.
 
-Mỗi policy có owner/run ID, UID và lease 120 giây. Một timer systemd riêng xóa đúng UID khi hết hạn, ngay cả khi tiến trình collector/controller chết. Xóa sử dụng `DeleteOptions.preconditions.uid`: nếu tên policy được tái sử dụng với UID khác, API từ chối. Kết thúc bình thường rollback ngay rồi kiểm ba RPC hồi phục. Không xóa Pod ứng dụng.
+Mỗi policy có owner/run ID, UID và lease 120 giây. Một timer systemd riêng xóa đúng UID khi hết hạn, ngay cả khi tiến trình collector/controller chết. Bản hiện hành đặt `AccuracySec=1s`, `RandomizedDelaySec=0`; đây là lịch hệ điều hành, không phải bảo đảm real-time cứng. Xóa sử dụng `DeleteOptions.preconditions.uid`: nếu tên policy được tái sử dụng với UID khác, API từ chối. Kết thúc bình thường rollback ngay rồi kiểm ba RPC hồi phục. Không xóa Pod ứng dụng.
+
+Số đo chín ca đã công bố thuộc protocol v2 ngày 04/12. Sau kiểm timer ngày 06/12, bản chạy lại hiện hành là **v3**, chỉ sửa độ chính xác timer. Đường quyết định/traffic không đổi, có kiểm thực API riêng cho expiry; chưa gán lại số đo v2 thành v3. Protocol v2 và source lúc đo vẫn nằm trong archive, auditor dùng snapshot đó. Không sửa hash v2 để chạy với source mới.
 
 Chạy kiểm thử bổ sung sau pilot, trước khi cài mesh:
 
@@ -86,7 +88,7 @@ Chạy kiểm thử bổ sung sau pilot, trước khi cài mesh:
 sudo python3 mitigation/run_guard_smoke.py
 ```
 
-Nó thử opt-out có cảnh báo nhưng không chặn, Pod cùng tên đổi UID, API từ chối xóa sai UID, và timer tự hết hạn trên policy không chọn Pod thật. Không chạy đồng thời với lượt đo chính.
+Nó thử opt-out có cảnh báo nhưng không chặn, Pod cùng tên đổi UID, API từ chối xóa sai UID, và timer thật từ hàm `quarantine` tự hết hạn sau lease ngắn trên Pod thử riêng đang rảnh. Không chạy đồng thời với lượt đo chính.
 
 Để dùng adapter riêng, mặc định chỉ quan sát:
 

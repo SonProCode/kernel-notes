@@ -18,6 +18,6 @@ def authorization(owner,out,ttl=120):
     lease={'kind':'authorizationpolicy','plural':'authorizationpolicies','name':p['metadata']['name'],'uid':p['metadata']['uid'],'owner':owner,'requested_ns':requested,'ack_ns':ack,'ttl_seconds':ttl}
     path=out/'authorization-lease.json';save(path,lease)
     if ttl:
-        try:subprocess.run(['systemd-run','--quiet','--collect','--unit='+lease['name']+'-rollback','--on-active='+str(ttl)+'s','/usr/bin/python3',str(HERE/'rollback_mesh.py'),str(path)],check=True,capture_output=True,timeout=15)
+        try:subprocess.run(['systemd-run','--quiet','--collect','--unit='+lease['name']+'-rollback','--on-active='+str(ttl)+'s','--timer-property=AccuracySec=1s','--timer-property=RandomizedDelaySec=0','/usr/bin/python3',str(HERE/'rollback_mesh.py'),str(path)],check=True,capture_output=True,timeout=15)
         except BaseException:delete(lease['kind'],lease['plural'],lease['name'],lease['uid'],owner);raise
     return lease
