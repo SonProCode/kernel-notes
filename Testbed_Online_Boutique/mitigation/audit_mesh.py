@@ -48,7 +48,7 @@ def audit(run):
         need(bool(accepted & denied),'No server evidence of mTLS source accepted then RBAC-denied on SAME upstream HTTP/2 connection')
         need(any(r.get('peer')=='spiffe://cluster.local/ns/boutique/sa/checkoutservice' and r.get('http')=='200' and r.get('tls','').startswith('TLS') for r in logs),'Authorized mTLS peer not witnessed')
         need(not read(d/'adapter-stats.json')['error'],'Native collector failed')
-        converge=read(d/'recovery-convergence.json');need(converge['stable_ns']-converge['delete_ack_ns']<=35*10**9,'Recovery exceeded bounded convergence measurement')
+        converge=read(d/'recovery-convergence.json');need(converge['stable_ns']-converge['delete_ack_ns']<=30*10**9,'Recovery exceeded bounded convergence measurement')
         need(len(converge['receipts'])>=3 and all(r['code']=='OK' for r in converge['receipts'][-3:]),'Recovery did not reach three consecutive successful probes')
         result.append({'round':rec['round'],'source_ok':sum(r['code']=='OK' for r in source),'source_permission_denied':sum(r['code']=='PERMISSION_DENIED' for r in source),
                        'approved_rpc_success':len(good),'real_checkout_success':len(orders),'rollback_success':len(rows(d/'recovered.ndjson')),

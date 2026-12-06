@@ -81,6 +81,7 @@ def main():
                 need(time.monotonic()<deadline,'Authorization rollback did not converge within 30 seconds')
                 trial=finish(probe(badname,'charge',payment,1,d/('recovery-transition-'+str(len(transition))+'.ndjson'),True))[0]
                 transition.append(trial);streak=streak+1 if trial['code']=='OK' else 0
+            need(time.monotonic()<=deadline,'Authorization rollback completed after 30-second convergence limit')
             save(d/'recovery-convergence.json',{'delete_ack_ns':removed_ns,'stable_ns':time.time_ns(),'receipts':transition,'required_consecutive_successes':3,'deadline_seconds':30})
             recovered=finish(probe(badname,'charge',payment,3,d/'recovered.ndjson',True));need(all(r['code']=='OK' for r in recovered),'Authorization rollback did not remain stable')
             record={'round':round_no,'passed':True,'source_success':sum(r['code']=='OK' for r in source),'source_permission_denied':sum(r['code']=='PERMISSION_DENIED' for r in source),'approved_success':len(approved),'real_checkout_success':len(orders),'rollback_success':len(recovered),'start_ns':start_ns,'policy_ack_ns':ack}
