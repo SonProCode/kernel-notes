@@ -8,7 +8,7 @@ import paramiko
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);ap.add_argument('--witness');ap.add_argument('--destination',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);ap.add_argument('--witness');ap.add_argument('--unit');ap.add_argument('--destination',type=Path,required=True);a=ap.parse_args()
     if not a.run.startswith('gd6-') or '/' in a.run:raise ValueError('Expected one GD6 run basename')
     password=os.environ.get('GD6_SSH_PASSWORD') or getpass.getpass('SSH password: ')
     s=paramiko.SSHClient();s.load_host_keys(str(Path.home()/'.ssh/known_hosts'));s.set_missing_host_key_policy(paramiko.RejectPolicy())
@@ -25,6 +25,13 @@ def main():
         if state['status'] not in ['running','setup']:break
         if time.monotonic()>deadline:raise TimeoutError('Monitor limit reached; experiment remains under its own supervisor')
         time.sleep(30)
+    if a.unit:
+        deadline=time.monotonic()+240
+        while True:
+            unit=root("import json,subprocess\ns=subprocess.check_output(['systemctl','show',"+repr(a.unit)+",'-p','ActiveState','--value'],text=True).strip();print(json.dumps({'state':s}))")
+            if unit['state'] in ['inactive','failed']:break
+            if time.monotonic()>deadline:raise TimeoutError('Pilot wrapper has not finished cleanup/witness snapshots')
+            time.sleep(3)
     script='''import json,pathlib,subprocess,time,hashlib,tarfile,os,shutil
 base=pathlib.Path('/home/sonth32/Testbed_Online_Boutique');p=base/'runs'/RUN
 if WITNESS:subprocess.run(['systemctl','stop',WITNESS],check=True)

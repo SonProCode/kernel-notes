@@ -1,0 +1,26 @@
+{
+  "status": "gd6_s2_functional_checkpoint_verified",
+  "assessed_at_windows_utc": "2026-12-06T14:18:43.378058+00:00",
+  "np_conditions_passed": 9,
+  "mesh_rounds_passed": 3,
+  "guard_tests_passed": true,
+  "independent_audits_passed": true,
+  "frozen_gd5_files_unchanged": 196,
+  "live_rule_scope": "Stateless S2 serviceaccount_policy_deviation only",
+  "automatic_action": "One opt-in standalone source Pod isolated with NetworkPolicy; UID-conditional rollback and independent TTL",
+  "api_enforcement": "Scheduled Istio mTLS + AuthorizationPolicy canaries; persistent logical client channel, underlying TCP may change",
+  "deployed_state": "Payment STRICT + ALLOW checkout SA; loadgenerator=0; temporary probes/NP removed; no indefinitely running auto responder",
+  "evidence_reports_sha256": {
+    "results-np-v2.json": "18c0a3e229e55aa2f00fe35d504a05beac30892c69e51ee54662c57dde3aa629",
+    "results-mesh-v3.json": "c576ebd4ccb4b5fd387e88b986da39c9e2b216e1fcbec8d43fbf7b7037cfd513",
+    "results-guards.json": "8fd95ed6af8a678541707b8190d96dd2a2d285535694cd1eeb67e21c9e1435d5"
+  },
+  "known_limits": [
+    "NP does not revoke established canary channel",
+    "RPCs may succeed while mesh configuration converges; preserved in evidence",
+    "No same-server-TCP revocation assertion",
+    "Live ancestry/R5 and automatic S1/S3/S4/S5 remain outside this pilot",
+    "Formal overhead/performance comparison and random-seed-controlled workload remain GD7"
+  ],
+  "next_phase": "GD7 preregistered quantitative comparisons; do not retune frozen GD5 on these known pilots"
+}

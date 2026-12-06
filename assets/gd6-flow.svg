@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">GĐ6: quan sát, quyết định và thực thi</title><desc id="desc">Nhánh tự động dùng Tetragon và rule S2 để cô lập nguồn bằng NetworkPolicy. Nhánh Istio riêng xác thực mTLS và phân quyền từng RPC tới payment.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#516b84"/></marker><style>text{font-family:Arial,sans-serif;fill:#172d42} .title{font-size:25px;font-weight:700}.h{font-size:21px;font-weight:700}.s{font-size:17px}.muted{fill:#516b84}.arrow{fill:none;stroke:#516b84;stroke-width:2.5;marker-end:url(#a)}.box{fill:#fff;stroke:#b8cbd8;stroke-width:2;rx:14}</style></defs>
+<rect width="1200" height="620" rx="22" fill="#f1f6fa"/>
+<text x="36" y="46" class="title">GĐ6 · Từ sự kiện runtime đến biện pháp bảo vệ</text>
+<text x="36" y="78" class="s muted">Hai nhánh thực nghiệm riêng; cùng giữ checkout hợp lệ hoạt động.</text>
+<rect x="28" y="103" width="1144" height="232" rx="18" fill="#e3f3ec"/>
+<text x="48" y="136" class="h">1. Phản ứng tự động S2 bằng NetworkPolicy</text>
+<rect x="49" y="158" width="238" height="108" class="box"/><text x="70" y="191" class="h">Tetragon / eBPF</text><text x="70" y="219" class="s">TCP từ Pod → payment</text><text x="70" y="244" class="s muted">Sự kiện + UID nguồn</text>
+<path d="M290 211H329" class="arrow"/>
+<rect x="335" y="158" width="245" height="108" class="box"/><text x="355" y="191" class="h">Rule S2 đã khóa</text><text x="355" y="219" class="s">UID → SA qua API</text><text x="355" y="244" class="s muted">Caller sai quyền?</text>
+<path d="M584 211H622" class="arrow"/>
+<rect x="629" y="158" width="244" height="108" class="box"/><text x="650" y="191" class="h">Responder giới hạn</text><text x="650" y="219" class="s">Kiểm UID + opt-in</text><text x="650" y="244" class="s muted">Một nguồn, có lease</text>
+<path d="M877 211H915" class="arrow"/>
+<rect x="922" y="158" width="228" height="108" class="box"/><text x="940" y="191" class="h">Cô lập nguồn</text><text x="940" y="219" class="s">Deny ingress/egress</text><text x="940" y="244" class="s muted">Rollback đúng UID</text>
+<text x="50" y="302" class="s">Đã kiểm: chặn kết nối mới. Channel gRPC cũ vẫn gọi được trong canary L4.</text>
+<rect x="28" y="354" width="1144" height="226" rx="18" fill="#e5edf9"/>
+<text x="48" y="390" class="h">2. Phân quyền từng RPC bằng Istio — policy bật theo lịch canary</text>
+<rect x="49" y="415" width="285" height="109" class="box"/><text x="69" y="450" class="h">Caller có danh tính mTLS</text><text x="69" y="481" class="s">SA checkoutservice: được phép</text><text x="69" y="507" class="s">SA default: ngoài quyền</text>
+<path d="M339 468H407" class="arrow"/>
+<rect x="414" y="415" width="327" height="109" class="box"/><text x="434" y="450" class="h">Envoy tại payment</text><text x="434" y="481" class="s">STRICT mTLS + ALLOW theo SA</text><text x="434" y="507" class="s">POST · Charge · cổng 50051</text>
+<path d="M746 468H812" class="arrow"/>
+<rect x="819" y="415" width="331" height="109" class="box"/><text x="839" y="450" class="h">Kết quả trên từng request</text><text x="839" y="481" class="s">Đúng quyền → transaction UUID</text><text x="839" y="507" class="s">Sai quyền → PERMISSION_DENIED</text>
+<text x="50" y="556" class="s">Đối chiếu client, peer SAN/TLS và RBAC log; đo cả giai đoạn hội tụ khi rollback.</text>
+<text x="36" y="607" class="s muted">Số đo và giới hạn đầy đủ trong RESULTS.md · Chỉ nhánh 1 được kích hoạt tự động từ detector.</text>
+</svg>

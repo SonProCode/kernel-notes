@@ -11,7 +11,7 @@ def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--asset',type=Path,action='append',required=True);a=ap.parse_args()
-    for name in ['results-np-v2.json','results-mesh-v1.json','results-guards.json']:
+    for name in ['results-np-v2.json','results-mesh-v3.json','results-guards.json']:
         if not read(M/name)['passed']:raise ValueError('Required audit has not passed: '+name)
     for name,h in read(LAB/'detection/holdout-20261203/frozen.json')['files_sha256'].items():
         if sha(LAB/name)!=h:raise ValueError('GD5 baseline changed: '+name)

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "files_compared": 144,
+  "only_updated_file": [
+    "observer-final-context.json"
+  ],
+  "preserved_early_snapshot_sha256": "9734afa055dbae45c94acb88905846670f2884bd40f9bf18a2c4ac90a6071402",
+  "original_early_snapshot_sha256": "9734afa055dbae45c94acb88905846670f2884bd40f9bf18a2c4ac90a6071402",
+  "raw_receipts_protocol_source_unchanged": true
+}

@@ -9,7 +9,7 @@ from mesh_policy import delete
 from setup_mesh import restore
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--setup-snapshot',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--setup-snapshot',type=Path,required=True);ap.add_argument('--check-only',action='store_true');a=ap.parse_args()
     need(os.geteuid()==0,'sudo required');locks=[open('/run/lock/'+n,'w') for n in ['boutique-controls-batch.lock','boutique-s0-tetragon.lock']]
     for lock in locks:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     need(get('-n',NS,'get','deploy','loadgenerator')['spec']['replicas']==0,'Stop load experiment first')
@@ -26,6 +26,9 @@ if __name__=='__main__':
     for kind,plural,name,uid in targets:
         p=get('-n',NS,'get',kind,name);need(p['metadata']['uid']==uid and p['metadata']['annotations']['lab.kernel-notes.io/owner']==run['run_id'],'Guard ownership changed');current.append(p)
     save(out/'policies-before.json',current)
+    if a.check_only:
+        save(out/'result.json',{'check_only':True,'can_rollback':True,'source_run':run['run_id'],'setup_run':setup['run_id'],'checked_ns':time.time_ns()})
+        print('Rollback preconditions passed; no cluster changes: '+str(out));raise SystemExit(0)
     for kind,plural,name,uid in targets:delete(kind,plural,name,uid,run['run_id'])
     restore(setup);save(out/'result.json',{'completed':True,'source_run':run['run_id'],'setup_run':setup['run_id'],'restored_ns':time.time_ns(),'istio_control_plane_retained':True})
     print('Rollback evidence: '+str(out))

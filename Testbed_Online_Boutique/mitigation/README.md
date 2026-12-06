@@ -1,8 +1,12 @@
 # GĐ6: từ phát hiện tới chặn và cô lập
 
-Cập nhật 06/12/2026. **GĐ6 đã thực thi nhánh cô lập tự động S2 bằng NetworkPolicy:** chín ca đủ, ba lượt auto chặn 87/90 RPC nguồn thử, 270/270 RPC hợp lệ và 162/162 checkout thành công. Auditor độc lập đã kiểm 542 cảnh báo với telemetry gốc và các policy thực trên API. Nhánh mTLS/phân quyền API đang được hoàn tất riêng.
+Cập nhật 06/12/2026. **GĐ6 đã triển khai và kiểm chứng pilot S2:** NetworkPolicy đủ chín ca; mTLS/phân quyền API đủ ba vòng mới; guard/TTL và hậu kiểm độc lập đạt. Ba lượt auto NP chặn 87/90 RPC nguồn thử, giữ 270/270 RPC hợp lệ và 162/162 checkout thành công. Mesh giữ 90/90 RPC hợp lệ, 15/15 checkout trong ba vòng và năm checkout kiểm thêm khi giữ guard. Có RPC còn lọt trong lúc policy hội tụ; xem báo cáo để hiểu đúng phạm vi.
 
 [Kết quả và giới hạn](RESULTS.md) · [Hướng dẫn từng bước cho người mới](RUNBOOK.md) · [Báo cáo máy đọc](results-np-v2.json).
+
+[Trạng thái lab sau triển khai](cluster-final.json) · [Hậu kiểm mesh](results-mesh-v3.json) · [Nhật ký từng bước](IMPLEMENTATION-NOTES.md) · [Tải toàn bộ bằng chứng](https://github.com/SonProCode/kernel-notes/releases/tag/gd6-s2-pilot-v1-20261206).
+
+![Hai nhánh GĐ6: tự động cô lập bằng NetworkPolicy và canary phân quyền API bằng Istio](https://sonprocode.github.io/kernel-notes/assets/gd6-flow.svg)
 
 ## 1. Vì sao chốt GĐ5?
 
@@ -26,9 +30,9 @@ Ví dụ đích đầu tiên: actor ngoài quyền gọi paymentservice thì b�
 | --- | --- | --- |
 | 0. Preflight | Đọc node, Pod, ServiceAccount, policy hiện có và tài nguyên | Lab sẵn sàng; chưa coi là đã kiểm chứng enforcement |
 | 1. Pilot L4 trên S2 | Đã đo allow/deny, giới hạn ingress payment về checkout | Kết nối mới trái quyền bị chặn; checkout thật và rollback đạt; channel cũ vẫn gọi được |
-| 2. Danh tính/phương thức API | Kiểm tương thích/tài nguyên trước khi chọn bản Istio; pilot mTLS và AuthorizationPolicy trên luồng liên quan | Đúng caller được gọi Charge; caller khác bị từ chối với bằng chứng tại proxy/API |
+| 2. Danh tính/phương thức API | Istio 1.32.1 minimal, chỉ inject checkout/payment; đã đo ba vòng mesh v3 | Đúng caller gọi Charge thành công; caller sai nhận PermissionDenied, có peer SAN/TLS và RBAC log; hội tụ kích hoạt/rollback được ghi đầy đủ |
 | 3. Phản ứng tự động S2 | Đã chạy collector/watch/auto × ba vòng bằng rule core đã khóa | Đã kiểm event → quyết định → policy → client lỗi → rollback; giữ lượt v1 lỗi |
-| 4. Mở rộng có kiểm soát | Sau S2, xem S5 egress theo allowlist; cân nhắc S1/S4 theo nguồn gây hành vi | Không biến mọi cửa sổ vượt ngưỡng thành lệnh cô lập |
+| 4. Mở rộng có kiểm soát | Hướng mở rộng sau checkpoint S2: xem S5 egress theo allowlist, cân nhắc S1/S4 theo nguồn gây hành vi | Chưa tự động hóa các nhánh này; không biến mọi cửa sổ vượt ngưỡng thành lệnh cô lập |
 
 S2 được ưu tiên vì high tìm đủ 102/102 sự kiện attack có nhãn ở ba lượt mới, và có chính sách caller rõ ràng. Với S4, tín hiệu tăng tải còn có thể xuất hiện ở Pod đang chịu tải; không tự cô lập frontend chỉ vì tốc độ gửi tăng. Notice shell/công cụ mạng cũng không tự kích hoạt chặn.
 
@@ -61,3 +65,5 @@ sudo python3 mitigation/00-preflight.py
 Script chỉ đọc trạng thái Kubernetes và ghi một thư mục `runs/gd6-preflight-...` mới. Nó không cài Istio, không bật loadgenerator và không apply manifest ứng viên. `ready_for_pilot=true` nghĩa là có thể bắt đầu thiết kế/thử pilot; `networkpolicy_enforcement_verified=false` nhắc rằng vẫn phải xác minh đường truyền thực tế.
 
 **Kết quả bước chuẩn bị đã thực hiện:** [preflight](preflight-20261204.json) đạt: ba node Ready, hai agent khỏe, loadgenerator=0; chưa có NetworkPolicy trong boutique và chưa có API security của Istio. RAM quan sát: lab-cp 1.825 MiB, w1 2.387 MiB, w2 1.963 MiB. Đây là số đo lúc kiểm tra, chưa phải cam kết đủ tài nguyên cho mọi cấu hình mesh. [Server-side dry-run](candidate-server-dry-run.json) của manifest L4 được API chấp nhận; policy chưa được lưu và chưa được đo hiệu lực chặn.
+
+Đoạn trên là ảnh chụp **trước pilot**, giữ làm lịch sử. Trạng thái hiện hành đã có istiod, proxy checkout/payment và guard payment; xem `cluster-final.json`. Responder auto được chạy có thời hạn trong thử nghiệm; không để một tiến trình auto chặn vô thời hạn sau đo. Guard API tĩnh được giữ, các policy cô lập tạm đã dọn.

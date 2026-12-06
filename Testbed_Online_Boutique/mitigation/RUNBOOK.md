@@ -66,11 +66,13 @@ Lưu stream vào thư mục run sau khi đường dẫn được tạo, không g
 Trên máy quản trị có Paramiko, dùng đúng tên run/unit của mình:
 
 ```powershell
-python tools/collect_gd6.py --run TEN_RUN --witness TEN_UNIT_WATCH --destination Testbed_Online_Boutique/derived/TEN_THU_MUC_MOI
+python tools/collect_gd6.py --run TEN_RUN --unit TEN_UNIT_PILOT --destination Testbed_Online_Boutique/derived/TEN_THU_MUC_MOI
 python Testbed_Online_Boutique/mitigation/audit_s2.py DUONG_DAN_RUN_DA_GIAI_NEN --report BAO_CAO_MOI.json
 ```
 
 Auditor đọc dữ liệu gốc, đối chiếu hash của từng event cảnh báo, chấm lại rule bằng implementation tham chiếu độc lập, kiểm policy thực đã thêm/xóa và hiệu ứng client. Thiếu witness/context không đủ điều kiện nhận chứng chỉ từ auditor. Không chỉ nhìn `passed` do runner tự ghi.
+
+`--unit` chờ wrapper systemd kết thúc cả cleanup/chụp witness trước khi đóng gói, tránh nhầm lúc runner vừa ghi completed nhưng Pod còn Terminating. Nếu chạy trực tiếp và tạo unit API watch riêng, thêm `--witness TEN_UNIT_WATCH` để collector dừng đúng unit đó. Không dùng tên unit của một công việc khác. Khi tải mesh, chấm bằng `audit_mesh.py`; `audit_s2.py` dùng cho NP.
 
 ## Cơ chế cô lập và các chốt bảo vệ
 
@@ -121,9 +123,17 @@ sudo python3 mitigation/launch_pilot.py mesh
 
 Chỉ chạy sau khi bộ NP hoàn tất và đã thu bằng chứng. Bộ NP yêu cầu môi trường không mesh; muốn tái hiện NP sau mesh phải rollback policy/template trước và xác nhận trạng thái sạch. Không trộn kết quả hai môi trường.
 
-Mesh pilot áp policy theo lịch để kiểm thực thi API; **không gọi đó là policy do detector tự sinh**. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh đo trên channel giữ nguyên, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua `rollback_mesh.py`, rồi STRICT theo UID/owner và template qua `setup_mesh.py --rollback runs/.../snapshot.json` sau khi đã gỡ các guard liên quan.
+Injection rollout tạo Pod checkout/payment mới với UID mới. Không lấy UID hiện tại đi sửa metadata của dataset GĐ4/GĐ5 cũ. Mesh còn thêm tiến trình Envoy và thay đổi đặc trưng kết nối; mô hình R5 học trên baseline không mesh chưa được chứng minh tương đương ở môi trường này. Nhánh live GĐ6 dùng rule danh tính S2; đánh giá R5/overhead khi có mesh cần cohort riêng ở GĐ7.
+
+Mesh pilot áp policy theo lịch để kiểm thực thi API; **không gọi đó là policy do detector tự sinh**. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh giữ cùng đối tượng gRPC channel ở client, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Envoy có thể drain/đổi TCP phía server; log lưu connection ID để thấy giới hạn này. Wrapper hiện dùng protocol mesh **v3**: sau khi xóa policy, ghi mọi probe hội tụ trong tối đa 30 giây, yêu cầu ba lần OK liên tiếp rồi kiểm thêm ba RPC đều OK. Khi giữ guard cuối lượt, cũng probe tới ba deny liên tiếp trong giới hạn 30 giây rồi kiểm thêm ba deny và năm checkout. Không bỏ lỗi hay RPC lọt trong hội tụ, không coi API ACK là datapath đã sẵn sàng. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua `rollback_mesh.py`, rồi STRICT theo UID/owner và template qua `setup_mesh.py --rollback runs/.../snapshot.json` sau khi đã gỡ các guard liên quan.
+
+Với gRPC, HTTP có thể vẫn là `200` khi RPC trả `PERMISSION_DENIED`. Đọc thêm gRPC status và chi tiết `rbac_access_denied...` tại Envoy, không suy từ HTTP 200 rằng thanh toán đã thành công. Biên nhận thành công của probe phải có mã OK và transaction UUID; checkout thật phải thấy trang xác nhận đơn hàng.
+
+Pilot cố định fixture và nội dung RPC theo chỉ số request; Locust nền giữ cấu hình 10 users/rate 1 và hành trình mẫu. Locust nền chưa khóa random seed, nên chuỗi hành trình không giống từng request giữa các ca. Không dùng pilot này để suy ra overhead nhân quả; cohort hiệu năng GĐ7 cần kiểm soát nguồn tải/seed và thời gian warm-up riêng.
 
 Để rollback cả cấu hình bảo vệ đã giữ sau pilot, dùng script chỉ xóa đúng policy/UID/owner và phục hồi đúng hai template snapshot; nó từ chối nếu có thay đổi ngoài lượt triển khai:
+
+Thêm `--check-only` để chỉ kiểm UID, ownership và template trước khi quyết định hoàn nguyên. Chế độ này lưu báo cáo mới, không đổi tài nguyên cluster.
 
 ```bash
 sudo python3 mitigation/rollback_deployed.py \
@@ -134,3 +144,30 @@ sudo python3 mitigation/rollback_deployed.py \
 Istiod/CRD vẫn được giữ. Lệnh rollback làm mất cấu hình bảo vệ payment vừa triển khai, chỉ dùng khi muốn quay lại lab không sidecar. Sau đó kiểm lại Pod và checkout trước khi đo mới. Bộ số liệu đã công bố vẫn dùng snapshot môi trường lúc đo.
 
 Các nguồn chính thức: [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [Istio AuthorizationPolicy](https://istio.io/latest/docs/reference/config/security/authorization-policy/), [Istio PeerAuthentication](https://istio.io/latest/docs/reference/config/security/peer_authentication/), [bản Istio được hỗ trợ](https://istio.io/latest/docs/releases/supported-releases/).
+
+## Tự xem lab sau khi triển khai
+
+```bash
+sudo k3s kubectl get nodes
+sudo k3s kubectl -n boutique get pods -o wide
+sudo k3s kubectl -n istio-system get deployment istiod
+sudo k3s kubectl -n boutique get peerauthentications,authorizationpolicies,networkpolicies
+sudo k3s kubectl -n boutique get authorizationpolicies -o yaml
+```
+
+Sau triển khai đạt, checkout/payment có ứng dụng và proxy (`2/2`), các service khác giữ cấu trúc cũ. Có STRICT và ALLOW ở payment; các policy cô lập tạm của lượt đo phải đã dọn. Bộ điều khiển tự động đã được kiểm qua các lượt có thời hạn; script không để một responder auto chặn vô thời hạn sau khi nghiệm thu. Guard API tĩnh được giữ lại.
+
+Muốn xem người dùng bình thường mua hàng trên Grafana, khi **không có lượt đo đang chạy** có thể bật lại bộ sinh tải mẫu:
+
+```bash
+sudo k3s kubectl -n boutique scale deployment/loadgenerator --replicas=1
+sudo k3s kubectl -n boutique logs deployment/loadgenerator --tail=30
+```
+
+Trước khi chạy pilot mới, đưa nó về 0. Port-forward frontend/SSH tunnel đã dùng trước đây vẫn áp dụng; việc thêm proxy checkout/payment không biến frontend ClusterIP thành NodePort. Khi chỉ muốn tự thao tác trình duyệt:
+
+```bash
+sudo k3s kubectl -n boutique port-forward svc/frontend 8080:80
+```
+
+Từ host dùng SSH tunnel như lab cũ rồi mở `http://localhost:8080`. Đọc [RESULTS.md](RESULTS.md) để đối chiếu đúng trạng thái/phiên bản đã nghiệm thu, thay vì suy từ một Pod Running rằng mọi phép đo đều đạt.

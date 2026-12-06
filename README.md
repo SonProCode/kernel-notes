@@ -57,5 +57,9 @@ Các trang lab được build trực tiếp từ README trong thư mục Testbed
 - [GĐ5: baseline luật phát hiện và kết quả test](https://sonprocode.github.io/kernel-notes/28-gd5-luat-phat-hien.html)
 - [Detector v2: danh tính, ngữ cảnh và kiểm tra hồi quy](https://sonprocode.github.io/kernel-notes/29-detector-v2-identity.html)
 - [Detector v2.1: hậu kiểm và sửa lỗi v2](https://sonprocode.github.io/kernel-notes/30-detector-v21-hau-kiem.html)
+- [Kiểm chứng v2.1 trên 24 case mới](https://sonprocode.github.io/kernel-notes/31-kiem-chung-du-lieu-moi.html)
+- [GĐ6: tự động cô lập S2, mTLS/API và hướng dẫn tái hiện](https://sonprocode.github.io/kernel-notes/32-gd6-chan-va-co-lap.html)
 
 Pipeline GĐ5 ở `Testbed_Online_Boutique/data-prep/`. Dataset đầy đủ được phát hành qua [GitHub Release GĐ5](https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130), kèm SHA-256; repository giữ mã, báo cáo và preview nhẹ trong `data-prep/published/`. Dữ liệu GĐ4 lịch sử được bảo toàn. Phần chuẩn bị chưa huấn luyện/chấm điểm detector.
+
+GĐ6 ở [mitigation/](Testbed_Online_Boutique/mitigation/README.md): đã có pilot NetworkPolicy 9 ca, mTLS/phân quyền API 3 vòng, kiểm guard/TTL và auditor độc lập. Giữ đủ lượt lỗi, nguồn code lúc đo và giới hạn hội tụ. Benchmark đầy đủ thuộc GĐ7; responder live hiện chỉ nối rule danh tính S2.
