@@ -1,0 +1,68 @@
+{
+  "status": "published",
+  "tag": "gd6-s2-pilot-v1-20261206",
+  "release_url": "https://github.com/SonProCode/kernel-notes/releases/tag/gd6-s2-pilot-v1-20261206",
+  "source_commit": "37876872101dc75a730874a14c05c4068325647d",
+  "assets": [
+    {
+      "name": "gd6-guards-and-watch.tar.gz",
+      "size": 115852,
+      "digest": "sha256:6674908bf3c554788040a059d71966614d6ebceb3e70bbc2b19e8f178aae8d0f",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-guards-and-watch.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-setups.tar.gz",
+      "size": 207887,
+      "digest": "sha256:149e396b24dd3c527263ff48fdaeb7b9039a4225852eed063debe7da2ace0740",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-mesh-setups.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-v1-failed.tar.gz",
+      "size": 1221821,
+      "digest": "sha256:ba9bf5e2d728411aa7c7f05cc4c397bf23639781d5da071666b1c8b8b2af6af1",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-mesh-v1-failed.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-v2-failed.tar.gz",
+      "size": 3534081,
+      "digest": "sha256:e36bddc1bb3a888ea555a35a61f9286ea225e3bed6bcb0fb8f7892831d6ed064",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-mesh-v2-failed.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-v3-early-export.tar.gz",
+      "size": 3564549,
+      "digest": "sha256:cca925be3a0845f7193b61163a6abc678cad0bfa687b0901f6f9e9e405dbd321",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-mesh-v3-early-export.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-v3-verified.tar.gz",
+      "size": 3583353,
+      "digest": "sha256:e284f3cd9ff178351b8f8ee1d18acd558c031d764f43bce1ecfb3ea8719b30df",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-mesh-v3-verified.tar.gz"
+    },
+    {
+      "name": "gd6-np-v1-failed.tar.gz",
+      "size": 3316514,
+      "digest": "sha256:82a21c7da6c270ba99d6bc5e13b4e282697e75f57ed6117a942a9bf5ae8b2772",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-np-v1-failed.tar.gz"
+    },
+    {
+      "name": "gd6-np-v2-verified.tar.gz",
+      "size": 9780430,
+      "digest": "sha256:87508189d00ed4a6e55d63d55422139f8cc585dd786f41b92010f44d4c2f0f3e",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-np-v2-verified.tar.gz"
+    },
+    {
+      "name": "gd6-source-and-reports.tar.gz",
+      "size": 108190,
+      "digest": "sha256:0bb3c4490af265ffa01a85e386c4a94ef1cd53e3d51b49c995a696cc1ca5ae78",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/gd6-source-and-reports.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 837,
+      "digest": "sha256:ce8551fbe9ad1e8882f25fc712c502aa7e68127932f83e719f06459515c5c164",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-s2-pilot-v1-20261206/SHA256SUMS.txt"
+    }
+  ]
+}
