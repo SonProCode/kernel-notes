@@ -1,0 +1,839 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bàn giao GĐ1–GĐ6 · Kernel Notes</title><meta name="description" content="Đọc lại toàn bộ đề tài, lab, dữ liệu, detector và mitigation trước khi mở phiên làm việc mới.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell bar">
+<a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
+<nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
+<a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 32 · LAB THỰC TẾ · GĐ1–GĐ6 · Bàn giao · 25 PHÚT ĐỌC</div>
+<h1>Bàn giao GĐ1–GĐ6</h1><p>Đọc lại toàn bộ đề tài, lab, dữ liệu, detector và mitigation trước khi mở phiên làm việc mới.</p></header>
+<div class="shell reading"><article class="prose"><p><strong>Chốt bối cảnh ngày 07/12/2026. Dành cho người dùng và phiên làm việc mới.</strong></p>
+<p>Đây là bản tổng hợp trạng thái, quyết định, kết quả và đường dẫn bằng chứng. Các lệnh cài đặt/đo trong tài liệu gốc dành cho đúng môi trường và phiên bản; việc đọc bản bàn giao không có nghĩa cần chạy lại chúng.</p>
+<h2 id="1-doc-nhanh-hien-dang-o-dau">1. Đọc nhanh: hiện đang ở đâu?</h2>
+<ul>
+<li>Đã làm GĐ1–GĐ6 theo phạm vi bên dưới. <strong>Chưa triển khai đợt đánh giá tổng thể GĐ7</strong>.</li>
+<li>Đề tài: <strong>Phát hiện và giảm thiểu tấn công di chuyển ngang trong hệ thống microservices phân tán dựa trên eBPF telemetry và chính sách Zero-Trust</strong>.</li>
+<li>Lab thật: ba VM, mỗi VM <strong>4 vCPU, khoảng 4 GB RAM, đĩa ảo 40 GB</strong>; một K3s server và hai agent. K3s là Kubernetes dùng được nhiều node.</li>
+<li>Workload: Online Boutique <strong>v0.10.7</strong>, namespace <code>boutique</code>; Prometheus/Grafana ở <code>monitoring</code>; Tetragon <strong>1.8.0</strong> ở <code>telemetry</code>.</li>
+<li>Detector GĐ5 đóng băng ở <strong>v2.1</strong>, gồm rule theo sự kiện và nhánh thống kê <strong>R5-max-x1</strong>. Đã kiểm trên 24 case thu mới theo thời gian, không tune lại theo dữ liệu mới.</li>
+<li>GĐ6 mới nhất đã kiểm lại nghiêm ngặt: <strong>NP v4 đủ 9/9 ca; API/mesh v5 đủ 3/3 vòng; 19 kiểm tra mã; 3 negative fixtures của auditor; rollback thật; guard và SIGKILL/TTL</strong>.</li>
+<li>Live responder hiện chỉ nối <strong>rule S2 về ServiceAccount caller tới payment</strong> với cô lập một Pod thử đã opt-in. Ancestry/R5 và tự động S1/S3/S4/S5 chưa được nối live.</li>
+<li>Lab cuối lượt: ba node Ready, 11 Pod ứng dụng khỏe, hai agent Tetragon khỏe/không restart, một istiod Ready. Checkout/payment có proxy. Giữ STRICT + ALLOW ở payment. <strong>Loadgenerator=0, không còn Pod thử/NetworkPolicy cô lập tạm; không có responder auto chạy vô thời hạn.</strong></li>
+<li>Các kết quả có phạm vi cụ thể; không gọi đây là hệ thống hoàn hảo, phát hiện 100% sự kiện hoặc chặn tức thì mọi TCP cũ.</li>
+</ul>
+<p><strong>Điểm đọc đầu tiên cho phiên mới:</strong> <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/RECHECK-RESULTS.md">báo cáo hậu kiểm GĐ6</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/review-summary.json">bản tổng hợp máy đọc</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/cluster-final.json">trạng thái lab cuối</a>.</p>
+<h3 id="nhin-ca-sau-giai-doan-qua-dau-vao-va-dau-ra">Nhìn cả sáu giai đoạn qua đầu vào và đầu ra</h3>
+<table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Nhận gì?</th>
+<th>Làm gì và tạo ra gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GĐ1</td>
+<td>Đề cương, tài liệu R và bài toán</td>
+<td>Xác định khái niệm, threat model, phạm vi; tạo học liệu tiếng Việt và thiết kế lab.</td>
+</tr>
+<tr>
+<td>GĐ2</td>
+<td>Thiết kế và ba VM</td>
+<td>Dựng Kubernetes, Boutique, monitoring và tải mua hàng; tạo môi trường chạy ổn định để đo.</td>
+</tr>
+<tr>
+<td>GĐ3</td>
+<td>Lab có traffic</td>
+<td>Gắn Tetragon, policy quan sát và schema; tạo raw telemetry, log chuẩn hóa và baseline.</td>
+</tr>
+<tr>
+<td>GĐ4</td>
+<td>Lab cùng bộ thu log</td>
+<td>Chạy S0–S5, đối chứng và đo lặp; tạo dữ liệu normal/attack/unknown có bằng chứng nhãn.</td>
+</tr>
+<tr>
+<td>GĐ5</td>
+<td>Dữ liệu GĐ4</td>
+<td>Chuẩn hóa, tách feature/label, chia run, xây detector; tạo model/policy đóng băng, cảnh báo và kết quả holdout.</td>
+</tr>
+<tr>
+<td>GĐ6</td>
+<td>Detector S2 đã kiểm cùng danh tính nguồn</td>
+<td>Nối cảnh báo với cô lập nguồn thử, kiểm API/mTLS riêng; tạo bằng chứng chặn, kiểm dịch vụ hợp lệ và rollback.</td>
+</tr>
+</tbody>
+</table>
+<p>Ví dụ xuyên suốt: một Pod không được phép gọi payment → GĐ3 ghi TCP event → GĐ4 đối chiếu thao tác để gán nhãn → GĐ5 nhận ra caller lệch quyền → GĐ6 dùng nhánh live S2 cô lập đúng Pod opt-in. Không cần huấn luyện lại model mỗi lần gọi API; cũng không tự dùng toàn bộ log đã gán nhãn làm đầu vào live.</p>
+<h2 id="2-workspace-repository-va-nguon-su-that">2. Workspace, repository và nguồn sự thật</h2>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Vị trí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace Windows</td>
+<td><code>D:\DoAnThacSi</code></td>
+</tr>
+<tr>
+<td>Repository chính</td>
+<td><code>D:\DoAnThacSi\kernel-notes</code></td>
+</tr>
+<tr>
+<td>Thư mục code/lab local</td>
+<td><code>D:\DoAnThacSi\kernel-notes\Testbed_Online_Boutique</code></td>
+</tr>
+<tr>
+<td>Thư mục làm việc trên VM control plane</td>
+<td><code>/home/sonth32/Testbed_Online_Boutique</code></td>
+</tr>
+<tr>
+<td>Đề cương người dùng cung cấp</td>
+<td><code>D:\DoAnThacSi\de_tai_ebpf_zero_trust_microservices (1).docx</code></td>
+</tr>
+<tr>
+<td>Bản đề cương trong repo</td>
+<td><a href="https://github.com/SonProCode/kernel-notes/blob/main/de_tai_ebpf_zero_trust_microservices%20%281%29.docx">de_tai_ebpf_zero_trust_microservices (1).docx</a></td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><a href="https://github.com/SonProCode/kernel-notes">SonProCode/kernel-notes</a>, nhánh <code>main</code></td>
+</tr>
+<tr>
+<td>Website</td>
+<td><a href="https://sonprocode.github.io/kernel-notes/">Kernel Notes</a></td>
+</tr>
+<tr>
+<td>Hướng dẫn vào phiên mới</td>
+<td><a href="https://github.com/SonProCode/kernel-notes/blob/main/BAT_DAU_PHIEN_MOI.md">BAT_DAU_PHIEN_MOI.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>Checkpoint kết quả trước bản bàn giao là commit <code>9b2ec2f</code>; source/report của release hậu kiểm nằm ở commit <code>2ea4155</code>. Source chính xác lúc đo còn được giữ trong từng archive/protocol, nên không suy từ HEAD hiện tại rằng mọi run cũ dùng cùng code.</p>
+<p>Tài liệu và JSON có ngày là <strong>ảnh chụp lịch sử</strong>. Nếu README ban đầu mô tả “chưa có detector/mesh”, đối chiếu bản hiện hành trước: GĐ5 đọc <code>detection/V21.md</code> và holdout; GĐ6 đọc <code>mitigation/RECHECK-RESULTS.md</code>. Không sửa số đo cũ để làm chúng trông mới hơn.</p>
+<h2 id="3-muc-tieu-va-threat-model-da-dung">3. Mục tiêu và threat model đã dùng</h2>
+<p>Giả định thí nghiệm là attacker <strong>đã có khả năng thực thi trong một Pod lab</strong> và thử đi ngang tới service khác. Actor thường là Pod tạm có giới hạn, không phải bằng chứng đã khai thác một CVE của Online Boutique. Tải phụ, token và payload đều phục vụ mô phỏng trong lab; không thử tấn công dịch vụ bên ngoài.</p>
+<p>Luồng mong muốn:</p>
+<pre><code class="language-text">Microservices chạy bình thường / hành vi mô phỏng
+    → Tetragon ghi hoạt động kernel và metadata Kubernetes
+    → chuẩn hóa + giữ raw reference, tách nhãn khỏi quan sát
+    → rule sự kiện / đặc trưng lịch sử + detector thống kê
+    → cảnh báo có lý do và danh tính nguồn
+    → GĐ6: phản ứng có giới hạn, policy, kiểm hiệu lực và rollback
+</code></pre>
+<p>Phân biệt <strong>danh tính</strong>, <strong>quyền</strong> và <strong>hành vi</strong>. mTLS xác thực peer; AuthorizationPolicy quyết định peer được gọi API nào. Rule mạng dựa trên ServiceAccount suy ra từ API là kiểm lệch quyền theo quan sát, chưa tự tạo bằng chứng mật mã. Một Pod dùng đúng SA được phép nhưng bị compromise có thể qua rule caller đó.</p>
+<p>Ví dụ chính: ma trận cho <code>boutique/checkoutservice</code> gọi payment. Pod SA <code>default</code> gọi trực tiếp payment là lệch quyền; checkout thật vẫn phải thanh toán được khi chặn nguồn thử.</p>
+<h2 id="4-gd1-nen-tang-va-mo-hinh-bai-toan-tuan-13">4. GĐ1 — nền tảng và mô hình bài toán, tuần 1–3</h2>
+<p>Đã tạo học liệu tiếng Việt có giải thích cho người mới, ví dụ Kubernetes, Zero Trust, lateral movement, eBPF, Falco/Tetragon, dữ liệu và thực nghiệm; sau đó bổ sung Istio, anomaly detection và đánh giá phản ứng.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Nguồn đề cương</th>
+<th>Ý nghĩa đã học</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bài toán/đe dọa</td>
+<td>R1 NIST SP 800-207, R2 MITRE TA0008, R3 OWASP Kubernetes Top Ten</td>
+<td>Tài sản cần bảo vệ, trust boundary, least privilege, di chuyển ngang</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>R6 Concepts/RBAC/ServiceAccount, R7 NetworkPolicy</td>
+<td>Pod, Service, namespace, labels, UID, identity, L3/L4 enforcement</td>
+</tr>
+<tr>
+<td>Workload/quan sát</td>
+<td>R8 Online Boutique, R11 eBPF, R14 Falco, R16 Tetragon</td>
+<td>Dựng workload, thu process/network/file telemetry</td>
+</tr>
+<tr>
+<td>Policy/phát hiện</td>
+<td>R19 Istio Security, R20 AuthorizationPolicy, R18 so sánh công cụ, R23 GNN, R24 PROCATCH</td>
+<td>mTLS/L7, hướng anomaly/graph và phương pháp đánh giá</td>
+</tr>
+</tbody>
+</table>
+<p>Tài liệu: <a href="https://github.com/SonProCode/kernel-notes/blob/main/HocLieu_Tuan1_Tuan2/README.md">học liệu tuần 1–2</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/HocLieu_Tuan3/README.md">tuần 3</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/TaiLieu_Tuan1_Tuan2">nguồn và PDF</a>. Thư mục <code>TaiLieu_Tuan1_Tuan2/PDF/</code> có bản PDF của nhiều trang docs; đây không phải tất cả đều là bài báo nghiên cứu. R8 có ZIP source v0.10.7. R1 có PDF NIST. R23/R24 là nguồn tham khảo định hướng; <strong>chưa triển khai GNN hoặc một bản PROCATCH đầy đủ</strong>.</p>
+<h3 id="tu-dien-ngan-de-hieu-cac-giai-doan-sau">Từ điển ngắn để hiểu các giai đoạn sau</h3>
+<table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Hiểu trong chính lab này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod / container / process</td>
+<td>Pod là đơn vị Kubernetes chứa container; trong container có tiến trình Linux. Tetragon quan sát tiến trình/hoạt động kernel rồi gắn lại Pod.</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Khai báo số replica/template; rollout có thể tạo Pod mới và UID mới.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>IP/DNS ổn định trỏ tới Pod qua selector; không đồng nhất một tiến trình hoặc một kết nối.</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Nhóm tài nguyên, không tự tạo mọi ranh giới mạng mong muốn.</td>
+</tr>
+<tr>
+<td>ServiceAccount / Pod UID</td>
+<td>SA là danh tính workload; UID nhận diện đúng một đời Pod. Pod mới cùng tên không có cùng UID.</td>
+</tr>
+<tr>
+<td>Zero Trust</td>
+<td>Quyền theo danh tính/ngữ cảnh được kiểm; vị trí “ở trong cluster” chưa đủ để được gọi payment.</td>
+</tr>
+<tr>
+<td>eBPF / Tetragon</td>
+<td>Hook kernel và agent tạo telemetry; thêm TracingPolicy để chọn tín hiệu cần quan sát.</td>
+</tr>
+<tr>
+<td>NetworkPolicy</td>
+<td>L3/L4 theo selector/IP/cổng. Phải có enforcement, có tính cộng quyền; không tự hiểu method Charge hay mTLS principal.</td>
+</tr>
+<tr>
+<td>Envoy / mTLS / AuthorizationPolicy</td>
+<td>Proxy cạnh workload; mTLS xác thực hai chiều; policy quyết định peer/method/path nào được đi qua.</td>
+</tr>
+<tr>
+<td>Feature / label</td>
+<td>Feature là quan sát dùng dự đoán; label là đáp án đối chiếu sau dự đoán. Receipt hỗ trợ label nhưng không làm input.</td>
+</tr>
+<tr>
+<td>Threshold / anomaly</td>
+<td>Ngưỡng so lịch sử với baseline đã học; vượt ngưỡng là tín hiệu, chưa đủ kết luận mọi tình huống là attack.</td>
+</tr>
+<tr>
+<td>p95 / overhead</td>
+<td>p95: khoảng 95% mẫu được tính không chậm hơn mốc đó. Overhead: chênh lệch giữa điều kiện được kiểm soát, không phải một snapshot CPU bất kỳ.</td>
+</tr>
+<tr>
+<td>Rollback / TTL</td>
+<td>Hoàn nguyên đúng tài nguyên đã tạo; lease/timer giới hạn thời gian policy tạm, với các phụ thuộc hệ thống đã nêu.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-gd2-testbed-va-traffic-binh-thuong-tuan-46">5. GĐ2 — testbed và traffic bình thường, tuần 4–6</h2>
+<h3 id="5-1-ba-may-va-phan-mem-thuc-te">5.1. Ba máy và phần mềm thực tế</h3>
+<table>
+<thead>
+<tr>
+<th>IP</th>
+<th>Hostname OS từng quan sát</th>
+<th>Node Kubernetes</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.141.142</code></td>
+<td><code>manager</code></td>
+<td><code>lab-cp</code></td>
+<td>K3s server/control plane, có taint dành tài nguyên cho hệ thống</td>
+</tr>
+<tr>
+<td><code>192.168.141.143</code></td>
+<td><code>worker-1</code></td>
+<td><code>lab-w1</code></td>
+<td>Worker 1</td>
+</tr>
+<tr>
+<td><code>192.168.141.144</code></td>
+<td><code>worker-2</code></td>
+<td><code>lab-w2</code></td>
+<td>Worker 2</td>
+</tr>
+</tbody>
+</table>
+<p>Tài khoản SSH lab là <code>sonth32</code>. Mật khẩu/token/kubeconfig không nằm trong bản bàn giao công khai; dùng thông tin truy cập riêng do người dùng quản lý. GitHub đã có cơ chế xác thực Git của máy quản trị; không in credential helper output.</p>
+<p>Quan sát thực tế: Ubuntu <strong>22.04.5 LTS</strong>, kernel <strong>5.15.0-198-generic</strong>, K3s <strong>v1.35.9+k3s1</strong>, containerd <strong>2.2.7-k3s1</strong>. Preflight ghi CPU capacity <strong>4</strong> mỗi node, RAM khoảng 3,97 triệu KiB. Tài liệu thiết kế cũ đề xuất Ubuntu 24.04/2 vCPU; <strong>đó là đề xuất, không phải số đo của lab đang dùng</strong>. Đĩa ảo đã được phân bổ/mở rộng theo yêu cầu 40 GB; filesystem/khả dụng nhỏ hơn dung lượng đĩa danh nghĩa.</p>
+<p>Đã chuẩn bị mạng riêng, node IP/NIC, MAC/machine-id khi clone, route/DNS/HTTPS, đồng bộ giờ, swap và BTF trước triển khai. K3s dùng Flannel VXLAN, Pod CIDR <code>10.42.0.0/16</code>, Service CIDR <code>10.43.0.0/16</code>, có controller NetworkPolicy tích hợp. Traefik, ServiceLB, local-storage đã tắt theo cấu hình lab. Một server SQLite không phải HA control plane.</p>
+<h3 id="5-2-placement-va-luong-dich-vu">5.2. Placement và luồng dịch vụ</h3>
+<ul>
+<li>w1: frontend, checkoutservice, cartservice, redis-cart, adservice; loadgenerator nằm w1 khi bật.</li>
+<li>w2: paymentservice, shippingservice, emailservice, currencyservice, productcatalogservice, recommendationservice.</li>
+<li><code>nodeSelector</code> cố định vị trí cho tái hiện. Không suy rằng worker hỏng thì ứng dụng tự chuyển sang worker còn lại.</li>
+<li>11 Pod nền, 12 khi bật một loadgenerator. Service ứng dụng dùng ClusterIP. Payment gRPC TCP <strong>50051</strong>; đường gọi đầy đủ của Charge là <code>/hipstershop.PaymentService/Charge</code>.</li>
+</ul>
+<p>Luồng chính: loadgenerator/trình duyệt → frontend → các service phục vụ trang/giỏ/checkout. Checkout phối hợp catalog/currency/cart/shipping/payment/email; cart dùng Redis; recommendation dùng catalog. Đã có sơ đồ PDF trong <code>Testbed_Online_Boutique/output/pdf/</code>, gồm sơ đồ service và sơ đồ tổng quan cụm.</p>
+<h3 id="5-3-monitoring-va-cach-truy-cap">5.3. Monitoring và cách truy cập</h3>
+<p>Prometheus/Grafana cài bằng <code>kube-prometheus-stack</code> chart <strong>93.3.0</strong>, namespace/release <code>monitoring</code>; cấu hình ở <code>monitoring/values-s0.yaml</code>. Grafana trên w1, Prometheus trên w2, node-exporter trên node. Prometheus lab giới hạn 1 ngày/1 GB, storage tạm; xuất số liệu cần giữ trước khi tái tạo Pod.</p>
+<p>Locust là <strong>loadgenerator gốc của Online Boutique</strong>, không phải service do assistant tự nghĩ ra. Một replica dùng <strong>10 virtual users, spawn RATE=1</strong> và gọi <code>frontend:80</code> từ trong cluster. Trình duyệt/SSH tunnel không cần mở để Locust chạy.</p>
+<p>Port-forward trên CP thường chỉ nghe loopback, vì vậy truy cập IP CP:8080 trực tiếp không tương đương localhost qua tunnel. Lệnh xem ở mục 12. Prometheus/cAdvisor cho CPU/RAM, trạng thái tài nguyên; request p95 cần Locust/nguồn đo request phù hợp, không lấy <code>kubectl top</code> làm latency.</p>
+<p>Hướng dẫn: <a href="13-lab-k3s-thuc-te.html">testbed</a>, <a href="14-prometheus-grafana-s0.html">monitoring</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/boutique">overlay ứng dụng</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/cluster">cluster config</a>.</p>
+<h2 id="6-gd3-tetragon-schema-va-baseline-tuan-710">6. GĐ3 — Tetragon, schema và baseline, tuần 7–10</h2>
+<p>Chọn <strong>Tetragon 1.8.0</strong> chạy DaemonSet trên hai worker. Falco có học liệu, chưa có kết quả so sánh Falco/Tetragon theo cohort hiệu năng riêng.</p>
+<p>Code chính trong <code>telemetry/</code>:</p>
+<ul>
+<li><code>01-install.sh</code>: namespace/agent, Prometheus ServiceMonitor, TracingPolicy và dashboard.</li>
+<li><code>02-smoke.sh</code>: kiểm process/network event trên cả hai worker.</li>
+<li><code>03-baseline.sh</code>: bật tải, warm-up/measurement, thu raw/normalized/Locust/snapshot và cleanup.</li>
+<li><code>normalize.py</code>, <code>analyze.py</code>, <code>policy.yaml</code>, <code>values-tetragon.yaml</code>, <code>dashboard.json</code>.</li>
+</ul>
+<p>Quan sát gồm process exec/exit, <code>tcp_connect</code>, <code>tcp_sendmsg</code>; file access có policy cụ thể. Theo dõi file là lựa chọn của TracingPolicy, không phải mọi file tự được quan sát. Hook permission không chứng minh nội dung đã được đọc/đánh cắp. Byte tcp_send là <strong>bytes requested</strong>, không phải byte đã tới receiver.</p>
+<p><strong>Đơn vị quan trọng:</strong> một HTTP request có thể tạo nhiều kernel event; một TCP channel có thể phục vụ nhiều RPC; process chạy lâu không tạo process_exec cho từng request. Vì vậy 2.000 request không tương đương 2.000 dòng Tetragon.</p>
+<p>Baseline <code>s0-tetragon-20261116T172527Z-2155454</code> chỉ có ba sự kiện/capture không đạt: loại khỏi baseline phân tích. Baseline 17/11 <code>s0-tetragon-20261117T162618Z-3967383</code> có <strong>141.642 sự kiện</strong>, giữ làm tham chiếu lịch sử; không mặc định là đối chứng khớp của mọi phiên bản attack/policy sau đó.</p>
+<p>Nguồn: <a href="15-tetragon-thu-telemetry.html">GĐ3 README</a>, <a href="16-ket-qua-baseline.html">danh mục run</a>.</p>
+<h2 id="7-gd4-s0s5-nhan-va-do-lap-tuan-1114">7. GĐ4 — S0–S5, nhãn và đo lặp, tuần 11–14</h2>
+<table>
+<thead>
+<tr>
+<th>Họ</th>
+<th>Nội dung thực thi trong lab</th>
+<th>Bằng chứng/giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>Hành trình mua hàng Locust bình thường</td>
+<td>Baseline nghiệp vụ; đối chứng riêng phải khớp cấu hình</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Thử Service/cổng nội bộ</td>
+<td>TCP attempt, không gọi mọi attempt là kết nối thành công</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Caller ngoài quyền gọi gRPC payment</td>
+<td>Client receipt/transaction UUID, server/native evidence</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Shell, công cụ mạng, đọc token lab</td>
+<td>18 thao tác; actor giả định đã có thực thi, không phải khai thác CVE</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Tải HTTP phụ nhẹ có giới hạn</td>
+<td>Tách client tải phụ khỏi latency người mua; có trước/trong/hồi phục</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Upload payload giả tới receiver lab ngoài mạng Pod</td>
+<td>Đối chiếu client, receiver và kernel; không gọi là exfiltration Internet thực</td>
+</tr>
+</tbody>
+</table>
+<p>Đã chạy pilot, sửa verifier/observer và bổ sung đối chứng trước đo lặp. <strong>Pilot, smoke, failed/interrupted không tự nhập vào cohort chính.</strong> Nhãn <code>normal/attack/unknown</code> có căn cứ từ timeline/receipt/native; không gán mọi sự kiện trong pha attack là attack.</p>
+<h3 id="cohort-lich-su-chinh">Cohort lịch sử chính</h3>
+<p>Batch <code>batch-repeats-20261128T035224Z-2912209</code>: <strong>24/24 case</strong>, gồm S0–S5 mỗi họ ba lượt (18) và sáu control S4/S5. Có <strong>5 case kế thừa đã kiểm + 19 case thu mới</strong>, không phải 24 lượt mới liên tục.</p>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th style="text-align: right;">Kết quả lịch sử</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0 measurement</td>
+<td style="text-align: right;">3 × 900 giây</td>
+</tr>
+<tr>
+<td>S1</td>
+<td style="text-align: right;">66 TCP attempts</td>
+</tr>
+<tr>
+<td>S2</td>
+<td style="text-align: right;">90 API calls</td>
+</tr>
+<tr>
+<td>S3</td>
+<td style="text-align: right;">54 thao tác</td>
+</tr>
+<tr>
+<td>S4</td>
+<td style="text-align: right;">2.606 request tải phụ thực gửi / 2.700 slot cấu hình</td>
+</tr>
+<tr>
+<td>S5</td>
+<td style="text-align: right;">180/180 upload, 11.796.480 byte payload giả</td>
+</tr>
+<tr>
+<td>Đối chứng</td>
+<td style="text-align: right;">6/6 cặp khớp cấu hình</td>
+</tr>
+<tr>
+<td>Normalized toàn pha</td>
+<td style="text-align: right;">3.085.301 dòng</td>
+</tr>
+<tr>
+<td>Nhãn</td>
+<td style="text-align: right;">normal 1.274.208; attack 6.038; unknown 1.805.055</td>
+</tr>
+</tbody>
+</table>
+<p>S4 p95 người mua tăng trong ba cặp rồi giảm khi hồi phục; ba cặp không đủ cho kết luận nhân quả tổng quát. Có lỗi checkout lịch sử đã ghi rõ, không tuyên bố toàn bộ lịch sử zero error. Batch v1 từng dừng ở S5 control, giữ failed và bản tiếp nối riêng.</p>
+<p>Hướng dẫn và kết quả: <a href="17-gd4-thuc-nghiem.html">experiments/README</a>, <a href="20-huong-dan-s1-s2-s3.html">USAGE</a>, <a href="24-soat-xet-s0-s5-doi-chung.html">S0–S5 review</a>, <a href="25-do-lap-s0-s5.html#ket-qua-do-lap-s0s5-ngay-28-11-2026">REPEATS-FINAL</a>, <a href="25-do-lap-s0-s5.html#hau-kiem-batch-loi-va-cach-tai-hien-do-lap">sự cố/tái hiện</a>. Script từng họ và verifier đều ở <code>experiments/</code>.</p>
+<h2 id="8-gd5-chuan-bi-du-lieu-detector-va-kiem-chung-tuan-1518">8. GĐ5 — chuẩn bị dữ liệu, detector và kiểm chứng, tuần 15–18</h2>
+<h3 id="8-1-hai-loai-output-dau-vao">8.1. Hai loại output đầu vào</h3>
+<p>Pipeline offline trong <code>data-prep/</code>, chạy trên máy phân tích, không đặt việc xử lý Parquet dài lên worker 4 GB đang phục vụ ứng dụng.</p>
+<ol>
+<li><strong>Canonical events:</strong> từng hoạt động quan sát, có thời gian nanosecond, Pod UID, process/socket và tham chiếu raw.</li>
+<li><strong>Window features:</strong> một hàng theo run + Pod UID + mốc thời gian, <strong>25 feature primary</strong>; nhãn nằm bảng riêng.</li>
+</ol>
+<p>Features có nhóm TCP attempt/send, bytes requested, đa dạng IP/cổng/Service, exec/exit/binary/shell/network-tool, file permission và chỉ báo thiếu dữ liệu. <code>scenario</code>, <code>phase</code>, receipt, tên actor, operation ID, nhãn/evidence không được đưa vào predictor. Metadata/sample ID chỉ để join/truy vết.</p>
+<table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">Lịch sử W</th>
+<th style="text-align: right;">Bước S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T10</td>
+<td style="text-align: right;">10 giây</td>
+<td style="text-align: right;">10 giây</td>
+</tr>
+<tr>
+<td>R5</td>
+<td style="text-align: right;">5 giây</td>
+<td style="text-align: right;">1 giây</td>
+</tr>
+<tr>
+<td>R10</td>
+<td style="text-align: right;">10 giây</td>
+<td style="text-align: right;">1 giây</td>
+</tr>
+<tr>
+<td>R30</td>
+<td style="text-align: right;">30 giây</td>
+<td style="text-align: right;">1 giây</td>
+</tr>
+</tbody>
+</table>
+<p>Cửa sổ <code>[t-W,t)</code>, UTC/ns chính xác. Chỉ xuất window có event đủ điều kiện; không tự tạo Pod im lặng thành normal/all-zero. Feature dùng đủ nền + unknown; nhãn window là attack nếu có attack, nếu không có attack nhưng có unknown thì unknown, còn lại normal.</p>
+<p>Chia theo <strong>run/vòng</strong>, không random dòng window: vòng 1 train, vòng 2 validation, vòng 3 test, mỗi split tám case; giữ cặp S4/S5 cùng split. Cohort đã từng được xem, nên test lịch sử không phải blind test. Một bài quản trị hợp lệ đã biết được giữ thành auxiliary ngoài cohort.</p>
+<p>Dataset chính prepared đủ 24 run; Parquet/canonical lớn ở release và <code>derived/</code> được gitignore. <a href="26-gd5-chuan-bi-du-lieu.html">README dữ liệu</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/DATASET-CARD.md">dataset card</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/feature-catalog.md">feature catalog</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/preparation-protocol.yaml">protocol</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/data-prep/published/gd5-prep-v1/split-manifest.json">split manifest</a>.</p>
+<h3 id="8-2-detector-chot-o-v2-1">8.2. Detector chốt ở v2.1</h3>
+<p>V1 dựng prior và chọn window trên train/validation; v2 thêm ServiceAccount/ancestry; v2.1 vá các lỗi phản ví dụ. <strong>Không sửa v1/v2 lịch sử; không tune lại R5 theo test/holdout.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Rule hiện hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>high</td>
+<td><code>serviceaccount_policy_deviation</code>, <code>sensitive_file_permission</code>, <code>shell_descendant_network_tool</code>, <code>declared_service_edge</code></td>
+</tr>
+<tr>
+<td>notice</td>
+<td><code>shell_exec</code>, <code>network_tool_exec</code>, <code>unseen_exec_binary</code></td>
+</tr>
+</tbody>
+</table>
+<p>Source identity từ Pod UID gắn namespace/ServiceAccount và snapshot hợp lệ. Thiếu identity thì abstain/count coverage, không mặc định attack. Context shell giới hạn lookback 30 giây/max 4 tầng theo policy. Shell/network tool đứng riêng có thể là quản trị hợp lệ nên không tự chặn.</p>
+<p>Nhánh window được khóa là <strong>R5-max-x1</strong>: OR của bốn feature vượt threshold học từ train-normal. So sánh <strong><code>&gt;</code></strong>, không phải <code>&gt;=</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: right;">Threshold khóa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tcp_attempt_rate</td>
+<td style="text-align: right;">1,0</td>
+</tr>
+<tr>
+<td>tcp_send_rate</td>
+<td style="text-align: right;">139,0</td>
+</tr>
+<tr>
+<td>bytes_requested_rate</td>
+<td style="text-align: right;">63.756,8</td>
+</tr>
+<tr>
+<td>distinct_destination_ports</td>
+<td style="text-align: right;">21,0</td>
+</tr>
+</tbody>
+</table>
+<p>Model gốc <code>detection/results/v1/fitted.json</code> SHA-256: <code>cf2d8bfa94e6880d02fbffaed56ab79271a8025954e9cbe69776236fa6e7e656</code>. <code>locked.json</code> là căn cứ lựa chọn; các số này không phải ngưỡng chung cho mọi cluster.</p>
+<p>Code: <code>detection/detect.py</code>, <code>improve_v2.py</code>, <strong><code>harden_v21.py</code></strong>, <code>policy-v2.json</code>. Policy thực được nghiệm thu trong <code>detection/results/v2.1/policy.json</code>. Đọc <a href="30-detector-v21-hau-kiem.html">V21.md</a>.</p>
+<h3 id="8-3-audit-va-bai-hoc-tu-audit-sai">8.3. Audit và bài học từ audit sai</h3>
+<p>Audit chỉ đếm TP/FP/incident từng bị qua mặt bằng cách đổi lý do cảnh báo mà giữ số lượng. Đã làm mutation trên bản sao, giữ nguyên output gốc, rồi bổ sung <code>semantic_reference.py</code>, <code>semantic_release_gate.py</code>, audit window và regression tests. Tham chiếu không import predictor để tự chấm cùng chính nó.</p>
+<p>Mức test GĐ5 cập nhật sau gate ngữ nghĩa là <strong>51 test</strong>; số 36 trong báo cáo cũ là lịch sử. Gate kiểm từng quyết định/lý do, raw reference, UID/namespace, time/parent, policy và incident; việc passed không có nghĩa policy bao quát mọi cuộc tấn công.</p>
+<h3 id="8-4-holdout-thoi-gian-thu-moi-ngay-03-12">8.4. Holdout thời gian thu mới ngày 03/12</h3>
+<p><strong>Khác cohort lịch sử ở mục 7.</strong> Batch mới đủ 24/24 case, sáu cặp đối chứng, toàn bộ thu mới sau khi đóng băng v2.1. Giữ code/model/ngưỡng, không fit lại. Đây là dữ liệu mới theo thời gian <strong>trên cùng lab/các họ đã biết</strong>, không phải tấn công chưa từng biết hoặc cluster độc lập.</p>
+<table>
+<thead>
+<tr>
+<th>Đơn vị</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">TN</th>
+<th style="text-align: right;">Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High / event</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">5.468</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.249.403</td>
+<td style="text-align: right;">2,83%</td>
+</tr>
+<tr>
+<td>R5 / window</td>
+<td style="text-align: right;">484</td>
+<td style="text-align: right;">305</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">92.582</td>
+<td style="text-align: right;">61,34%</td>
+</tr>
+</tbody>
+</table>
+<p>Có ít nhất một TP theo high OR R5 ở <strong>15/15 attack runs</strong>. Không diễn giải thành 100% event recall. S2 high khớp 102/102 event attack được gán nhãn trong ba lượt mới; S4/S5 dựa vào window. Unknown giữ riêng: R5 có 14.267 window unknown/488 cảnh báo unknown, không nhập vào mẫu số normal/attack.</p>
+<p>Đã kiểm 1.518.898 quyết định event và 107.638 window R5; <strong>196 file baseline</strong> được giữ hash. Nguồn sự thật: <a href="31-kiem-chung-du-lieu-moi.html">holdout RESULTS</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/results-v21/summary.json">summary JSON</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/data-audit.json">data audit</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/result-audit.json">result audit</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/detection/holdout-20261203/frozen.json">frozen manifest</a>.</p>
+<h2 id="9-gd6-mitigation-va-kiem-lai-nghiem-ngat-tuan-1922">9. GĐ6 — mitigation và kiểm lại nghiêm ngặt, tuần 19–22</h2>
+<h3 id="9-1-hai-nhanh-khac-nhau">9.1. Hai nhánh khác nhau</h3>
+<table>
+<thead>
+<tr>
+<th>Nhánh</th>
+<th>Cách kích hoạt</th>
+<th>Bằng chứng đã có</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NP automatic S2</td>
+<td>Tetragon → rule identity v2.1 → gate → cô lập nguồn opt-in</td>
+<td>Event/decision → policy thực → client fail → rollback/expiry</td>
+</tr>
+<tr>
+<td>Istio API</td>
+<td>Bật policy theo lịch canary</td>
+<td>mTLS peer SAN, caller/path, client gRPC status, log RBAC và checkout</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Không gọi nhánh Istio là AuthorizationPolicy do detector tự sinh.</strong> Tự động hóa đã được chứng minh ở nhánh NP. Mesh dùng Istio <strong>1.32.1 minimal</strong>, chỉ inject checkout/payment, một istiod ở w2; không namespace-wide injection/gateway.</p>
+<p>Guard giữ ở payment:</p>
+<ul>
+<li>PeerAuthentication STRICT.</li>
+<li>AuthorizationPolicy ALLOW cho <code>boutique/checkoutservice</code>, POST <code>/hipstershop.PaymentService/Charge</code>, cổng 50051.</li>
+<li>Probe SA checkout dùng label riêng, không gia nhập Service checkout thật.</li>
+</ul>
+<h3 id="9-2-ban-nghiem-thu-moi-nhat">9.2. Bản nghiệm thu mới nhất</h3>
+<p><strong>NP v4 + API v5</strong>, không gộp chúng thành một phiên bản detector mới.</p>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th>Kết quả ngày 07/12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit/fault injection code</td>
+<td>19/19; API/process của nhóm này được mock</td>
+</tr>
+<tr>
+<td>Negative fixtures của auditor</td>
+<td>3/3 bản sao sai bị từ chối, nguồn không bị sửa</td>
+</tr>
+<tr>
+<td>NP v4</td>
+<td>9/9 ca; observe/watch mỗi loại source 90/90 OK; auto 87/90 source fail và 3/90 thành công trước phản ứng</td>
+</tr>
+<tr>
+<td>Positive controls NP</td>
+<td>270/270 RPC đúng quyền, 162/162 checkout, 27/27 RPC hồi phục</td>
+</tr>
+<tr>
+<td>API v5</td>
+<td>3/3 vòng; mỗi vòng source 4 OK trước/trong đổi policy + 26 PermissionDenied; 30/30 RPC đúng SA, 5/5 checkout</td>
+</tr>
+<tr>
+<td>Đúng SA nhưng sai method</td>
+<td>Mỗi vòng 3 UNIMPLEMENTED khi chưa guard; 3 PermissionDenied khi guard active; có log proxy</td>
+</tr>
+<tr>
+<td>Plaintext</td>
+<td>3/3 bị từ chối, tách khỏi authorization</td>
+</tr>
+<tr>
+<td>Guard cuối API</td>
+<td>3 deny kiểm thêm, 5 checkout kiểm thêm thành công sau gate kích hoạt</td>
+</tr>
+<tr>
+<td>Guard/TTL thực API</td>
+<td>Opt-out không chặn, stale UID/wrong-delete UID bị từ chối; lease 5s hết khoảng 6,017s</td>
+</tr>
+<tr>
+<td>SIGKILL</td>
+<td>Kill tiến trình tạo policy trước expiry; reaper độc lập xóa đúng UID khoảng 6,023s</td>
+</tr>
+<tr>
+<td>Rollback/redeploy</td>
+<td>Đã thực thi, phục hồi template gốc chính xác rồi dựng lại; deployment UID giữ nguyên</td>
+</tr>
+<tr>
+<td>Trạng thái cuối</td>
+<td>3 node Ready, 11 app Pod khỏe, 2 Tetragon agent restart=0, istiod Ready, LG=0, không leftover probe/NP tạm</td>
+</tr>
+</tbody>
+</table>
+<p>NP audit mới kiểm <strong>540 cảnh báo native</strong>. Số 542 là lượt NP v2 cũ, không phải lượt mới. Các delta wall-clock/probe có độ phân giải/đồng hồ riêng; không lấy API ACK làm timestamp datapath đã chặn.</p>
+<h3 id="9-3-nhung-loi-gioi-han-phai-nho">9.3. Những lỗi/giới hạn phải nhớ</h3>
+<p>Đã sửa: completed trước graceful cleanup; baseline có thể vốn unready; kiểm telemetry trễ/mất trước mutation; hoàn tác khi persistence/timer fail; partial startup close che lỗi gốc; dừng probe/xóa Pod đúng UID; JSON atomic replace.</p>
+<p>API v4 mới từng fail ở vòng 2: caller nguồn Charge đã hồi phục nhưng caller checkout còn filter method cũ, trả PermissionDenied rồi hai UNIMPLEMENTED. <strong>Giữ failed</strong>, không mang vòng 1 sang v5. V5 đăng ký trước khi thu mới, chờ riêng caller checkout đạt ba UNIMPLEMENTED liên tiếp trong 30 giây, giữ mọi chuyển tiếp rồi đo baseline chính thức. Charge/checkout vẫn phải 100% thành công.</p>
+<p>Một RPC còn lọt khi giữ guard cuối, và RPC/deny chuyển tiếp khi rollback, đều được lưu. Client giữ logical gRPC channel nhưng Envoy có thể thay TCP phía server. <strong>Không chứng minh thu hồi tức thì trên cùng/mọi TCP cũ</strong>. NP canary cũng cho 27/27 RPC sau thay đổi trên channel cũ tiếp tục OK; NP kiểm chặn kết nối mới.</p>
+<p>Timer dùng systemd riêng, AccuracySec=1s, UID precondition. Thử SIGKILL là helper tạo quarantine, lease ngắn 5s; không phải phá toàn bộ stack. API server/systemd vẫn phải còn hoạt động; chưa chứng minh HA khi control plane mất.</p>
+<p>Full báo cáo: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/RECHECK-RESULTS.md">RECHECK-RESULTS</a>, <a href="32-gd6-chan-va-co-lap.html">README</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/RUNBOOK.md">RUNBOOK</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/IMPLEMENTATION-NOTES.md">nhật ký</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/review-summary.json">review-summary</a>.</p>
+<h2 id="10-run-ids-va-code-quan-trong-cho-phien-moi">10. Run IDs và code quan trọng cho phiên mới</h2>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>ID / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cohort GĐ4 lịch sử</td>
+<td><code>batch-repeats-20261128T035224Z-2912209</code></td>
+</tr>
+<tr>
+<td>NP GĐ6 mới đã nghiệm thu</td>
+<td><code>gd6-s2-20261207T083412Z-3941985</code></td>
+</tr>
+<tr>
+<td>Guard thực API</td>
+<td><code>gd6-guards-1796633857411557915</code></td>
+</tr>
+<tr>
+<td>SIGKILL</td>
+<td><code>gd6-crash-1796633957520811295</code></td>
+</tr>
+<tr>
+<td>Rollback thật</td>
+<td><code>gd6-rollback-1796567899566154496</code></td>
+</tr>
+<tr>
+<td>Setup mesh hiện hành</td>
+<td><code>gd6-mesh-setup-1796634003680521967</code></td>
+</tr>
+<tr>
+<td>API v4 lỗi được giữ</td>
+<td><code>gd6-mesh-1796634057506908754</code></td>
+</tr>
+<tr>
+<td>API v5 đã nghiệm thu/guard hiện tại</td>
+<td><code>gd6-mesh-1796634521680281830</code></td>
+</tr>
+<tr>
+<td>Batch v4 dừng đúng khi mesh fail</td>
+<td><code>gd6-strict-batch-1796633015509115498</code></td>
+</tr>
+<tr>
+<td>Latest index</td>
+<td><code>mitigation/recheck-20261206/run-index.json</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Chức năng</th>
+<th>Đường dẫn dưới <code>Testbed_Online_Boutique/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K3s/app</td>
+<td><code>cluster/</code>, <code>boutique/kustomization.yaml</code>, <code>boutique/upstream-v0.10.7.yaml</code></td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td><code>monitoring/values-s0.yaml</code>, <code>monitoring/README.md</code></td>
+</tr>
+<tr>
+<td>Telemetry</td>
+<td><code>telemetry/01-install.sh</code>, <code>02-smoke.sh</code>, <code>03-baseline.sh</code>, <code>normalize.py</code></td>
+</tr>
+<tr>
+<td>Scenario/đối chứng</td>
+<td><code>experiments/</code>, protocols/verifier/README từng họ</td>
+</tr>
+<tr>
+<td>Chuẩn hóa/features</td>
+<td><code>data-prep/prepare.py</code>, <code>tools/inspect_sample.py</code>, <code>published/</code></td>
+</tr>
+<tr>
+<td>Detector frozen</td>
+<td><code>detection/harden_v21.py</code>, <code>results/v2.1/</code>, <code>results/v1/fitted.json</code>, holdout <code>frozen.json</code></td>
+</tr>
+<tr>
+<td>Tham chiếu độc lập</td>
+<td><code>detection/semantic_reference.py</code>, <code>semantic_release_gate.py</code>, <code>audit_frozen_windows.py</code></td>
+</tr>
+<tr>
+<td>Live S2</td>
+<td><code>mitigation/live_s2.py</code>, <code>gd6_common.py</code>, <code>controller.py</code></td>
+</tr>
+<tr>
+<td>Run NP/mesh</td>
+<td><code>mitigation/run_s2.py</code>, <code>run_mesh.py</code>, <code>launch_pilot.py</code>, protocol v4/v5</td>
+</tr>
+<tr>
+<td>Mesh install/rollback</td>
+<td><code>mitigation/setup_mesh.py</code>, <code>mesh_policy.py</code>, <code>rollback_mesh.py</code>, <code>rollback_deployed.py</code></td>
+</tr>
+<tr>
+<td>Guards/fault</td>
+<td><code>run_guard_smoke.py</code>, <code>run_crash_smoke.py</code>, <code>test_guards.py</code>, <code>test_runtime_safety.py</code> trong mitigation</td>
+</tr>
+<tr>
+<td>Auditor GĐ6</td>
+<td><code>mitigation/audit_s2.py</code>, <code>audit_mesh.py</code>, <code>audit_guards.py</code>, <code>audit_crash.py</code>, <code>test_auditor_rejection.py</code></td>
+</tr>
+<tr>
+<td>Thu/publish từ Windows</td>
+<td>root repo <code>tools/collect_gd6.py</code>, <code>tools/publish_gd6.py</code>, các tools holdout/report trước đó</td>
+</tr>
+</tbody>
+</table>
+<p>NP v5 chỉ là manifest khớp source hiện hành sau đổi wrapper/mesh; không gọi chín ca NP v4 là số đo v5. Khi cần tái hiện phiên bản cũ, lấy source snapshot trong đúng archive/protocol, không sửa hash để ép source mới chạy như cũ.</p>
+<h2 id="11-artifact-va-github-releases">11. Artifact và GitHub Releases</h2>
+<table>
+<thead>
+<tr>
+<th>Bộ</th>
+<th>Nơi tải / tính chất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset GĐ5 từ cohort lịch sử</td>
+<td><a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd5-data-v1-20261130">gd5-data-v1-20261130</a>, khoảng 243,6 MB; source/canonical/Parquet/report, có auxiliary riêng</td>
+</tr>
+<tr>
+<td>Holdout mới sau đóng băng</td>
+<td><a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd5-holdout-v1-20261203">gd5-holdout-v1-20261203</a>, khoảng 816,5 MB; 24 case mới + xử lý/đánh giá</td>
+</tr>
+<tr>
+<td>GĐ6 pilot ban đầu</td>
+<td><a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd6-s2-pilot-v1-20261206">gd6-s2-pilot-v1-20261206</a>, NP v2/API v3 và lịch sử lỗi</td>
+</tr>
+<tr>
+<td>GĐ6 hậu kiểm mới nhất</td>
+<td><a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd6-strict-recheck-20261207">gd6-strict-recheck-20261207</a>, <strong>7 assets</strong>, NP v4/API v5, guards/crash/full rollback, v4 failed, setup/batch, source/reports và SHA256SUMS</td>
+</tr>
+</tbody>
+</table>
+<p>Latest manifest: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/release.json">mitigation/recheck-20261206/release.json</a>. Nó có URL, byte count và digest từng asset do GitHub xác nhận. Public source bundle đã tải lại kiểm SHA, trang web đã kiểm byte khớp build.</p>
+<p><code>derived/</code>, <code>mitigation/vendor/</code>, <code>mitigation/bin/</code> và các delivery folder được gitignore. <strong>Chỉ clone Git không có nghĩa đã có mọi raw/canonical/Parquet/binary cần replay.</strong> Các dataset lớn nằm ở release; kết quả nhẹ và source nằm Git. Không tải lại/giải nén đè output cũ chỉ để chạy tiện hơn.</p>
+<p>Môi trường phân tích dùng <code>data-prep/requirements.txt</code> và <code>detection/requirements.txt</code> (PyArrow &gt;=17,&lt;24 trong các file đó). CP dùng PyArrow <strong>24.0.0 riêng ở <code>mitigation/vendor</code></strong> để nạp core cho live adapter; S2 live không xử lý Parquet/R5 trong đường phản ứng. Không đồng nhất hai môi trường bằng một lệnh upgrade toàn hệ thống. Binary Istio ở <code>mitigation/bin/</code> có URL/hash trong RUNBOOK.</p>
+<h2 id="12-vao-phien-moi-kiem-doc-truoc-chua-do-lai">12. Vào phiên mới: kiểm đọc trước, chưa đo lại</h2>
+<p>Trên Windows:</p>
+<pre><code class="language-powershell">cd D:\DoAnThacSi\kernel-notes
+git status --short
+git log -5 --oneline
+</code></pre>
+<p>Đọc bản bàn giao này, <code>RECHECK-RESULTS.md</code>, <code>review-summary.json</code>, <code>cluster-final.json</code> và frozen manifest. Sau đó nếu cần xem lab thực tế, SSH CP và dùng các lệnh chỉ đọc:</p>
+<pre><code class="language-bash">ssh sonth32@192.168.141.142
+cd ~/Testbed_Online_Boutique
+hostname
+sudo k3s kubectl get nodes -o wide
+sudo k3s kubectl -n boutique get pods -o wide
+sudo k3s kubectl -n boutique get deployment loadgenerator
+sudo k3s kubectl -n boutique get networkpolicies,authorizationpolicies,peerauthentications
+sudo k3s kubectl -n telemetry get pods -o wide
+sudo k3s kubectl -n istio-system get deployment istiod
+sudo k3s kubectl top nodes
+</code></pre>
+<p>Các lệnh sau phục vụ truy cập, cần chạy có chủ đích và giữ terminal:</p>
+<pre><code class="language-bash"># Trên CP
+sudo k3s kubectl -n boutique port-forward svc/frontend 8080:80
+# Ở terminal Windows khác
+ssh -N -L 8080:127.0.0.1:8080 sonth32@192.168.141.142
+</code></pre>
+<p>Mở <code>http://localhost:8080</code>. Grafana tương tự <code>monitoring-grafana 3000:80</code>, Prometheus <code>monitoring-kube-prometheus-prometheus 9090:9090</code>, kèm tunnel tương ứng. Xem monitoring README để lấy thông tin đăng nhập riêng.</p>
+<p>Không chạy lại cài K3s/Helm/apply overlay/scale tải/pilot khi mục đích chỉ là đọc trạng thái. Apply overlay có thể đưa loadgenerator về 0 và thay đổi template; chạy NP trong môi trường đang có mesh/guard không phải tái hiện cohort không sidecar. Nếu muốn đo lại phải chọn đúng protocol, rollback có kiểm, output mới và trạng thái chuẩn bị tương ứng.</p>
+<h2 id="13-nhung-nguyen-tac-can-giu-de-ket-qua-con-dung-duoc">13. Những nguyên tắc cần giữ để kết quả còn dùng được</h2>
+<ol>
+<li>Raw, metadata, nhãn, protocol, kết quả cũ và <strong>196 file frozen</strong> giữ nguyên. Failed/interrupted phải giữ failed.</li>
+<li>Không đổi unknown thành normal/attack thiếu căn cứ; không dùng nhãn/receipt/tên actor/scenario làm input dự đoán.</li>
+<li>Không random chia các window cùng run sang train/test; không fit/tune theo test hoặc holdout đã xem.</li>
+<li>Kernel event ≠ HTTP request ≠ window ≠ incident ≠ attack run. FPR=0 trong mẫu đã gán nhãn không phải không bao giờ báo nhầm.</li>
+<li>15/15 attack-run hit không phải 100% event recall; offline replay offset không phải live alert latency.</li>
+<li>API ACK không phải hiệu lực tại mọi proxy. Caller A hồi phục không suy ra caller B đã hội tụ. Logical gRPC channel không đồng nhất cùng TCP.</li>
+<li>UID/namespace và current ownership là căn cứ tác động/rollback; tên Pod có thể tái sử dụng. Policy NP cộng quyền với policy khác; cohort yêu cầu baseline biết rõ.</li>
+<li>Không cô lập frontend/nạn nhân chỉ vì R5/tải cao. Auto hiện chỉ opt-in S2, một nguồn mỗi lượt, có rollback/TTL.</li>
+<li>Không coi Pod Running, thư mục output có sẵn hay cờ passed cũ là bằng chứng đủ; kiểm terminal status, cleanup, source hashes và auditor.</li>
+<li>VM có lúc đi trước đồng hồ Windows khoảng 143–147s; dùng giờ VM cho nhãn thực nghiệm, không chỉnh đồng hồ giữa phép đo. Ba VM clone từng có cùng SSH host public key; không dùng khóa SSH để suy workload identity, không bỏ kiểm host key tùy tiện.</li>
+</ol>
+<h2 id="14-viec-tiep-theo-va-dieu-chua-lam">14. Việc tiếp theo và điều chưa làm</h2>
+<p>GĐ7 trong đề cương là tuần 23–26: <strong>đo đạc, phân tích, so sánh baseline và viết luận văn</strong>. Chưa có một chiến dịch GĐ7 hoàn chỉnh với baseline/telemetry/mesh/mitigation tách thành các điều kiện hiệu năng được kiểm soát trước.</p>
+<p>Hướng chuẩn bị hợp lý cho phiên sau: trước hết đối chiếu trạng thái hiện tại với snapshot, đọc kết quả và thống nhất protocol GĐ7. Sau đó mới chọn tải/thời gian/seed/placement, metric/delta, số lần lặp, cách tính latency/FPR/blast radius và kế hoạch rollback. Đây là việc cần lên kế hoạch tiếp, không phải đã được thực thi từ tài liệu bàn giao.</p>
+<p>Đặc biệt: mesh thêm Envoy và thay Pod UID/đặc trưng mạng. R5 học trên baseline không mesh chưa tự được chứng minh tương đương sau mesh. Muốn đánh giá sau mesh cần cohort riêng, ghi đúng môi trường và giữ nguyên/đăng ký rõ việc chọn model; không âm thầm train lại bằng dữ liệu attack đã biết rồi gọi là holdout.</p>
+<p>Người dùng muốn tiếng Việt dễ hiểu, ví dụ cụ thể, giải thích lệnh/script/README, bằng chứng có thể double-check, cập nhật GitHub và website. Ưu tiên hoàn tất công việc đã yêu cầu; ghi rõ phạm vi và lỗi thực, không hứa “hoàn hảo” hoặc tự chuyển giai đoạn khi người dùng đang yêu cầu kiểm giai đoạn cũ.</p>
+<h2 id="15-doan-mo-dau-de-copy-sang-phien-moi">15. Đoạn mở đầu để copy sang phiên mới</h2>
+<p>Xem <a href="https://github.com/SonProCode/kernel-notes/blob/main/BAT_DAU_PHIEN_MOI.md">BAT_DAU_PHIEN_MOI.md</a>. Phiên mới nên đọc tài liệu và báo lại bối cảnh trước; chưa cần cài lại, đo lại hoặc thay đổi lab.</p><div class="finish"><button class="button" data-complete="33-ban-giao-gd1-gd6" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="32-gd6-chan-va-co-lap.html">← GĐ6 · Từ cảnh báo đến chặn và cô lập</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<ul>
+<li><a href="#1-doc-nhanh-hien-dang-o-dau">1. Đọc nhanh: hiện đang ở đâu?</a><ul>
+<li><a href="#nhin-ca-sau-giai-doan-qua-dau-vao-va-dau-ra">Nhìn cả sáu giai đoạn qua đầu vào và đầu ra</a></li>
+</ul>
+</li>
+<li><a href="#2-workspace-repository-va-nguon-su-that">2. Workspace, repository và nguồn sự thật</a></li>
+<li><a href="#3-muc-tieu-va-threat-model-da-dung">3. Mục tiêu và threat model đã dùng</a></li>
+<li><a href="#4-gd1-nen-tang-va-mo-hinh-bai-toan-tuan-13">4. GĐ1 — nền tảng và mô hình bài toán, tuần 1–3</a><ul>
+<li><a href="#tu-dien-ngan-de-hieu-cac-giai-doan-sau">Từ điển ngắn để hiểu các giai đoạn sau</a></li>
+</ul>
+</li>
+<li><a href="#5-gd2-testbed-va-traffic-binh-thuong-tuan-46">5. GĐ2 — testbed và traffic bình thường, tuần 4–6</a><ul>
+<li><a href="#5-1-ba-may-va-phan-mem-thuc-te">5.1. Ba máy và phần mềm thực tế</a></li>
+<li><a href="#5-2-placement-va-luong-dich-vu">5.2. Placement và luồng dịch vụ</a></li>
+<li><a href="#5-3-monitoring-va-cach-truy-cap">5.3. Monitoring và cách truy cập</a></li>
+</ul>
+</li>
+<li><a href="#6-gd3-tetragon-schema-va-baseline-tuan-710">6. GĐ3 — Tetragon, schema và baseline, tuần 7–10</a></li>
+<li><a href="#7-gd4-s0s5-nhan-va-do-lap-tuan-1114">7. GĐ4 — S0–S5, nhãn và đo lặp, tuần 11–14</a><ul>
+<li><a href="#cohort-lich-su-chinh">Cohort lịch sử chính</a></li>
+</ul>
+</li>
+<li><a href="#8-gd5-chuan-bi-du-lieu-detector-va-kiem-chung-tuan-1518">8. GĐ5 — chuẩn bị dữ liệu, detector và kiểm chứng, tuần 15–18</a><ul>
+<li><a href="#8-1-hai-loai-output-dau-vao">8.1. Hai loại output đầu vào</a></li>
+<li><a href="#8-2-detector-chot-o-v2-1">8.2. Detector chốt ở v2.1</a></li>
+<li><a href="#8-3-audit-va-bai-hoc-tu-audit-sai">8.3. Audit và bài học từ audit sai</a></li>
+<li><a href="#8-4-holdout-thoi-gian-thu-moi-ngay-03-12">8.4. Holdout thời gian thu mới ngày 03/12</a></li>
+</ul>
+</li>
+<li><a href="#9-gd6-mitigation-va-kiem-lai-nghiem-ngat-tuan-1922">9. GĐ6 — mitigation và kiểm lại nghiêm ngặt, tuần 19–22</a><ul>
+<li><a href="#9-1-hai-nhanh-khac-nhau">9.1. Hai nhánh khác nhau</a></li>
+<li><a href="#9-2-ban-nghiem-thu-moi-nhat">9.2. Bản nghiệm thu mới nhất</a></li>
+<li><a href="#9-3-nhung-loi-gioi-han-phai-nho">9.3. Những lỗi/giới hạn phải nhớ</a></li>
+</ul>
+</li>
+<li><a href="#10-run-ids-va-code-quan-trong-cho-phien-moi">10. Run IDs và code quan trọng cho phiên mới</a></li>
+<li><a href="#11-artifact-va-github-releases">11. Artifact và GitHub Releases</a></li>
+<li><a href="#12-vao-phien-moi-kiem-doc-truoc-chua-do-lai">12. Vào phiên mới: kiểm đọc trước, chưa đo lại</a></li>
+<li><a href="#13-nhung-nguyen-tac-can-giu-de-ket-qua-con-dung-duoc">13. Những nguyên tắc cần giữ để kết quả còn dùng được</a></li>
+<li><a href="#14-viec-tiep-theo-va-dieu-chua-lam">14. Việc tiếp theo và điều chưa làm</a></li>
+<li><a href="#15-doan-mo-dau-de-copy-sang-phien-moi">15. Đoạn mở đầu để copy sang phiên mới</a></li>
+</ul>
+</div>
+</aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>

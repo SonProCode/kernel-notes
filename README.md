@@ -1,6 +1,8 @@
 # Kernel Notes
 
-Blog tiếng Việt về Kubernetes, Zero Trust, di chuyển ngang và eBPF. Gồm 24 bài trong ba tuần học và phần lab thực tế, cùng một trang tra cứu nguồn.
+Blog tiếng Việt về Kubernetes, Zero Trust, di chuyển ngang và eBPF. Gồm học liệu nền tảng, các giai đoạn lab thực tế và một trang tra cứu nguồn.
+
+**Tiếp tục ở phiên mới:** đọc [bản bàn giao GĐ1–GĐ6](BAN_GIAO_GD1_GD6.md) và dùng [đoạn mở đầu để copy](BAT_DAU_PHIEN_MOI.md). Bản bàn giao chốt bối cảnh 07/12/2026, phân biệt kết quả lịch sử với NP v4/API v5 đã hậu kiểm mới nhất.
 
 [Đọc Tuần 3 trên GitHub Pages](https://sonprocode.github.io/kernel-notes/#tuan-3)
 

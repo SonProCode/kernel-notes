@@ -41,6 +41,7 @@ ARTICLES = [
     ("30-detector-v21-hau-kiem", "Detector v2.1 · Hậu kiểm và sửa lỗi", "Tái hiện lỗi v2, khôi phục rule và kiểm lại metadata, thời gian cùng toàn bộ incident.", "GĐ5 · Hậu kiểm", "scope"),
     ("31-kiem-chung-du-lieu-moi", "Kiểm chứng bằng dữ liệu mới", "Thu mới 24 case S0–S5 và đối chứng, giữ nguyên baseline v2.1 rồi kiểm từng quyết định.", "GĐ5 · Kiểm chứng", "chart"),
     ("32-gd6-chan-va-co-lap", "GĐ6 · Từ cảnh báo đến chặn và cô lập", "Pilot S2 thực tế: Tetragon → rule → cô lập nguồn, mTLS/phân quyền API, rollback và cách tự tái hiện.", "GĐ6 · Mitigation", "shield"),
+    ("33-ban-giao-gd1-gd6", "Bàn giao GĐ1–GĐ6", "Đọc lại toàn bộ đề tài, lab, dữ liệu, detector và mitigation trước khi mở phiên làm việc mới.", "GĐ1–GĐ6 · Bàn giao", "layers"),
 ]
 WEEKS = [
     (0, 3, "Nền tảng bảo mật", "Hiểu hệ thống, danh tính và đường đi của một cuộc tấn công."),
@@ -95,6 +96,7 @@ def layout(title, body, meta="Học bảo mật Kubernetes và eBPF từ đầu 
 </div></header><main id="main">{body}</main><footer class="shell footer"><a class="logo" href="./">{icon("layers")} Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>"""
 
 LAB_SOURCES = {
+    "33-ban-giao-gd1-gd6": "BAN_GIAO_GD1_GD6.md",
     "30-detector-v21-hau-kiem": "Testbed_Online_Boutique/detection/V21.md",
     "31-kiem-chung-du-lieu-moi": "Testbed_Online_Boutique/detection/holdout-20261203/RESULTS.md",
     "32-gd6-chan-va-co-lap": "Testbed_Online_Boutique/mitigation/README.md",
