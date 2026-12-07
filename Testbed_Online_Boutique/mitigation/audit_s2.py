@@ -26,6 +26,11 @@ def audit(run):
     require(len(state['cases'])==len(plan['cases'])==9,'Exactly nine planned conditions required')
     require([x['id'] for x in state['cases']]==[x['id'] for x in plan['cases']],'Case support differs')
     require(read(run/'application-before.json')==read(run/'application-after.json'),'Application changed')
+    if plan.get('cleanup_witness_required'):
+        for name in ['cleanup-witness.json','wrapper-cleanup-witness.json']:
+            require(read(run/name)['passed'],'Missing successful graceful cleanup witness')
+        require(read(run/'cleanup-witness.json')['observed_ns']<=state['finished_ns'],'Run finished before cleanup was witnessed')
+        require(sha(run/'source/frozen-core/model.json')==sha(LAB/'detection/results/v1/fitted.json'),'Archived fitted model differs from frozen model')
     require(sha(HERE/'frozen-core/model.json')==sha(LAB/'detection/results/v1/fitted.json'),'Original fitted model changed')
     for name,h in plan['sha256'].items():require(sha(run/'source'/name)==h,'Archived pilot implementation differs from protocol: '+name)
     policy=read(LAB/'detection/results/v2.1/policy.json');model=read(HERE/'frozen-core/model.json')
@@ -50,11 +55,13 @@ def audit(run):
     require(all(r['code']=='OK' for r in lines(static/'before.ndjson')+lines(static/'recovered.ndjson')),'Static baseline/recovery did not succeed')
     require(len(lines(static/'new-blocked.ndjson'))==5 and all(r['code']!='OK' for r in lines(static/'new-blocked.ndjson')),'Static new flow not denied')
     require(all(r['order_confirmed'] for r in lines(static/'shopping.ndjson')),'Real checkout broken during static policy')
+    require(len(lines(static/'before.ndjson'))==len(lines(static/'recovered.ndjson'))==len(lines(static/'shopping.ndjson'))==3,'Static baseline/checkout/recovery count differs')
     require(len(lines(static/'allowed.ndjson'))==3 and all(r['code']!='OK' for r in lines(static/'allowed.ndjson')),'L4 same-SA/different-label control missing')
     established=[r['code'] for r in lines(static/'persistent.ndjson') if r['started_ns']>=read(static/'acceptance.json')['policy_ack_ns']]
     require(established==read(static/'acceptance.json')['established_calls_started_after_ack'],'Established-channel summary differs from receipts')
     result=[];native_verified=0;mode_totals={};all_subjects=set()
     for case in state['cases']:
+        require(case['passed'] and all(case[k]==next(p for p in plan['cases'] if p['id']==case['id'])[k] for k in ['mode','round','node']),'Case metadata differs from registered condition')
         d=run/case['id'];src=read(d/'source-pod.json');uid=src['metadata']['uid'];require(uid not in all_subjects,'Source Pod reused across conditions');all_subjects.add(uid)
         require(src['spec']['serviceAccountName']=='default','Source identity unexpected')
         source=lines(d/'source.ndjson');approved=lines(d/'allowed.ndjson');orders=lines(d/'shopping.ndjson');recovered=lines(d/'recovered.ndjson')
@@ -72,6 +79,9 @@ def audit(run):
         for record in decisions:
             raw=evidence[record['raw_sha256']];native=raw['process_kprobe'];proc=native['process'];sock=next(a['sock_arg'] for a in native['args'] if 'sock_arg' in a)
             e=record['observation'];require(e['timestamp_ns']==timestamp(raw['time']) and e['pod_uid']==proc['pod']['uid']==uid,'Native time/UID differs')
+            require(native['policy_name']=='boutique-tcp-connect' and native['function_name'] in ['tcp_connect','tcp_sendmsg'],'Native hook differs')
+            require(e['event_type']==('tcp_connect_attempt' if native['function_name']=='tcp_connect' else 'tcp_send'),'Hook/event mapping differs')
+            require(record['source_uid']==uid and record['subject']==['boutique','default'],'Recorded source identity differs')
             require(e['binary']==proc.get('binary') and e['exec_id']==proc.get('exec_id') and proc['pod']['namespace']=='boutique','Native process identity differs')
             destination=ipaddress.ip_address(sock['daddr'])
             if isinstance(destination,ipaddress.IPv6Address) and destination.ipv4_mapped:destination=destination.ipv4_mapped
@@ -104,6 +114,7 @@ def audit(run):
         m['runs']+=1
         for name in ['source_success','source_failed','normal_rpc_success','real_checkout_success']:m[name]+=r[name]
     return {'passed':True,'scope':'S2 NetworkPolicy lab pilot, nine conditions; not complete live v2.1 or L7/mTLS authorization','run_id':state['run_id'],
+            'protocol_id':plan['protocol_id'],'graceful_cleanup_witness_required':bool(plan.get('cleanup_witness_required')),
             'mode_totals':mode_totals,'native_decisions_verified':native_verified,'actual_policy_creations_and_deletions_verified':True,'application_preserved':True,
             'static_established_after_ack_codes':established,'cases':result,
             'auditor_sha256':sha(Path(__file__)),'reference_sha256':sha(LAB/'detection/semantic_reference.py')}

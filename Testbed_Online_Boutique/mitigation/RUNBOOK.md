@@ -82,7 +82,7 @@ Adapter chỉ tự tác động Pod độc lập trong `boutique`, có annotatio
 
 Mỗi policy có owner/run ID, UID và lease 120 giây. Một timer systemd riêng xóa đúng UID khi hết hạn, ngay cả khi tiến trình collector/controller chết. Bản hiện hành đặt `AccuracySec=1s`, `RandomizedDelaySec=0`; đây là lịch hệ điều hành, không phải bảo đảm real-time cứng. Xóa sử dụng `DeleteOptions.preconditions.uid`: nếu tên policy được tái sử dụng với UID khác, API từ chối. Kết thúc bình thường rollback ngay rồi kiểm ba RPC hồi phục. Không xóa Pod ứng dụng.
 
-Số đo chín ca đã công bố thuộc protocol v2 ngày 04/12. Sau kiểm timer ngày 06/12, bản chạy lại hiện hành là **v3**, chỉ sửa độ chính xác timer. Đường quyết định/traffic không đổi, có kiểm thực API riêng cho expiry; chưa gán lại số đo v2 thành v3. Protocol v2 và source lúc đo vẫn nằm trong archive, auditor dùng snapshot đó. Không sửa hash v2 để chạy với source mới.
+Số đo chín ca đầu tiên thuộc protocol v2 ngày 04/12. V3 sửa timer/native-sidecar health; **bản hiện hành là v4**, thêm kiểm telemetry trước mutation, hoàn tác khi lỗi ghi lease/timer, cleanup có nhân chứng và yêu cầu baseline thực sự khỏe. Rule/model không đổi. V4 phải chạy đủ cohort mới; không gán số đo v2/v3 cho v4. Protocol cũ và source lúc đo vẫn nằm trong archive, auditor dùng snapshot đó. Không sửa hash protocol cũ để chạy với source mới.
 
 Chạy kiểm thử bổ sung sau pilot, trước khi cài mesh:
 
@@ -121,11 +121,22 @@ sudo python3 mitigation/setup_mesh.py --istioctl mitigation/bin/istioctl-1.32.1
 sudo python3 mitigation/launch_pilot.py mesh
 ```
 
+Nếu đã rollback template từ một setup thành công nhưng còn istiod/CRD của chính lab này, dùng snapshot setup đó để xác minh UID/template/version và tái inject:
+
+```bash
+sudo python3 mitigation/setup_mesh.py --istioctl mitigation/bin/istioctl-1.32.1 \
+  --reuse-control-plane runs/TEN_SETUP_THANH_CONG/snapshot.json
+```
+
 Chỉ chạy sau khi bộ NP hoàn tất và đã thu bằng chứng. Bộ NP yêu cầu môi trường không mesh; muốn tái hiện NP sau mesh phải rollback policy/template trước và xác nhận trạng thái sạch. Không trộn kết quả hai môi trường.
 
 Injection rollout tạo Pod checkout/payment mới với UID mới. Không lấy UID hiện tại đi sửa metadata của dataset GĐ4/GĐ5 cũ. Mesh còn thêm tiến trình Envoy và thay đổi đặc trưng kết nối; mô hình R5 học trên baseline không mesh chưa được chứng minh tương đương ở môi trường này. Nhánh live GĐ6 dùng rule danh tính S2; đánh giá R5/overhead khi có mesh cần cohort riêng ở GĐ7.
 
-Mesh pilot áp policy theo lịch để kiểm thực thi API; **không gọi đó là policy do detector tự sinh**. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh giữ cùng đối tượng gRPC channel ở client, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Envoy có thể drain/đổi TCP phía server; log lưu connection ID để thấy giới hạn này. Wrapper hiện dùng protocol mesh **v3**: sau khi xóa policy, ghi mọi probe hội tụ trong tối đa 30 giây, yêu cầu ba lần OK liên tiếp rồi kiểm thêm ba RPC đều OK. Khi giữ guard cuối lượt, cũng probe tới ba deny liên tiếp trong giới hạn 30 giây rồi kiểm thêm ba deny và năm checkout. Không bỏ lỗi hay RPC lọt trong hội tụ, không coi API ACK là datapath đã sẵn sàng. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua `rollback_mesh.py`, rồi STRICT theo UID/owner và template qua `setup_mesh.py --rollback runs/.../snapshot.json` sau khi đã gỡ các guard liên quan.
+Mesh pilot áp policy theo lịch để kiểm thực thi API; **không gọi đó là policy do detector tự sinh**. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh giữ cùng đối tượng gRPC channel ở client, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Envoy có thể drain/đổi TCP phía server; log lưu connection ID để thấy giới hạn này. Wrapper hiện dùng protocol mesh **v4**: giữ tiêu chí hội tụ v3 (30 giây, ba kết quả liên tiếp rồi probe kiểm thêm), thêm cleanup thật và thử đúng SA nhưng sai RPC path. Không bỏ lỗi hay RPC lọt trong hội tụ, không coi API ACK là datapath đã sẵn sàng. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua `rollback_mesh.py`, rồi STRICT theo UID/owner và template qua `setup_mesh.py --rollback runs/.../snapshot.json` sau khi đã gỡ các guard liên quan.
+
+Thử sai method dùng SA checkout hợp lệ nhưng gọi `/hipstershop.PaymentService/NotAnAllowedMethod`: khi chưa có authorization phải nhận `UNIMPLEMENTED` từ server (method không tồn tại), khi bật guard phải nhận `PERMISSION_DENIED` từ proxy. Đây là negative control có chủ đích, không tính là lỗi của luồng Charge hợp lệ. Mỗi vòng có ba lần trước và ba lần sau; auditor kiểm cả log proxy theo đúng peer/method.
+
+Sau guard smoke, có thể kiểm timer còn hoạt động khi tiến trình tạo policy chết đột ngột bằng `sudo python3 mitigation/run_crash_smoke.py`. Script chỉ cô lập Pod thử rảnh với lease 5 giây, SIGKILL đúng child của mình rồi chờ reaper độc lập; không kill ứng dụng hoặc Tetragon. Chỉ chạy trước mesh, khi không có lượt đo khác.
 
 Với gRPC, HTTP có thể vẫn là `200` khi RPC trả `PERMISSION_DENIED`. Đọc thêm gRPC status và chi tiết `rbac_access_denied...` tại Envoy, không suy từ HTTP 200 rằng thanh toán đã thành công. Biên nhận thành công của probe phải có mã OK và transaction UUID; checkout thật phải thấy trang xác nhận đơn hàng.
 
