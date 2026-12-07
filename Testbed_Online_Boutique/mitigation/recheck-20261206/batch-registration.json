@@ -1,0 +1,7 @@
+{
+  "sequencer_sha256": "d774f48aae811ef83c8558014c252860099e70a3bfdcc5082dd4c3c3d2a802ac",
+  "np_protocol_sha256": "098caabe26682024d8a331ac029d51c18d310ada330202d97afa6a7dc8da26e9",
+  "mesh_protocol_sha256": "984536919f02930031811a60ad969fa86435469e7d4e92597fbf9b0788e68f4e",
+  "stop_on_any_phase_failure": true,
+  "automatic_retries": false
+}
