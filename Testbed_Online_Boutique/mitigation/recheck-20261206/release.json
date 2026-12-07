@@ -1,0 +1,50 @@
+{
+  "status": "published",
+  "tag": "gd6-strict-recheck-20261207",
+  "release_url": "https://github.com/SonProCode/kernel-notes/releases/tag/gd6-strict-recheck-20261207",
+  "source_commit": "2ea4155bb4f9850ba74dece5632b7d9e6cd375bf",
+  "assets": [
+    {
+      "name": "gd6-guards-crash-full-rollback.tar.gz",
+      "size": 59226,
+      "digest": "sha256:b3879b435911f9eaef52fa83b552525bc6bb8544a3d0d4b700e952360580d26d",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/gd6-guards-crash-full-rollback.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-v4-failed.tar.gz",
+      "size": 1480042,
+      "digest": "sha256:3b0d287cc9c20597df11feede0f8fe8c42389eafa9e12a7df5ba7c482bf947e6",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/gd6-mesh-v4-failed.tar.gz"
+    },
+    {
+      "name": "gd6-mesh-v5-verified.tar.gz",
+      "size": 4341049,
+      "digest": "sha256:7b45f3c98d19d35b1ad3cb48373b2c8c200407d0d18997be6bd206f62fd11193",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/gd6-mesh-v5-verified.tar.gz"
+    },
+    {
+      "name": "gd6-np-v4-verified.tar.gz",
+      "size": 10007223,
+      "digest": "sha256:fd2d43415530cb000ba3ada4f1a9d910cf26eb6bd75efce20ee698f4323525a8",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/gd6-np-v4-verified.tar.gz"
+    },
+    {
+      "name": "gd6-recheck-source-and-reports.tar.gz",
+      "size": 140070,
+      "digest": "sha256:d197c7037621437306f800145f98657698be6e2b79600ec41e53882b7e1d3eb3",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/gd6-recheck-source-and-reports.tar.gz"
+    },
+    {
+      "name": "gd6-setup-and-failed-batch.tar.gz",
+      "size": 112587,
+      "digest": "sha256:c7fe60e5c8cd72d487fcf4e3fcde469672d635483ad95d1ff03e615a13dbdf7f",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/gd6-setup-and-failed-batch.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 586,
+      "digest": "sha256:8235f5e91d1f776758b7d790d40b1c3e29ce43374cc431ca40f155267e0efaa6",
+      "browser_download_url": "https://github.com/SonProCode/kernel-notes/releases/download/gd6-strict-recheck-20261207/SHA256SUMS.txt"
+    }
+  ]
+}
