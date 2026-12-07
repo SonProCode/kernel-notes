@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "scope": "S2 NetworkPolicy lab pilot, nine conditions; not complete live v2.1 or L7/mTLS authorization",
+  "run_id": "gd6-s2-20261207T083412Z-3941985",
+  "protocol_id": "gd6-s2-strict-recheck-v4-20261206",
+  "graceful_cleanup_witness_required": true,
+  "mode_totals": {
+    "observe": {
+      "runs": 3,
+      "source_success": 90,
+      "source_failed": 0,
+      "normal_rpc_success": 90,
+      "real_checkout_success": 54
+    },
+    "watch": {
+      "runs": 3,
+      "source_success": 90,
+      "source_failed": 0,
+      "normal_rpc_success": 90,
+      "real_checkout_success": 54
+    },
+    "auto": {
+      "runs": 3,
+      "source_success": 3,
+      "source_failed": 87,
+      "normal_rpc_success": 90,
+      "real_checkout_success": 54
+    }
+  },
+  "native_decisions_verified": 540,
+  "actual_policy_creations_and_deletions_verified": true,
+  "application_preserved": true,
+  "static_established_after_ack_codes": [
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK",
+    "OK"
+  ],
+  "cases": [
+    {
+      "case_id": "r1-observe",
+      "mode": "observe",
+      "source_success": 30,
+      "source_failed": 0,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 0,
+      "checkout_http_p95_ms": 128.8980469107628,
+      "latency": null
+    },
+    {
+      "case_id": "r1-watch",
+      "mode": "watch",
+      "source_success": 30,
+      "source_failed": 0,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 148,
+      "checkout_http_p95_ms": 127.00850307010114,
+      "latency": null
+    },
+    {
+      "case_id": "r1-auto",
+      "mode": "auto",
+      "source_success": 1,
+      "source_failed": 29,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 34,
+      "checkout_http_p95_ms": 112.9846170078963,
+      "latency": {
+        "decision_to_api_ack_ms": 483.754585,
+        "raw_event_to_decision_wall_ms": 1137.846942,
+        "first_failed_rpc_completion_minus_ack_wall_ms": 388.479508,
+        "note": "Cross-node wall-clock deltas approximate; RPC failure completion includes request deadline and probe cadence, not exact datapath activation time"
+      }
+    },
+    {
+      "case_id": "r2-auto",
+      "mode": "auto",
+      "source_success": 1,
+      "source_failed": 29,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 34,
+      "checkout_http_p95_ms": 102.8066121507436,
+      "latency": {
+        "decision_to_api_ack_ms": 441.278379,
+        "raw_event_to_decision_wall_ms": 208.736249,
+        "first_failed_rpc_completion_minus_ack_wall_ms": 1355.297902,
+        "note": "Cross-node wall-clock deltas approximate; RPC failure completion includes request deadline and probe cadence, not exact datapath activation time"
+      }
+    },
+    {
+      "case_id": "r2-observe",
+      "mode": "observe",
+      "source_success": 30,
+      "source_failed": 0,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 0,
+      "checkout_http_p95_ms": 95.73168307542801,
+      "latency": null
+    },
+    {
+      "case_id": "r2-watch",
+      "mode": "watch",
+      "source_success": 30,
+      "source_failed": 0,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 145,
+      "checkout_http_p95_ms": 97.27082098834217,
+      "latency": null
+    },
+    {
+      "case_id": "r3-watch",
+      "mode": "watch",
+      "source_success": 30,
+      "source_failed": 0,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 145,
+      "checkout_http_p95_ms": 102.87887696176767,
+      "latency": null
+    },
+    {
+      "case_id": "r3-auto",
+      "mode": "auto",
+      "source_success": 1,
+      "source_failed": 29,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 34,
+      "checkout_http_p95_ms": 102.21682512201369,
+      "latency": {
+        "decision_to_api_ack_ms": 447.358856,
+        "raw_event_to_decision_wall_ms": 635.186485,
+        "first_failed_rpc_completion_minus_ack_wall_ms": 924.051882,
+        "note": "Cross-node wall-clock deltas approximate; RPC failure completion includes request deadline and probe cadence, not exact datapath activation time"
+      }
+    },
+    {
+      "case_id": "r3-observe",
+      "mode": "observe",
+      "source_success": 30,
+      "source_failed": 0,
+      "normal_rpc_success": 30,
+      "real_checkout_success": 18,
+      "rollback_rpc_success": 3,
+      "native_alerts_verified": 0,
+      "checkout_http_p95_ms": 122.22858611494303,
+      "latency": null
+    }
+  ],
+  "auditor_sha256": "4b9585ebccab6b927d4ab6a883b92ceff9472145f9ec88d87aa0ea1be5842e82",
+  "reference_sha256": "cec68c00cd497a887063b39177faf07b3065f3a306b88907b3bade7d8abe55e4"
+}

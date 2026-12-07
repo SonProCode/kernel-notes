@@ -1,6 +1,6 @@
 # GĐ6: từ phát hiện tới chặn và cô lập
 
-**Đang hậu kiểm nghiêm ngặt v4:** protocol đăng ký 06/12, thu mới từ 07/12/2026 theo yêu cầu chạy lại. Đã rollback thực tế và qua 19 kiểm tra mã; chín ca NP mới đang chạy. Guard API tạm gỡ để đo môi trường không sidecar, sẽ dựng lại sau các kiểm tra. Kết quả v2/v3 dưới đây là lịch sử đã công bố, chưa dùng thay kết quả v4. [Kế hoạch/điểm sửa v4](recheck-20261206/PLAN.md).
+**Hậu kiểm ngày 07/12/2026 đã đạt: NP v4 đủ 9/9 ca, API v5 đủ 3/3 vòng, 19 kiểm tra mã, 3 negative fixtures cho auditor, guard/SIGKILL/TTL và rollback thực tế.** Đã sửa lỗi ở đường thất bại/cleanup và giả định hội tụ giữa các caller; giữ nguyên lượt API v4 lỗi, không sửa model GĐ5. [Báo cáo kiểm lại và từng lỗi đã sửa](RECHECK-RESULTS.md) · [Bản tổng hợp máy đọc](recheck-20261206/review-summary.json) · [Lab hiện tại](recheck-20261206/cluster-final.json).
 
 Cập nhật 06/12/2026. **GĐ6 đã triển khai và kiểm chứng pilot S2:** NetworkPolicy đủ chín ca; mTLS/phân quyền API đủ ba vòng mới; guard/TTL và hậu kiểm độc lập đạt. Ba lượt auto NP chặn 87/90 RPC nguồn thử, giữ 270/270 RPC hợp lệ và 162/162 checkout thành công. Mesh giữ 90/90 RPC hợp lệ, 15/15 checkout trong ba vòng và năm checkout kiểm thêm khi giữ guard. Có RPC còn lọt trong lúc policy hội tụ; xem báo cáo để hiểu đúng phạm vi.
 

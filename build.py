@@ -123,7 +123,7 @@ def read(slug):
     source = LAB_SOURCES[slug]
     text = (ROOT/source).read_text(encoding="utf-8-sig")
     if slug == "32-gd6-chan-va-co-lap":
-        for name in ["RESULTS.md", "RUNBOOK.md"]:
+        for name in ["RECHECK-RESULTS.md", "RESULTS.md", "RUNBOOK.md"]:
             text += "\n\n" + (ROOT/"Testbed_Online_Boutique/mitigation"/name).read_text(encoding="utf-8-sig")
     if slug == "28-gd5-luat-phat-hien":
         text += "\n\n" + (ROOT/"Testbed_Online_Boutique/detection/RESULTS.md").read_text(encoding="utf-8").replace("# Kết quả", "## Kết quả", 1)

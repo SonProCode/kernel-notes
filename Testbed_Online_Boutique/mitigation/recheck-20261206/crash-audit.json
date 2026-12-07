@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "run_id": "gd6-crash-1796633957520811295",
+  "creating_process_killed_before_expiry": true,
+  "returncode": -9,
+  "policy_uid": "add440f6-ee32-49b9-b6dc-61aa67d5b8ea",
+  "independent_expiry_seconds": 6.023434307,
+  "graceful_cleanup_verified": true,
+  "scope": "5s lease on idle opt-in Pod, actual quarantine implementation; not a SIGKILL of every component in the controller stack",
+  "auditor_sha256": "4e45aa698110138eef5c8cde1c2dd021c7f42286e653f0e65f9f2580033fe872"
+}

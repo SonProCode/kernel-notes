@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "run_id": "gd6-guards-1796633857411557915",
+  "native_optout_alerts_checked": 25,
+  "optout_rpc_success": 5,
+  "independent_ttl_seconds_observed": 6.01676827,
+  "policy_uid_checked": "be72613a-a340-4d10-b2ad-aea050afa298",
+  "stale_uid_and_wrong_delete_api_tests_passed": true,
+  "limit": "Rejection tests rely on pinned runner execution/acceptance; not a full API audit log",
+  "auditor_sha256": "c09d7ea833458fcb679c0f62b2d7a7f7f0f8009ffae2cb119a12b9e893ed4ef1"
+}

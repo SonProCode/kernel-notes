@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "run_id": "gd6-mesh-1796634521680281830",
+  "protocol_id": "gd6-mesh-strict-recheck-v5-20261207",
+  "graceful_cleanup_witness_required": true,
+  "scope": "Three scheduled mTLS/L7 authorization canaries; not detector-triggered AuthorizationPolicy or a formal performance benchmark",
+  "rounds": [
+    {
+      "round": 1,
+      "source_ok": 4,
+      "source_permission_denied": 26,
+      "allowed_sa_unlisted_method_checked": true,
+      "approved_caller_baseline_transition_codes": [
+        "UNIMPLEMENTED",
+        "UNIMPLEMENTED",
+        "UNIMPLEMENTED"
+      ],
+      "approved_rpc_success": 30,
+      "real_checkout_success": 5,
+      "rollback_success": 3,
+      "server_rbac_denials_in_interval": 26,
+      "recovery_convergence_ms": 14230.787859,
+      "recovery_transition_codes": [
+        "PERMISSION_DENIED",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "accepted_server_connections": [
+        "58"
+      ],
+      "denied_server_connections": [
+        "63"
+      ],
+      "same_server_connection_success_then_denied": [],
+      "channel_scope": "Client holds one logical gRPC channel; Envoy can drain/replace underlying server TCP connections. No same-TCP revocation assertion."
+    },
+    {
+      "round": 2,
+      "source_ok": 4,
+      "source_permission_denied": 26,
+      "allowed_sa_unlisted_method_checked": true,
+      "approved_caller_baseline_transition_codes": [
+        "UNIMPLEMENTED",
+        "UNIMPLEMENTED",
+        "UNIMPLEMENTED"
+      ],
+      "approved_rpc_success": 30,
+      "real_checkout_success": 5,
+      "rollback_success": 3,
+      "server_rbac_denials_in_interval": 26,
+      "recovery_convergence_ms": 14226.761812,
+      "recovery_transition_codes": [
+        "PERMISSION_DENIED",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "accepted_server_connections": [
+        "69"
+      ],
+      "denied_server_connections": [
+        "76"
+      ],
+      "same_server_connection_success_then_denied": [],
+      "channel_scope": "Client holds one logical gRPC channel; Envoy can drain/replace underlying server TCP connections. No same-TCP revocation assertion."
+    },
+    {
+      "round": 3,
+      "source_ok": 4,
+      "source_permission_denied": 26,
+      "allowed_sa_unlisted_method_checked": true,
+      "approved_caller_baseline_transition_codes": [
+        "PERMISSION_DENIED",
+        "UNIMPLEMENTED",
+        "UNIMPLEMENTED",
+        "UNIMPLEMENTED"
+      ],
+      "approved_rpc_success": 30,
+      "real_checkout_success": 5,
+      "rollback_success": 3,
+      "server_rbac_denials_in_interval": 26,
+      "recovery_convergence_ms": 14026.476355,
+      "recovery_transition_codes": [
+        "PERMISSION_DENIED",
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "accepted_server_connections": [
+        "83"
+      ],
+      "denied_server_connections": [
+        "90"
+      ],
+      "same_server_connection_success_then_denied": [],
+      "channel_scope": "Client holds one logical gRPC channel; Envoy can drain/replace underlying server TCP connections. No same-TCP revocation assertion."
+    }
+  ],
+  "plaintext_rejected": 3,
+  "business_preserved": true,
+  "deployed_guard_checked": true,
+  "auditor_sha256": "e6fc511ae18aefe02f63526fe70764272f7421a3099bcc095b1d4d1c3fe34bf1"
+}

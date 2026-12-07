@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "assessment_windows_utc": "2026-12-07T09:16:40.629929+00:00",
+  "scope": "GD6 strict functional recheck: NP v4 and Mesh v5, frozen S2 detector only",
+  "unit_fault_tests_passed": 19,
+  "independent_auditor_negative_fixtures_rejected": 3,
+  "np_conditions_passed": 9,
+  "native_np_alerts_independently_verified": 540,
+  "mesh_rounds_passed": 3,
+  "allowed_sa_wrong_method_checked_each_round": true,
+  "real_sigkill_reaper_passed": true,
+  "actual_full_rollback_and_redeployment_passed": true,
+  "strict_graceful_cleanup_witnesses_passed": true,
+  "frozen_gd5_files_unchanged": 196,
+  "unexpected_errors_in_certified_np_v4_and_mesh_v5_runs": 0,
+  "retained_failed_attempts": [
+    {
+      "run": "gd6-mesh-1796634057506908754",
+      "reason": "Approved caller retained old method filter after source caller recovered; first unlisted baseline RPC denied, next two UNIMPLEMENTED. Original v4 failed, not relabeled."
+    }
+  ],
+  "final_activation_probe_codes": [
+    "OK",
+    "PERMISSION_DENIED",
+    "PERMISSION_DENIED",
+    "PERMISSION_DENIED"
+  ],
+  "reports_sha256": {
+    "np-audit.json": "277f54d3f410905528a1f26a80c4b9da4c2da9b6f32833377a944fd26489b124",
+    "mesh-audit.json": "4ec787033d51832fbc73f51b4f589f7886be56d4926b817deacbc195a0b7f5c1",
+    "guard-audit.json": "cd7bfc5907a44fdf0598357273561b33f23b57599c55245da7bc513be5328a84",
+    "crash-audit.json": "4f9319e78fb27accb72c0c33c626ba7bb388460112f22b0c433f9c4fc8b39d5b",
+    "auditor-negative-tests.json": "3cb8b5398603912cf80f0b0aba8a70806465cab2140fcff5cf25131dbbbd1d81",
+    "rollback-and-redeploy-audit.json": "1f3afd10c2165febf43b1bc3c63b528e6b6dfe594094e9c7901c198ea1e9c446"
+  },
+  "limits": [
+    "Finite tested lab conditions, not a universal zero-error guarantee",
+    "No instant revocation on every existing TCP connection; all transition outcomes retained",
+    "NP automatic response remains opt-in S2 only; R5/ancestry offline",
+    "SIGKILL test uses actual quarantine with a 5s lease on an idle fixture; API/systemd availability still required",
+    "NP v5 is a current-source manifest, not a relabeling of nine NP v4 cases",
+    "Not a seed-controlled GD7 performance benchmark"
+  ]
+}

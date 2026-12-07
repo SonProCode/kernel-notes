@@ -1,0 +1,331 @@
+{
+  "observed_vm_ns": 1796635119269722443,
+  "nodes": [
+    {
+      "name": "lab-cp",
+      "conditions": {
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      }
+    },
+    {
+      "name": "lab-w1",
+      "conditions": {
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      }
+    },
+    {
+      "name": "lab-w2",
+      "conditions": {
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      }
+    }
+  ],
+  "boutique_pods": [
+    {
+      "name": "adservice-cb86f4674-zkfcj",
+      "uid": "5dd4a844-850f-4fb5-bc53-8f041878866f",
+      "node": "lab-w1",
+      "service_account": "adservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice@sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8"
+        }
+      ]
+    },
+    {
+      "name": "cartservice-5d6d477c97-f7k2b",
+      "uid": "1a0e8eb7-716e-40c0-a2f1-e0d69e65168a",
+      "node": "lab-w1",
+      "service_account": "cartservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice@sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e"
+        }
+      ]
+    },
+    {
+      "name": "checkoutservice-54858ccdf5-gp947",
+      "uid": "6d82fa42-41a2-46a1-aad0-cf250120feff",
+      "node": "lab-w1",
+      "service_account": "checkoutservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice@sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f"
+        },
+        {
+          "name": "istio-proxy",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "docker.io/istio/proxyv2@sha256:1fff279f1949f8739496a194dd7ea73745303f6d20d0abff5d7fdb7ce5411384"
+        }
+      ]
+    },
+    {
+      "name": "currencyservice-5cf4f495cc-hhl4q",
+      "uid": "8ab7cb8f-b111-4517-b041-684aefc1b2af",
+      "node": "lab-w2",
+      "service_account": "currencyservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice@sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74"
+        }
+      ]
+    },
+    {
+      "name": "emailservice-6f4778fcc9-cznjr",
+      "uid": "d1584920-71c9-4269-8741-ee81c56f0ba7",
+      "node": "lab-w2",
+      "service_account": "emailservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 4,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice@sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade"
+        }
+      ]
+    },
+    {
+      "name": "frontend-74744cf5cf-ddkqg",
+      "uid": "0bfba602-dfd1-496e-9083-79a24c405b58",
+      "node": "lab-w1",
+      "service_account": "frontend",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend@sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483"
+        }
+      ]
+    },
+    {
+      "name": "paymentservice-5456b7b968-4tm8z",
+      "uid": "7b15ee78-73fc-4ab3-a27b-2ff2d00e6a69",
+      "node": "lab-w2",
+      "service_account": "paymentservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice@sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602"
+        },
+        {
+          "name": "istio-proxy",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "docker.io/istio/proxyv2@sha256:1fff279f1949f8739496a194dd7ea73745303f6d20d0abff5d7fdb7ce5411384"
+        }
+      ]
+    },
+    {
+      "name": "productcatalogservice-77df4f5655-45t24",
+      "uid": "547bbbac-77a5-42eb-8230-e9bc6a67d315",
+      "node": "lab-w2",
+      "service_account": "productcatalogservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice@sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5"
+        }
+      ]
+    },
+    {
+      "name": "recommendationservice-595cd688cf-wrgfd",
+      "uid": "9cfe11ca-451f-459b-92b9-ac1ffd69b511",
+      "node": "lab-w2",
+      "service_account": "recommendationservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice@sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9"
+        }
+      ]
+    },
+    {
+      "name": "redis-cart-76f69bb74-86jxn",
+      "uid": "e51dba7c-2a6c-41f4-8bf4-4706950198f1",
+      "node": "lab-w1",
+      "service_account": "default",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "redis",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "docker.io/library/redis@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3"
+        }
+      ]
+    },
+    {
+      "name": "shippingservice-59dbdddc8c-bw7dp",
+      "uid": "8840078b-43b0-41f5-97aa-a0a88725c220",
+      "node": "lab-w2",
+      "service_account": "shippingservice",
+      "experiment": false,
+      "terminating": false,
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "restarts": 0,
+          "image_id": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice@sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4"
+        }
+      ]
+    }
+  ],
+  "networkpolicies": [],
+  "authorizationpolicies": [
+    {
+      "apiVersion": "security.istio.io/v1",
+      "kind": "AuthorizationPolicy",
+      "metadata": {
+        "annotations": {
+          "lab.kernel-notes.io/owner": "gd6-mesh-1796634521680281830"
+        },
+        "creationTimestamp": "2026-12-07T09:16:10Z",
+        "generation": 1,
+        "name": "gd6-pay-auth-301d0e0c1e5d436c",
+        "namespace": "boutique",
+        "resourceVersion": "1013026",
+        "uid": "fd83e249-a880-41db-8ff9-34d7f28c010d"
+      },
+      "spec": {
+        "action": "ALLOW",
+        "rules": [
+          {
+            "from": [
+              {
+                "source": {
+                  "serviceAccounts": [
+                    "boutique/checkoutservice"
+                  ]
+                }
+              }
+            ],
+            "to": [
+              {
+                "operation": {
+                  "methods": [
+                    "POST"
+                  ],
+                  "paths": [
+                    "/hipstershop.PaymentService/Charge"
+                  ],
+                  "ports": [
+                    "50051"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "selector": {
+          "matchLabels": {
+            "app": "paymentservice"
+          }
+        }
+      }
+    }
+  ],
+  "peerauthentications": [
+    {
+      "apiVersion": "security.istio.io/v1",
+      "kind": "PeerAuthentication",
+      "metadata": {
+        "annotations": {
+          "lab.kernel-notes.io/owner": "gd6-mesh-1796634521680281830"
+        },
+        "creationTimestamp": "2026-12-07T09:09:26Z",
+        "generation": 1,
+        "name": "gd6-payment-strict",
+        "namespace": "boutique",
+        "resourceVersion": "1012497",
+        "uid": "2f470e80-97be-4e0e-adb4-e12798aae575"
+      },
+      "spec": {
+        "mtls": {
+          "mode": "STRICT"
+        },
+        "selector": {
+          "matchLabels": {
+            "app": "paymentservice"
+          }
+        }
+      }
+    }
+  ],
+  "loadgenerator_replicas": 0,
+  "tetragon_agents": [
+    {
+      "name": "tetragon-68mlr",
+      "ready": true,
+      "restarts": {
+        "export-stdout": 0,
+        "tetragon": 0
+      }
+    },
+    {
+      "name": "tetragon-jhpf4",
+      "ready": true,
+      "restarts": {
+        "export-stdout": 0,
+        "tetragon": 0
+      }
+    }
+  ],
+  "istiod_ready_replicas": 1,
+  "top_nodes": "NAME     CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   \nlab-cp   203m         5%       2020Mi          52%         \nlab-w1   112m         2%       2084Mi          53%         \nlab-w2   108m         2%       1936Mi          49%         \n",
+  "rollback_check_only": {
+    "check_only": true,
+    "can_rollback": true,
+    "source_run": "gd6-mesh-1796634521680281830",
+    "setup_run": "gd6-mesh-setup-1796634003680521967",
+    "checked_ns": 1796635119101890758
+  }
+}

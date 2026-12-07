@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_rollback_run": "gd6-rollback-1796567899566154496",
+  "old_setup_run": "gd6-mesh-setup-1796565375940181948",
+  "new_setup_run": "gd6-mesh-setup-1796634003680521967",
+  "actual_policy_removal_verified": true,
+  "application_sidecars_removed_before_np": true,
+  "exact_original_templates_restored": true,
+  "deployment_uids_preserved": true,
+  "reinjection_settled_with_two_ready_pods": true,
+  "rollback_record_sha256": "8e30cb63b55086d340d9e5f6a90156e65a8d757649e8c0ab9eba3346da28f323",
+  "note": "Compared pre-NP API snapshot and old/new setup snapshots; current protected-state health is checked separately after API trials."
+}

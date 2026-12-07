@@ -11,7 +11,7 @@ def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--asset',type=Path,action='append',required=True);ap.add_argument('--recheck',action='store_true');a=ap.parse_args()
-    target=M/'recheck-20261206' if a.recheck else M;tag='gd6-strict-recheck-v4-20261207' if a.recheck else TAG
+    target=M/'recheck-20261206' if a.recheck else M;tag='gd6-strict-recheck-20261207' if a.recheck else TAG
     required=['np-audit.json','mesh-audit.json','guard-audit.json','crash-audit.json','review-summary.json'] if a.recheck else ['results-np-v2.json','results-mesh-v3.json','results-guards.json']
     for name in required:
         if not read(target/name)['passed']:raise ValueError('Required audit has not passed: '+name)
@@ -23,8 +23,8 @@ def main():
     body='GĐ6 pilot S2: NetworkPolicy collector/watch/auto × 3; mTLS + AuthorizationPolicy × 3; guards/TTL/rollback. Giữ cả lượt NP v1 lỗi. Có raw telemetry, policy witnesses, client receipts và source/protocol. Đây là pilot, chưa phải benchmark cuối GĐ7.\n\nGD6_EVIDENCE_VERSION=1'
     marker='GD6_EVIDENCE_VERSION=1';title='GĐ6: S2 tự động cô lập và phân quyền API'
     if a.recheck:
-        marker='GD6_STRICT_RECHECK_V4=1';title='GĐ6: hậu kiểm nghiêm ngặt và chạy lại v4'
-        body='Đăng ký protocol 06/12, thu mới 07/12/2026: 19 kiểm tra mã, rollback thực tế, 9 ca NP và 3 vòng API mới, SIGKILL/TTL, sai RPC method với đúng SA, cleanup và auditor độc lập. Giữ lỗi/giới hạn; chưa phải benchmark GĐ7.\n\n'+marker
+        marker='GD6_STRICT_RECHECK=1';title='GĐ6: hậu kiểm 07/12, NP v4 và API v5'
+        body='Đăng ký NP v4 06/12, thu mới 07/12/2026; API v5 đăng ký trước acquisition mới sau khi giữ lượt mesh v4 lỗi. Có 19 kiểm tra mã, rollback thực tế, 9 ca NP, 3 vòng API, SIGKILL/TTL, sai RPC method với đúng SA, cleanup và auditor độc lập. Giữ mọi chuyển tiếp/giới hạn; chưa phải benchmark GĐ7.\n\n'+marker
     response=s.get(f'https://api.github.com/repos/{github.REPOSITORY}/releases/tags/{tag}',timeout=30)
     if response.status_code==404:release=github.api(s,'POST','/releases',json={'tag_name':tag,'target_commitish':commit,'name':title,'body':body,'draft':True})
     else:

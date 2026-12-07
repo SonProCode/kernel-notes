@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "source_run": "gd6-s2-20261207T083412Z-3941985",
+  "source_evidence_modified": false,
+  "negative_fixtures": [
+    {
+      "case": "normal_rpc_failure",
+      "rejected": true,
+      "reason": "Approved RPC or recovery failed"
+    },
+    {
+      "case": "cleanup_not_confirmed",
+      "rejected": true,
+      "reason": "Missing successful graceful cleanup witness"
+    },
+    {
+      "case": "native_reference_missing",
+      "rejected": true,
+      "reason": "Decision raw references missing"
+    }
+  ]
+}

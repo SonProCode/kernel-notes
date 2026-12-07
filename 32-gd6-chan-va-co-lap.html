@@ -5,9 +5,9 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 31 · LAB THỰC TẾ · GĐ6 · Mitigation · 28 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 31 · LAB THỰC TẾ · GĐ6 · Mitigation · 35 PHÚT ĐỌC</div>
 <h1>GĐ6 · Từ cảnh báo đến chặn và cô lập</h1><p>Pilot S2 thực tế: Tetragon → rule → cô lập nguồn, mTLS/phân quyền API, rollback và cách tự tái hiện.</p></header>
-<div class="shell reading"><article class="prose"><p><strong>Đang hậu kiểm nghiêm ngặt v4:</strong> protocol đăng ký 06/12, thu mới từ 07/12/2026 theo yêu cầu chạy lại. Đã rollback thực tế và qua 19 kiểm tra mã; chín ca NP mới đang chạy. Guard API tạm gỡ để đo môi trường không sidecar, sẽ dựng lại sau các kiểm tra. Kết quả v2/v3 dưới đây là lịch sử đã công bố, chưa dùng thay kết quả v4. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/PLAN.md">Kế hoạch/điểm sửa v4</a>.</p>
+<div class="shell reading"><article class="prose"><p><strong>Hậu kiểm ngày 07/12/2026 đã đạt: NP v4 đủ 9/9 ca, API v5 đủ 3/3 vòng, 19 kiểm tra mã, 3 negative fixtures cho auditor, guard/SIGKILL/TTL và rollback thực tế.</strong> Đã sửa lỗi ở đường thất bại/cleanup và giả định hội tụ giữa các caller; giữ nguyên lượt API v4 lỗi, không sửa model GĐ5. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/RECHECK-RESULTS.md">Báo cáo kiểm lại và từng lỗi đã sửa</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/review-summary.json">Bản tổng hợp máy đọc</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/cluster-final.json">Lab hiện tại</a>.</p>
 <p>Cập nhật 06/12/2026. <strong>GĐ6 đã triển khai và kiểm chứng pilot S2:</strong> NetworkPolicy đủ chín ca; mTLS/phân quyền API đủ ba vòng mới; guard/TTL và hậu kiểm độc lập đạt. Ba lượt auto NP chặn 87/90 RPC nguồn thử, giữ 270/270 RPC hợp lệ và 162/162 checkout thành công. Mesh giữ 90/90 RPC hợp lệ, 15/15 checkout trong ba vòng và năm checkout kiểm thêm khi giữ guard. Có RPC còn lọt trong lúc policy hội tụ; xem báo cáo để hiểu đúng phạm vi.</p>
 <p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/RESULTS.md">Kết quả và giới hạn</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/RUNBOOK.md">Hướng dẫn từng bước cho người mới</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/results-np-v2.json">Báo cáo máy đọc</a>.</p>
 <p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/cluster-final.json">Trạng thái lab sau triển khai</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/results-mesh-v3.json">Hậu kiểm mesh</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/IMPLEMENTATION-NOTES.md">Nhật ký từng bước</a> · <a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd6-s2-pilot-v1-20261206">Tải toàn bộ bằng chứng</a>.</p>
@@ -80,6 +80,152 @@ sudo python3 mitigation/00-preflight.py
 <p>Script chỉ đọc trạng thái Kubernetes và ghi một thư mục <code>runs/gd6-preflight-...</code> mới. Nó không cài Istio, không bật loadgenerator và không apply manifest ứng viên. <code>ready_for_pilot=true</code> nghĩa là có thể bắt đầu thiết kế/thử pilot; <code>networkpolicy_enforcement_verified=false</code> nhắc rằng vẫn phải xác minh đường truyền thực tế.</p>
 <p><strong>Kết quả bước chuẩn bị đã thực hiện:</strong> <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/preflight-20261204.json">preflight</a> đạt: ba node Ready, hai agent khỏe, loadgenerator=0; chưa có NetworkPolicy trong boutique và chưa có API security của Istio. RAM quan sát: lab-cp 1.825 MiB, w1 2.387 MiB, w2 1.963 MiB. Đây là số đo lúc kiểm tra, chưa phải cam kết đủ tài nguyên cho mọi cấu hình mesh. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/candidate-server-dry-run.json">Server-side dry-run</a> của manifest L4 được API chấp nhận; policy chưa được lưu và chưa được đo hiệu lực chặn.</p>
 <p>Đoạn trên là ảnh chụp <strong>trước pilot</strong>, giữ làm lịch sử. Trạng thái hiện hành đã có istiod, proxy checkout/payment và guard payment; xem <code>cluster-final.json</code>. Responder auto được chạy có thời hạn trong thử nghiệm; không để một tiến trình auto chặn vô thời hạn sau đo. Guard API tĩnh được giữ, các policy cô lập tạm đã dọn.</p>
+<h1 id="hau-kiem-nghiem-ngat-gd6-va-chay-lai-ngay-07-12-2026">Hậu kiểm nghiêm ngặt GĐ6 và chạy lại ngày 07/12/2026</h1>
+<p><strong>Đợt mới đã đạt bộ kiểm đã đăng ký: NP v4 đủ 9/9 ca, API v5 đủ 3/3 vòng, 19 kiểm tra mã, guard thực API, SIGKILL/TTL, rollback thật và auditor độc lập. Không ghi nhận lỗi script hoặc lỗi của các RPC/checkout hợp lệ trong hai cohort được nghiệm thu.</strong> Có một lượt API v4 lỗi được giữ nguyên, và có RPC chuyển tiếp còn lọt khi policy hội tụ; không đổi chúng thành kết quả tốt.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/review-summary.json">Bản tổng hợp máy đọc</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/PLAN.md">Kế hoạch gốc</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/run-index.json">Index các run</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/cluster-final.json">Trạng thái lab sau kiểm</a>.</p>
+<h2 id="1-nhung-gi-da-sua-sau-khi-kiem-lai-code">1. Những gì đã sửa sau khi kiểm lại code</h2>
+<table>
+<thead>
+<tr>
+<th>Vấn đề</th>
+<th>Cách sửa và bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Có thể ghi completed khi Pod còn Terminating</td>
+<td>Runner chờ cleanup tự nhiên có deadline, lưu nhân chứng rồi mới hoàn tất. Wrapper cũng chờ; quá hạn phải fail. Không dùng force delete.</td>
+</tr>
+<tr>
+<td>Baseline có thể tự so với chính trạng thái unready</td>
+<td>Kiểm đủ container ứng dụng/native sidecar và không Terminating trước khi nhận baseline.</td>
+</tr>
+<tr>
+<td>Telemetry có thể mất hoặc event cũ đi trong lúc gọi API</td>
+<td>Gate lại ngay trước mutation. Nếu lỗi xuất hiện trong khi create đang diễn ra, rollback đúng UID sau ACK, ghi aborted; không nhận action đó là thành công.</td>
+</tr>
+<tr>
+<td>Lỗi ghi lease/đăng ký timer có thể để policy vừa tạo</td>
+<td>Bọc cả bước persistence/timer trong hoàn tác UID. Thử lỗi disk và systemd bằng fault injection.</td>
+</tr>
+<tr>
+<td>Collector khởi động dở có thể che lỗi ban đầu khi close</td>
+<td>Đóng được trước khi thread chính tồn tại; close lặp lại an toàn.</td>
+</tr>
+<tr>
+<td>Probe còn chạy hoặc xóa Pod theo tên có thể không an toàn</td>
+<td>Dừng probe còn hoạt động, xóa Pod bằng UID precondition, kiểm dọn sạch trước khi chốt. JSON được ghi bằng replace nguyên tử.</td>
+</tr>
+</tbody>
+</table>
+<p>Chín test guard và mười test runtime đều đạt trên lab-cp. API/process của nhóm test mã được mock; bằng chứng thực trên cluster nằm ở cohort và smoke tests bên dưới. Một lần đầu test fixture thiếu trường <code>name</code>; log được giữ trong lịch sử, fixture đã sửa và chạy lại 19/19 đạt. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/test_guards.py.log">Log test guard</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/test_runtime_safety.py.log">log runtime</a>.</p>
+<h2 id="2-da-rollback-that-roi-dung-lai">2. Đã rollback thật rồi dựng lại</h2>
+<p>Đã gỡ đúng AuthorizationPolicy/PeerAuthentication của deployment cũ và phục hồi hai template checkout/payment bằng UID/template preconditions. API snapshot trước cohort NP xác nhận không còn guard hoặc sidecar ứng dụng. Đối chiếu snapshot trước/sau cho thấy <strong>template gốc phục hồi chính xác</strong>, Deployment UID giữ nguyên. Sau smoke tests, đã tái inject hai sidecar bằng successful setup snapshot; hai Pod mới Ready trước khi thử API. Istiod/CRD được giữ, không purge cluster.</p>
+<p>Đây là rollback thực thi, khác với check-only. Sau deployment cuối còn chạy check-only lần nữa để xác nhận hiện vẫn có thể hoàn nguyên đúng tài nguyên. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/rollback-and-redeploy-audit.json">Hậu kiểm rollback/redeploy</a>.</p>
+<h2 id="3-networkpolicy-v4-chin-ca-moi">3. NetworkPolicy v4: chín ca mới</h2>
+<p>Run <code>gd6-s2-20261207T083412Z-3941985</code>. Protocol đăng ký 06/12, thu 07/12; toàn bộ nguồn được tạo mới, không lấy ca tốt từ các lượt trước.</p>
+<table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th style="text-align: right;">Ca đạt</th>
+<th style="text-align: right;">RPC nguồn thành công</th>
+<th style="text-align: right;">RPC nguồn bị chặn</th>
+<th style="text-align: right;">RPC đúng quyền thành công</th>
+<th style="text-align: right;">Checkout thật thành công</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">90/90</td>
+<td style="text-align: right;">54/54</td>
+</tr>
+<tr>
+<td>Watch</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">90/90</td>
+<td style="text-align: right;">54/54</td>
+</tr>
+<tr>
+<td>Auto</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">90/90</td>
+<td style="text-align: right;">54/54</td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi auto có một RPC thành công trước phản ứng; sau ACK + 3 giây mọi lần thử còn lại bị chặn. Cả 27 RPC hồi phục của chín ca đều OK. Auditor kiểm <strong>540 cảnh báo</strong> với SHA-256 của dòng Tetragon gốc, UID, identity và rule tham chiếu độc lập; kiểm policy ADDED/DELETED thực tế, selector đúng nguồn và cleanup. 196 file baseline GĐ5 không đổi.</p>
+<p>Canary L4 vẫn có 27 RPC trên channel cũ thành công sau khi thêm ingress policy. Giới hạn kết nối cũ được giữ nguyên trong báo cáo, không coi là khả năng thu hồi mà NP chưa chứng minh. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/np-audit.json">Báo cáo NP v4</a>.</p>
+<p>Auditor cũng được thử trên <strong>bản sao</strong> dữ liệu: sửa RPC hợp lệ thành timeout, bỏ xác nhận cleanup, và làm mất tham chiếu raw. Cả ba bản sai đều bị từ chối; dữ liệu nguồn không bị sửa. <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/auditor-negative-tests.json">Kết quả negative fixtures</a>.</p>
+<h2 id="4-guard-va-tien-trinh-bi-sigkill">4. Guard và tiến trình bị SIGKILL</h2>
+<ul>
+<li>Opt-out: có 25 cảnh báo nhưng không cô lập, năm RPC vẫn OK.</li>
+<li>Pod cùng tên nhưng UID mới: từ chối snapshot UID cũ trước mutation. API từ chối xóa policy bằng UID sai.</li>
+<li>Hàm quarantine thật, lease 5 giây: reaper xóa đúng UID sau khoảng <strong>6,017 giây</strong>.</li>
+<li>Một thử riêng tạo quarantine cho Pod rảnh rồi <code>SIGKILL</code> đúng tiến trình tạo policy <strong>trước expiry</strong>. Reaper độc lập vẫn xóa đúng UID sau khoảng <strong>6,023 giây</strong>; Pod thử được dọn sạch, ứng dụng không đổi.</li>
+</ul>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/guard-audit.json">Hậu kiểm guard</a> · <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/crash-audit.json">Hậu kiểm SIGKILL</a>. Thử SIGKILL này dùng lease ngắn trên helper tạo policy, không phải phá mọi thành phần trong toàn bộ stack. Reaper vẫn phụ thuộc API server/systemd hoạt động; chưa chứng minh HA khi cả control plane mất.</p>
+<h2 id="5-vi-sao-api-v4-loi-va-can-v5">5. Vì sao API v4 lỗi và cần v5?</h2>
+<p>V4 thêm phép thử quan trọng: <strong>đúng SA checkout nhưng sai method</strong>. Khi không authorization, method không tồn tại phải trả UNIMPLEMENTED; khi bật guard phải trả PERMISSION_DENIED từ RBAC.</p>
+<p>Vòng 1 qua. Ở vòng 2, caller nguồn đã gọi Charge OK sau rollback, nhưng caller checkout gọi method ngoài allowlist lại nhận <code>PERMISSION_DENIED → UNIMPLEMENTED → UNIMPLEMENTED</code>. Nó còn giữ kết nối upstream với bộ lọc cũ. Lượt <code>gd6-mesh-1796634057506908754</code> được giữ là <strong>failed</strong>, cleanup sạch; không lấy vòng 1 ghép sang v5.</p>
+<p>Ví dụ dễ hiểu: A và B có hai kết nối khác nhau. A hồi phục chưa có nghĩa B đã cập nhật. V5 giữ cùng deadline 30 giây, nhưng ghi riêng probe của B tới ba UNIMPLEMENTED liên tiếp, rồi mới chạy ba baseline chính thức. Mọi kết quả cũ đều lưu. Không giảm tiêu chí thành công của Charge hoặc checkout, không sửa rule/model. V5 được đăng ký trước khi thu ba vòng mới.</p>
+<h2 id="6-api-v5-ba-vong-moi-dat">6. API v5: ba vòng mới đạt</h2>
+<p>Run <code>gd6-mesh-1796634521680281830</code>, đủ ba vòng, trạng thái completed sau cleanup và auditor độc lập đạt.</p>
+<table>
+<thead>
+<tr>
+<th>Vòng</th>
+<th style="text-align: right;">RPC nguồn thành công trước/trong đổi policy</th>
+<th style="text-align: right;">RPC nguồn PermissionDenied</th>
+<th style="text-align: right;">RPC đúng SA</th>
+<th style="text-align: right;">Checkout khi bật guard</th>
+<th>Sai method, đúng SA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">30/30 OK</td>
+<td style="text-align: right;">5/5</td>
+<td>3 UNIMPLEMENTED trước, 3 PermissionDenied sau</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">30/30 OK</td>
+<td style="text-align: right;">5/5</td>
+<td>3 UNIMPLEMENTED trước, 3 PermissionDenied sau</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">30/30 OK</td>
+<td style="text-align: right;">5/5</td>
+<td>3 UNIMPLEMENTED trước, 3 PermissionDenied sau</td>
+</tr>
+</tbody>
+</table>
+<p>Riêng các probe hội tụ caller checkout: vòng 1/2 đều ba UNIMPLEMENTED; vòng 3 có một PermissionDenied cũ rồi ba UNIMPLEMENTED. Dữ liệu đó vẫn giữ, giúp thấy v5 xử lý đúng hiện tượng đã làm v4 fail.</p>
+<p>Ba vòng có peer SAN/mTLS đúng SA và log RBAC deny theo đúng method tại Envoy; ba lần plaintext ngoài mesh đều thất bại. Khi rollback, cả ba vòng ghi <code>PermissionDenied → OK → OK → OK</code>, đạt ổn định khoảng <strong>14,03–14,23 giây</strong>, rồi ba RPC kiểm thêm đều OK. Thời gian có pacing/exec, không phải timestamp chính xác của thay đổi datapath.</p>
+<p>Guard cuối lượt cũng phải đạt ba deny liên tiếp trước khi giữ lại; còn một RPC OK trong chuyển tiếp được lưu. Sau đó ba RPC nguồn kiểm thêm đều deny và năm checkout kiểm thêm đều thành công. Client giữ đối tượng gRPC channel, còn TCP phía Envoy có thể đổi; không khẳng định chặn tức thì trên mọi TCP cũ.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/mitigation/recheck-20261206/mesh-audit.json">Báo cáo API v5</a>.</p>
+<h2 id="7-trang-thai-lab-va-pham-vi-ket-luan">7. Trạng thái lab và phạm vi kết luận</h2>
+<p>Ba node Ready, hai Tetragon agent khỏe và không restart, một istiod Ready, 11 Pod ứng dụng khỏe. Không còn Pod thử hoặc NP cô lập tạm; loadgenerator=0. Giữ một STRICT và một ALLOW đúng SA/method ở payment. Check-only rollback deployment mới đạt.</p>
+<p><strong>Bản đã nghiệm thu là NP v4 + API v5.</strong> Manifest NP v5 chỉ khớp source hiện hành sau đổi wrapper/mesh; không gọi bộ chín ca v4 là số đo v5. Mọi source lúc đo nằm trong archive riêng.</p>
+<p>Kết luận áp dụng cho các ca đã thực thi trong lab, không phải bảo đảm mọi tình huống đều không thể lỗi. Responder tự động vẫn chỉ cho S2/nguồn opt-in; ancestry/R5 vẫn offline. RPC chuyển tiếp, giới hạn kết nối cũ, Locust chưa khóa seed và benchmark GĐ7 được ghi riêng. Đợt kiểm lại không tự chuyển sang GĐ7.</p>
+<p><a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd6-strict-recheck-20261207">GitHub Release hậu kiểm</a> cung cấp log, source, protocol, checksum và cả lượt API v4 lỗi.</p>
 <h1 id="ket-qua-gd6-pilot-s2">Kết quả GĐ6: pilot S2</h1>
 <h2 id="networkpolicy-da-thuc-thi-va-hau-kiem">NetworkPolicy: đã thực thi và hậu kiểm</h2>
 <p>Run <code>gd6-s2-20261204T055544Z-2191921</code>, protocol <code>gd6-s2-np-pilot-v2-20261204</code>. <strong>Chín ca đủ, cleanup không lỗi, auditor độc lập đạt.</strong> Ba vòng dùng thứ tự observe/watch/auto thay đổi, mỗi ca tạo nguồn mới. Vòng 1/3 ở w1, vòng 2 ở w2. Locust gốc 10 users chạy nền, warm-up toàn lượt 120 giây; RPC mới mỗi lần, deadline 3 giây, chu kỳ tối thiểu 2 giây. Đây là pilot, chưa phải benchmark cuối GĐ7.</p>
@@ -300,7 +446,7 @@ python Testbed_Online_Boutique/mitigation/audit_s2.py DUONG_DAN_RUN_DA_GIAI_NEN 
 <p>NetworkPolicy có <code>Ingress</code> và <code>Egress</code> rỗng chọn <strong>một label ngẫu nhiên riêng của nguồn</strong>. Hiệu quả là cắt lưu lượng được policy này cô lập theo trạng thái NetworkPolicy của lab. Kubernetes cộng quyền giữa các policy; pilot yêu cầu ban đầu không có policy khác. Không đem kết quả này áp cho cluster đã có allow-all.</p>
 <p>Adapter chỉ tự tác động Pod độc lập trong <code>boutique</code>, có annotation <code>lab.kernel-notes.io/allow-quarantine=true</code>, UID vẫn còn đúng, selector chỉ trúng một Pod, không hostNetwork và không thuộc controller. Các danh tính checkout/frontend/payment được bảo vệ. Đây là phạm vi opt-in của lab; không phải controller sản xuất đã bảo vệ mọi workload.</p>
 <p>Mỗi policy có owner/run ID, UID và lease 120 giây. Một timer systemd riêng xóa đúng UID khi hết hạn, ngay cả khi tiến trình collector/controller chết. Bản hiện hành đặt <code>AccuracySec=1s</code>, <code>RandomizedDelaySec=0</code>; đây là lịch hệ điều hành, không phải bảo đảm real-time cứng. Xóa sử dụng <code>DeleteOptions.preconditions.uid</code>: nếu tên policy được tái sử dụng với UID khác, API từ chối. Kết thúc bình thường rollback ngay rồi kiểm ba RPC hồi phục. Không xóa Pod ứng dụng.</p>
-<p>Số đo chín ca đầu tiên thuộc protocol v2 ngày 04/12. V3 sửa timer/native-sidecar health; <strong>bản hiện hành là v4</strong>, thêm kiểm telemetry trước mutation, hoàn tác khi lỗi ghi lease/timer, cleanup có nhân chứng và yêu cầu baseline thực sự khỏe. Rule/model không đổi. V4 phải chạy đủ cohort mới; không gán số đo v2/v3 cho v4. Protocol cũ và source lúc đo vẫn nằm trong archive, auditor dùng snapshot đó. Không sửa hash protocol cũ để chạy với source mới.</p>
+<p>Số đo chín ca đầu tiên thuộc protocol v2 ngày 04/12. V3 sửa timer/native-sidecar health; <strong>NP đã đo lại đủ bằng v4</strong>, thêm kiểm telemetry trước mutation, hoàn tác khi lỗi ghi lease/timer, cleanup có nhân chứng và baseline thực sự khỏe. Rule/model không đổi. Wrapper hiện dùng manifest NP v5 để khớp source hiện hành sau đổi phần mesh; enforcement NP không đổi nhưng chưa gọi bộ chín ca v4 là số đo v5. Protocol cũ/source lúc đo nằm trong archive; không sửa hash protocol cũ để chạy với source mới.</p>
 <p>Chạy kiểm thử bổ sung sau pilot, trước khi cài mesh:</p>
 <pre><code class="language-bash">sudo python3 mitigation/run_guard_smoke.py
 </code></pre>
@@ -328,8 +474,9 @@ sudo python3 mitigation/launch_pilot.py mesh
 </code></pre>
 <p>Chỉ chạy sau khi bộ NP hoàn tất và đã thu bằng chứng. Bộ NP yêu cầu môi trường không mesh; muốn tái hiện NP sau mesh phải rollback policy/template trước và xác nhận trạng thái sạch. Không trộn kết quả hai môi trường.</p>
 <p>Injection rollout tạo Pod checkout/payment mới với UID mới. Không lấy UID hiện tại đi sửa metadata của dataset GĐ4/GĐ5 cũ. Mesh còn thêm tiến trình Envoy và thay đổi đặc trưng kết nối; mô hình R5 học trên baseline không mesh chưa được chứng minh tương đương ở môi trường này. Nhánh live GĐ6 dùng rule danh tính S2; đánh giá R5/overhead khi có mesh cần cohort riêng ở GĐ7.</p>
-<p>Mesh pilot áp policy theo lịch để kiểm thực thi API; <strong>không gọi đó là policy do detector tự sinh</strong>. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh giữ cùng đối tượng gRPC channel ở client, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Envoy có thể drain/đổi TCP phía server; log lưu connection ID để thấy giới hạn này. Wrapper hiện dùng protocol mesh <strong>v4</strong>: giữ tiêu chí hội tụ v3 (30 giây, ba kết quả liên tiếp rồi probe kiểm thêm), thêm cleanup thật và thử đúng SA nhưng sai RPC path. Không bỏ lỗi hay RPC lọt trong hội tụ, không coi API ACK là datapath đã sẵn sàng. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua <code>rollback_mesh.py</code>, rồi STRICT theo UID/owner và template qua <code>setup_mesh.py --rollback runs/.../snapshot.json</code> sau khi đã gỡ các guard liên quan.</p>
+<p>Mesh pilot áp policy theo lịch để kiểm thực thi API; <strong>không gọi đó là policy do detector tự sinh</strong>. Tự động hóa đã được kiểm ở nhánh NP. Ba vòng mesh giữ cùng đối tượng gRPC channel ở client, có thử TLS plaintext, caller hợp lệ, checkout thật và hồi phục. Envoy có thể drain/đổi TCP phía server; log lưu connection ID để thấy giới hạn này. Wrapper hiện dùng protocol mesh <strong>v5</strong>: giữ tiêu chí hội tụ 30 giây/ba kết quả liên tiếp rồi probe kiểm thêm; có cleanup thật, thử đúng SA nhưng sai RPC path và ghi riêng hội tụ baseline của caller đó. Không bỏ lỗi hay RPC lọt trong hội tụ, không coi API ACK là datapath đã sẵn sàng. Sau thành công, script giữ STRICT + ALLOW ở payment, dọn probe và đưa Locust về 0. Khi lỗi nó gỡ policy của mình; mesh vẫn còn để kiểm tra. Rollback policy bằng đúng file lease qua <code>rollback_mesh.py</code>, rồi STRICT theo UID/owner và template qua <code>setup_mesh.py --rollback runs/.../snapshot.json</code> sau khi đã gỡ các guard liên quan.</p>
 <p>Thử sai method dùng SA checkout hợp lệ nhưng gọi <code>/hipstershop.PaymentService/NotAnAllowedMethod</code>: khi chưa có authorization phải nhận <code>UNIMPLEMENTED</code> từ server (method không tồn tại), khi bật guard phải nhận <code>PERMISSION_DENIED</code> từ proxy. Đây là negative control có chủ đích, không tính là lỗi của luồng Charge hợp lệ. Mỗi vòng có ba lần trước và ba lần sau; auditor kiểm cả log proxy theo đúng peer/method.</p>
+<p>Hai caller có thể giữ hai kết nối upstream khác nhau. Sau khi xóa policy, caller nguồn gọi Charge thành công chưa chứng minh caller checkout đã hết bộ lọc method cũ. V5 ghi probe chuyển tiếp của caller checkout đến ba UNIMPLEMENTED liên tiếp trong 30 giây, rồi mới đo ba baseline chính thức; mọi PermissionDenied cũ vẫn được giữ. Không dùng hồi phục của một caller suy ra cả mesh đã hội tụ.</p>
 <p>Sau guard smoke, có thể kiểm timer còn hoạt động khi tiến trình tạo policy chết đột ngột bằng <code>sudo python3 mitigation/run_crash_smoke.py</code>. Script chỉ cô lập Pod thử rảnh với lease 5 giây, SIGKILL đúng child của mình rồi chờ reaper độc lập; không kill ứng dụng hoặc Tetragon. Chỉ chạy trước mesh, khi không có lượt đo khác.</p>
 <p>Với gRPC, HTTP có thể vẫn là <code>200</code> khi RPC trả <code>PERMISSION_DENIED</code>. Đọc thêm gRPC status và chi tiết <code>rbac_access_denied...</code> tại Envoy, không suy từ HTTP 200 rằng thanh toán đã thành công. Biên nhận thành công của probe phải có mã OK và transaction UUID; checkout thật phải thấy trang xác nhận đơn hàng.</p>
 <p>Pilot cố định fixture và nội dung RPC theo chỉ số request; Locust nền giữ cấu hình 10 users/rate 1 và hành trình mẫu. Locust nền chưa khóa random seed, nên chuỗi hành trình không giống từng request giữa các ca. Không dùng pilot này để suy ra overhead nhân quả; cohort hiệu năng GĐ7 cần kiểm soát nguồn tải/seed và thời gian warm-up riêng.</p>
@@ -363,6 +510,16 @@ sudo k3s kubectl -n boutique logs deployment/loadgenerator --tail=30
 <li><a href="#3-thu-tu-trien-khai">3. Thứ tự triển khai</a></li>
 <li><a href="#4-dieu-kien-nghiem-thu-pilot-s2">4. Điều kiện nghiệm thu pilot S2</a></li>
 <li><a href="#5-chay-buoc-chuan-bi">5. Chạy bước chuẩn bị</a></li>
+<li><a href="#hau-kiem-nghiem-ngat-gd6-va-chay-lai-ngay-07-12-2026">Hậu kiểm nghiêm ngặt GĐ6 và chạy lại ngày 07/12/2026</a><ul>
+<li><a href="#1-nhung-gi-da-sua-sau-khi-kiem-lai-code">1. Những gì đã sửa sau khi kiểm lại code</a></li>
+<li><a href="#2-da-rollback-that-roi-dung-lai">2. Đã rollback thật rồi dựng lại</a></li>
+<li><a href="#3-networkpolicy-v4-chin-ca-moi">3. NetworkPolicy v4: chín ca mới</a></li>
+<li><a href="#4-guard-va-tien-trinh-bi-sigkill">4. Guard và tiến trình bị SIGKILL</a></li>
+<li><a href="#5-vi-sao-api-v4-loi-va-can-v5">5. Vì sao API v4 lỗi và cần v5?</a></li>
+<li><a href="#6-api-v5-ba-vong-moi-dat">6. API v5: ba vòng mới đạt</a></li>
+<li><a href="#7-trang-thai-lab-va-pham-vi-ket-luan">7. Trạng thái lab và phạm vi kết luận</a></li>
+</ul>
+</li>
 <li><a href="#ket-qua-gd6-pilot-s2">Kết quả GĐ6: pilot S2</a><ul>
 <li><a href="#networkpolicy-da-thuc-thi-va-hau-kiem">NetworkPolicy: đã thực thi và hậu kiểm</a><ul>
 <li><a href="#thoi-gian-phan-ung-quan-sat-duoc">Thời gian phản ứng quan sát được</a></li>

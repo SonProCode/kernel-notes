@@ -1,0 +1,17 @@
+{
+  "registered_date": "2026-12-06",
+  "acquisition_date": "2026-12-07",
+  "np_run": "gd6-s2-20261207T083412Z-3941985",
+  "np_unit": "boutique-gd6-recheck-np-v4",
+  "batch_run": "gd6-strict-batch-1796633015509115498",
+  "batch_unit": "boutique-gd6-strict-batch-v4",
+  "guard_run": "gd6-guards-1796633857411557915",
+  "crash_run": "gd6-crash-1796633957520811295",
+  "new_setup_run": "gd6-mesh-setup-1796634003680521967",
+  "mesh_run": "gd6-mesh-1796634521680281830",
+  "actual_rollback_run": "gd6-rollback-1796567899566154496",
+  "previous_setup_snapshot": "gd6-mesh-setup-1796565375940181948/snapshot.json",
+  "release_tag_planned": "gd6-strict-recheck-20261207",
+  "failed_mesh_v4_run": "gd6-mesh-1796634057506908754",
+  "mesh_unit": "boutique-gd6-recheck-mesh-v5"
+}
