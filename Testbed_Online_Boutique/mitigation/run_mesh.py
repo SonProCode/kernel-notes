@@ -65,6 +65,16 @@ def main():
         for round_no in range(1,4):
             health(baseline);d=out/('r'+str(round_no));d.mkdir();adapter=LiveS2(d,run,'watch');adapter.start();time.sleep(2)
             before=finish(probe(badname,'charge',payment,3,d/'before.ndjson',True));need(all(r['code']=='OK' for r in before),'Wrong-SA mTLS caller not allowed in authorization-off control')
+            # Each caller can retain a different upstream HTTP/2 connection.
+            # Source recovery does not prove the approved caller has dropped its
+            # old method-filtering listener. Observe that caller's convergence too.
+            deadline=time.monotonic()+30;method_transition=[];streak=0;method_begin=time.time_ns()
+            while streak<3:
+                need(time.monotonic()<deadline,'Approved caller unlisted-method baseline did not converge within 30 seconds')
+                trial=finish(probe(goodname,'unlisted_method',payment,1,d/('unlisted-baseline-transition-'+str(len(method_transition))+'.ndjson')))[0]
+                method_transition.append(trial);streak=streak+1 if trial['code']=='UNIMPLEMENTED' else 0
+            need(time.monotonic()<=deadline,'Approved caller method baseline completed outside convergence bound')
+            save(d/'unlisted-baseline-convergence.json',{'observation_started_ns':method_begin,'stable_ns':time.time_ns(),'receipts':method_transition,'expected_code':'UNIMPLEMENTED','required_consecutive_results':3,'deadline_seconds':30})
             unlisted=finish(probe(goodname,'unlisted_method',payment,3,d/'unlisted-before.ndjson'));need(all(r['code']=='UNIMPLEMENTED' for r in unlisted),'Unlisted method baseline did not reach the gRPC server')
             start_ns=time.time_ns();jobs=[probe(badname,'charge',payment,30,d/'source-persistent.ndjson',True),probe(goodname,'charge',payment,30,d/'approved-persistent.ndjson',True)]
             time.sleep(6);lease=authorization(run,d,ttl=120);time.sleep(3)

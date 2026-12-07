@@ -1,0 +1,53 @@
+{
+  "protocol_id": "gd6-mesh-strict-recheck-v5-20261207",
+  "rounds": 3,
+  "scope": "Scheduled L7 canaries, not detector-triggered; automatic response tested in separate NP pilot",
+  "persistent_calls_per_round": 30,
+  "rpc_deadline_seconds": 3,
+  "interval_seconds": 2,
+  "settle_seconds": 3,
+  "strict_positive_controls": true,
+  "keep_protected_payment_after_success": true,
+  "istio": "1.32.1",
+  "distribution_sha256": "8bacf029d2aa34503d0af3ed90e4fb1d2721d461840aa4557c0e858a0e3abb50",
+  "istioctl_sha256": "174aa1945b0a1ce8512c0cba81205e26602991522a5290b06b531ca801f63f8f",
+  "sha256": {
+    "setup_mesh.py": "99c8f8669ee83ecf40c8b76b60edf8776fd53757beab2a059ed29fe4c4f3bb37",
+    "mesh_policy.py": "791ad160cae25d64e23bf14ef763dcab307f5c319494cdf2cb5a4fed5ea4dac2",
+    "rollback_mesh.py": "c6b55a184ab9daf29f9e16c891cab53f1e861de132d9607fbdc3f7d5bd936226",
+    "run_mesh.py": "37a1fe69f577457af9c129e6d2f269438e6017b403fd2285e79fa6c242c2703f",
+    "gd6_common.py": "2d62e1c13ae45ae8729d5689b696f7070460793413a7002bf1c288d22a59d5f1",
+    "live_s2.py": "4678ee7b3052661947bc5cf02003bcac6d263f1da4a3a90c1404b94798ef9f86",
+    "probe_client.py": "1503d8709fb300248f121f24c8bd6bfdf9637736a806fbc035d0d68beef0114b",
+    "run_s2.py": "d04adb52838412230101b2b1d2f1c6e8217a4d44c9af3c8cd8d4f741b3e08339",
+    "manifests/istio-minimal.yaml": "239afdbbf9b3893d40556e9d0a5307fa4ae8f1997c3a3df3130add746a524106",
+    "launch_pilot.py": "c8c2c36c9fb6eda4ae875e4a3fac45a12f11c1acc8060e90879cb3f90eb86887",
+    "run_guard_smoke.py": "93426cbf3d443c4fc6795a899e89a483188d3ce4318217553f313d036aa4f278",
+    "run_crash_smoke.py": "dc70be487c820e06d2deb46e474ee7cea393888e569d0822ff6a1a16015b261a",
+    "test_runtime_safety.py": "f407fcc2e41810c0cb74b99195f491a9569f54ec04e630f193d098f9d94f3d4a"
+  },
+  "revision_note": "Before first mesh execution, 2026-12-06: explicit timer AccuracySec=1s/RandomizedDelaySec=0 after supplementary real-API TTL test exposed default 1-minute coalescing.",
+  "native_sidecar_health": "Account for restartPolicy=Always sidecars in initContainerStatuses; regular completed init containers excluded",
+  "parent_protocol": "gd6-mesh-strict-recheck-v4-20261206",
+  "change_reason": "Mesh v4 retained as failed: round2 approved caller unlisted method returned PermissionDenied then two Unimplemented although source caller already recovered. Add bounded per-caller/per-method baseline convergence before the unchanged three baseline probes. No detector/model/NP enforcement change.",
+  "rollback_convergence_seconds": 30,
+  "rollback_required_consecutive_successes": 3,
+  "acquisition_policy": "Mesh: three new rounds, no v4 rounds carried. NP: v5 manifest for current runner hashes only; certified nine-condition dataset remains v4.",
+  "final_activation_convergence_seconds": 30,
+  "final_required_consecutive_denials": 3,
+  "cleanup_witness_required": true,
+  "background_locust_random_seed_locked": false,
+  "unlisted_rpc_path_control": {
+    "allowed_subject": "boutique/checkoutservice",
+    "method": "/hipstershop.PaymentService/NotAnAllowedMethod",
+    "before": "UNIMPLEMENTED",
+    "during": "PERMISSION_DENIED",
+    "calls_each_round_each_phase": 3
+  },
+  "per_caller_method_baseline_convergence": {
+    "seconds": 30,
+    "consecutive_expected_results": 3,
+    "expected": "UNIMPLEMENTED",
+    "all_transitions_retained": true
+  }
+}

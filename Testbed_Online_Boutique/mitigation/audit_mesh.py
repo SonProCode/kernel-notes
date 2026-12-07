@@ -64,12 +64,16 @@ def audit(run):
                 if isinstance(r,dict) and r.get('path')==method and r.get('peer')=='spiffe://cluster.local/ns/boutique/sa/checkoutservice' and before[0]['started_ns']-10**9<=timestamp(r['start'])<=blocked[-1]['time_ns']+2*10**9:method_logs.append(r)
             need(any(r.get('grpc') in ['Unimplemented','12'] and r.get('details')=='via_upstream' for r in method_logs),'Server did not witness unlisted-method baseline')
             need(any(r.get('grpc') in ['PermissionDenied','7'] and 'rbac_access_denied' in r.get('details','') for r in method_logs),'Server did not witness unlisted-method RBAC rejection')
+            if plan.get('per_caller_method_baseline_convergence'):
+                method_state=read(d/'unlisted-baseline-convergence.json')
+                need(method_state['stable_ns']-method_state['observation_started_ns']<=30*10**9 and len(method_state['receipts'])>=3 and all(r['code']=='UNIMPLEMENTED' for r in method_state['receipts'][-3:]),'Approved caller baseline did not converge within the registered bound')
             unlisted_checked=True
         need(not read(d/'adapter-stats.json')['error'],'Native collector failed')
         converge=read(d/'recovery-convergence.json');need(converge['stable_ns']-converge['delete_ack_ns']<=30*10**9,'Recovery exceeded bounded convergence measurement')
         need(len(converge['receipts'])>=3 and all(r['code']=='OK' for r in converge['receipts'][-3:]),'Recovery did not reach three consecutive successful probes')
         result.append({'round':rec['round'],'source_ok':sum(r['code']=='OK' for r in source),'source_permission_denied':sum(r['code']=='PERMISSION_DENIED' for r in source),
                        'allowed_sa_unlisted_method_checked':unlisted_checked,
+                       'approved_caller_baseline_transition_codes':[r['code'] for r in read(d/'unlisted-baseline-convergence.json')['receipts']] if plan.get('per_caller_method_baseline_convergence') else None,
                        'approved_rpc_success':len(good),'real_checkout_success':len(orders),'rollback_success':len(rows(d/'recovered.ndjson')),
                        'server_rbac_denials_in_interval':sum(r['grpc'] in ['PermissionDenied','7'] and 'rbac_access_denied' in r['details'] for r in bad),
                        'recovery_convergence_ms':(converge['stable_ns']-converge['delete_ack_ns'])/1e6,'recovery_transition_codes':[r['code'] for r in converge['receipts']],
