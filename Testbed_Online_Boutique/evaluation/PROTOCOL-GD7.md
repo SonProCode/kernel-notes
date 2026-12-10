@@ -1,6 +1,6 @@
 # GĐ7 · Protocol đánh giá tổng thể (bản nháp v0)
 
-> **Trạng thái:** bản nháp, **chưa duyệt, chưa viết code đo, chưa chạy gì trên lab**. Ngày soạn: 10/12/2026.
+> **Trạng thái:** **v1 — đóng băng ngày 10/12/2026**, trước khi thu số đo chính thức. SHA-256 của protocol và mọi công cụ nằm trong `protocol-v1-manifest.json`. Sửa sau thời điểm này phải tạo v2; lượt đã chạy giữ nguyên.
 > Khi người thực hiện duyệt xong các mục ở phần [Quyết định cần chốt](#quyet-dinh-can-chot), bản này được đóng băng thành v1 (ghi SHA-256) **trước** khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.
 
 ## GĐ7 để làm gì?
@@ -113,8 +113,9 @@ Throughput ở đây là thông lượng đạt được với 10 users cố đ�
 
 ## 4. Khối D · Độ trễ phát hiện và phản ứng (S2 live)
 
-- Điều kiện C3, responder chế độ `auto`; mỗi ca là một Pod actor **mới**, opt-in, SA `default`; xen kẽ w1/w2. Tải L1 chạy nền.
-- **10 ca** (đề xuất). Mỗi ca: RPC `Charge` mới mỗi 2 s, deadline 3 s, 30 lần như GĐ6.
+- **Điều kiện: C1 + responder `auto`** (Tetragon bật, **không mesh**). *Đính chính v0.1:* bản v0 ghi C3, nhưng Pod actor không có sidecar nên STRICT mTLS ở payment sẽ chặn ngay ở bước TLS, trước khi NetworkPolicy kịp phản ứng → không đo được độ trễ cô lập. GĐ6 cũng đo NP trong môi trường không mesh vì lý do này.
+- Công cụ: chạy lại **nguyên vẹn** `mitigation/run_s2.py` của GĐ6 với protocol mới `evaluation/gd7-d-protocol.json` (cùng mã nguồn, cùng hash, cùng tiêu chí nghiệm thu; chỉ đổi danh sách ca). Mỗi ca là một Pod actor **mới**, opt-in, SA `default`; xen kẽ w1/w2; Locust gốc 10 users chạy nền như GĐ6.
+- **10 ca auto**. Mỗi ca: RPC `Charge` mới mỗi 2 s, deadline 3 s, 30 lần như GĐ6. Phân tích bằng `evaluation/latency_d.py` (chỉ đọc kết quả).
 - Dòng thời gian mỗi ca:
 
 ```
@@ -140,8 +141,10 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 | Trạng thái | Kỳ vọng (giả thuyết, cần đo) |
 |---|---|
 | B0 · không bảo vệ (C1) | ~11/11 service, Charge OK |
-| B1 · chỉ guard mesh (C2) | TCP có thể vẫn 11/11, nhưng Charge bị `PermissionDenied` → giảm ở tầng API cho payment |
-| B2 · sau khi NP cô lập tự động (C3 auto) | 0/11 service |
+| B1 · chỉ guard mesh (C2) | TCP có thể vẫn 11/11, nhưng Charge thất bại (actor không có sidecar nên bị STRICT mTLS từ chối) → giảm ở tầng API cho payment |
+| B2 · sau khi NP cô lập tự động (C1 + responder auto) | 0/11 service; sau rollback trở lại như B0 |
+
+Công cụ: `evaluation/blast_run.py --state B0|B1|B2`. Ở B2, chính các RPC `Charge` của actor kích hoạt rule S2 → responder cô lập → quét lại 22 đích trong thời hạn lease → gỡ policy → quét lần nữa để kiểm hồi phục.
 
 - Mỗi trạng thái 3 lần. Báo: số service chạm được, % giảm so với B0, và riêng hành động nhạy cảm (Charge).
 - Đây là phạm vi tiếp cận **của một Pod actor**, không mô phỏng attacker chiếm thêm Pod khác.
@@ -154,14 +157,31 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 - Lượt lỗi được giữ nguyên và ghi "failed" kèm lý do; chạy lại là lượt mới, không ghép phần đẹp.
 - Một lượt thử nghiệm công cụ (pilot ngắn ở C2) được chạy trước và **không tính** vào kết quả.
 
-## 7. Việc cần làm trước khi đo
+## 7. Công cụ (thư mục `evaluation/`)
+
+| File | Vai trò | Thay đổi cluster? |
+|---|---|---|
+| `gd7_common.py` | Đọc trạng thái lab, phân loại C0/C1/C2, truy vấn Prometheus | Không |
+| `conditions.py` | `status`, `goto C0/C1/C2` (có `--check-only`) | Có, có lưu trước/sau và kiểm UID |
+| `perf_run.py` | Một lượt đo khối P (Locust tạm, seed 42, ghim w1) | Chỉ tạo/xóa Pod Locust tạm |
+| `perf_summary.py`, `perf_aggregate.py` | Tính p50/p95/p99, throughput, CPU/RAM; tổng hợp trung vị (min–max) | Không |
+| `gd7-d-protocol.json` + `mitigation/run_s2.py` | Khối D, 10 ca auto | Như GĐ6 (Pod tạm, NP có lease) |
+| `latency_d.py` | Dòng thời gian từng ca khối D | Không |
+| `blast_run.py`, `blast_client.py` | Khối B | Pod actor tạm; B2 có NP lease |
+| `test_gd7.py` | Test offline | Không |
+
+## 7b. Việc cần làm trước khi đo
 
 1. Viết script: chuyển điều kiện (có `--check-only`), chạy lượt đo P, xuất số liệu Prometheus, khối B, phân tích độ lệch offline; tận dụng `run_s2.py`/`live_s2.py` cho khối D bằng protocol JSON mới.
 2. Test không cần lab (giống 19 test GĐ6) + chạy thử khô (dry-run) không đổi cluster.
 3. Pilot ngắn, sửa công cụ nếu cần, rồi đóng băng protocol v1 (SHA-256).
 4. Đo chính thức: P → D → B. Viết báo cáo kết quả, bảng, biểu đồ; cập nhật website.
 
-## Quyết định cần chốt
+## Quyết định đã chốt (10/12/2026)
+
+Người thực hiện đồng ý triển khai GĐ7 theo các phương án đề xuất dưới đây (Q1–Q6). Bản này là **v0.1**: v0 + đính chính điều kiện của khối D/B2 + công cụ đo. Sẽ đóng băng v1 (SHA-256) sau khi pilot các khối đạt.
+
+## Quyết định cần chốt (bảng gốc của v0)
 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
@@ -175,3 +195,28 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 ## Ghi chú đính chính
 
 Số độ trễ S2 trong bảng mục 2 lấy trực tiếp từ `mitigation/recheck-20261206/np-audit.json` (3 ca auto): sự kiện → quyết định 208,7 / 635,2 / 1.137,8 ms; quyết định → ACK 441,3 / 447,4 / 483,8 ms; ACK → RPC lỗi đầu 388,5 / 924,1 / 1.355,3 ms. Đây là chênh lệch đồng hồ giữa các node, chỉ mang tính gần đúng.
+
+## Nhật ký pilot trước khi đóng băng (10/12/2026, không tính vào kết quả)
+
+| Lượt | Kết quả | Ghi chú |
+|---|---|---|
+| `gd7-perf-C2-pilot1` | **failed** | Lỗi công cụ: đếm cả Pod Locust tạm vào 11 Pod ứng dụng → sửa `observe()` chỉ đếm Pod ứng dụng |
+| `gd7-perf-C2-pilot2` | đạt | 264 request, 0 lỗi; p95 107 ms; Tetragon ~90 mcore, sidecar ~7,5 mcore |
+| `gd7-blast-B1-pilot1` | **failed** | Lỗi công cụ: chưa tạo thư mục `actor-setup` trước `prepare_s2` → sửa |
+| `gd7-blast-B1-pilot2` | đạt | TCP 11/11 service; `Charge` 3/3 `UNAVAILABLE` (STRICT mTLS) |
+| `gd7-cond` C2→C1 | đạt | gỡ 2 guard theo UID, khôi phục template từ `gd6-mesh-setup-1796634003680521967`, istiod → 0 |
+| `gd7-blast-B0-pilot1` | đạt | 11/11 service, `Charge` 3/3 OK |
+| `gd7-blast-B2-pilot1` | đạt | trước cô lập 1 RPC lọt, 29 bị chặn; khi cô lập 0/11 service; sau rollback 11/11 |
+| `gd6-s2-20261210T032951Z-896290` (khối D, 1 ca) | đạt | tấn công→Tetragon 0,06 s; →quyết định 0,25 s; →API ACK 0,59 s; →RPC lỗi đầu 1,11 s |
+| `gd7-cond` C1→C0, `gd7-perf-C0-pilot3`, `gd7-cond` C0→C2 | đạt | tắt/bật Tetragon và dựng lại mesh + guard mới (owner `gd7-cond-…`) |
+| `gd7-blast-B1-pilot3` | đạt | guard dựng lại vẫn từ chối `Charge` 3/3 |
+
+Bài học vận hành: lệnh dài phải chạy bằng `nohup` trên lab-cp; phiên SSH bị cắt không được làm dừng lượt đo.
+
+Giới hạn ghi nhận từ pilot: actor của khối B không có sidecar, nên B1 cho thấy tác dụng của **STRICT mTLS**; phần phân quyền theo ServiceAccount (ALLOW) đã được GĐ6 kiểm bằng caller có mesh và không đo lại ở đây.
+
+## Thứ tự chạy chính thức
+
+`evaluation/gd7-batch-v1.sh`: khối P 3 lần lặp theo thứ tự xoay; khối B (B0, B2 ở C1; B1 ở C2) và khối D (10 ca ở C1) chèn vào lần lặp 3 khi lab đang ở đúng điều kiện. Batch dừng ở lỗi đầu tiên.
+
+Mức tải L2 (30 users, Q2): pilot C0 có 0 lỗi nên L2 được giữ. L2 chạy thành batch riêng **sau** batch v1 (cùng khối P, cùng thứ tự xoay, `--users 30`), để batch v1 kết thúc trong một buổi.

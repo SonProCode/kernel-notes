@@ -5,10 +5,10 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 12 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 15 PHÚT ĐỌC</div>
 <h1>GĐ7 · Protocol đánh giá (bản nháp)</h1><p>Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.</p></header>
 <div class="shell reading"><article class="prose"><blockquote>
-<p><strong>Trạng thái:</strong> bản nháp, <strong>chưa duyệt, chưa viết code đo, chưa chạy gì trên lab</strong>. Ngày soạn: 10/12/2026.
+<p><strong>Trạng thái:</strong> <strong>v1 — đóng băng ngày 10/12/2026</strong>, trước khi thu số đo chính thức. SHA-256 của protocol và mọi công cụ nằm trong <code>protocol-v1-manifest.json</code>. Sửa sau thời điểm này phải tạo v2; lượt đã chạy giữ nguyên.
 Khi người thực hiện duyệt xong các mục ở phần <a href="#quyet-dinh-can-chot">Quyết định cần chốt</a>, bản này được đóng băng thành v1 (ghi SHA-256) <strong>trước</strong> khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.</p>
 </blockquote>
 <h2 id="gd7-de-lam-gi">GĐ7 để làm gì?</h2>
@@ -228,8 +228,9 @@ Khi người thực hiện duyệt xong các mục ở phần <a href="#quyet-di
 </ul>
 <h2 id="4-khoi-d-do-tre-phat-hien-va-phan-ung-s2-live">4. Khối D · Độ trễ phát hiện và phản ứng (S2 live)</h2>
 <ul>
-<li>Điều kiện C3, responder chế độ <code>auto</code>; mỗi ca là một Pod actor <strong>mới</strong>, opt-in, SA <code>default</code>; xen kẽ w1/w2. Tải L1 chạy nền.</li>
-<li><strong>10 ca</strong> (đề xuất). Mỗi ca: RPC <code>Charge</code> mới mỗi 2 s, deadline 3 s, 30 lần như GĐ6.</li>
+<li><strong>Điều kiện: C1 + responder <code>auto</code></strong> (Tetragon bật, <strong>không mesh</strong>). <em>Đính chính v0.1:</em> bản v0 ghi C3, nhưng Pod actor không có sidecar nên STRICT mTLS ở payment sẽ chặn ngay ở bước TLS, trước khi NetworkPolicy kịp phản ứng → không đo được độ trễ cô lập. GĐ6 cũng đo NP trong môi trường không mesh vì lý do này.</li>
+<li>Công cụ: chạy lại <strong>nguyên vẹn</strong> <code>mitigation/run_s2.py</code> của GĐ6 với protocol mới <code>evaluation/gd7-d-protocol.json</code> (cùng mã nguồn, cùng hash, cùng tiêu chí nghiệm thu; chỉ đổi danh sách ca). Mỗi ca là một Pod actor <strong>mới</strong>, opt-in, SA <code>default</code>; xen kẽ w1/w2; Locust gốc 10 users chạy nền như GĐ6.</li>
+<li><strong>10 ca auto</strong>. Mỗi ca: RPC <code>Charge</code> mới mỗi 2 s, deadline 3 s, 30 lần như GĐ6. Phân tích bằng <code>evaluation/latency_d.py</code> (chỉ đọc kết quả).</li>
 <li>Dòng thời gian mỗi ca:</li>
 </ul>
 <pre><code>t_attack   actor gửi RPC đầu tiên (receipt, đồng hồ worker)
@@ -264,14 +265,15 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 </tr>
 <tr>
 <td>B1 · chỉ guard mesh (C2)</td>
-<td>TCP có thể vẫn 11/11, nhưng Charge bị <code>PermissionDenied</code> → giảm ở tầng API cho payment</td>
+<td>TCP có thể vẫn 11/11, nhưng Charge thất bại (actor không có sidecar nên bị STRICT mTLS từ chối) → giảm ở tầng API cho payment</td>
 </tr>
 <tr>
-<td>B2 · sau khi NP cô lập tự động (C3 auto)</td>
-<td>0/11 service</td>
+<td>B2 · sau khi NP cô lập tự động (C1 + responder auto)</td>
+<td>0/11 service; sau rollback trở lại như B0</td>
 </tr>
 </tbody>
 </table>
+<p>Công cụ: <code>evaluation/blast_run.py --state B0|B1|B2</code>. Ở B2, chính các RPC <code>Charge</code> của actor kích hoạt rule S2 → responder cô lập → quét lại 22 đích trong thời hạn lease → gỡ policy → quét lần nữa để kiểm hồi phục.</p>
 <ul>
 <li>Mỗi trạng thái 3 lần. Báo: số service chạm được, % giảm so với B0, và riêng hành động nhạy cảm (Charge).</li>
 <li>Đây là phạm vi tiếp cận <strong>của một Pod actor</strong>, không mô phỏng attacker chiếm thêm Pod khác.</li>
@@ -284,14 +286,68 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 <li>Lượt lỗi được giữ nguyên và ghi "failed" kèm lý do; chạy lại là lượt mới, không ghép phần đẹp.</li>
 <li>Một lượt thử nghiệm công cụ (pilot ngắn ở C2) được chạy trước và <strong>không tính</strong> vào kết quả.</li>
 </ul>
-<h2 id="7-viec-can-lam-truoc-khi-do">7. Việc cần làm trước khi đo</h2>
+<h2 id="7-cong-cu-thu-muc-evaluation">7. Công cụ (thư mục <code>evaluation/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Vai trò</th>
+<th>Thay đổi cluster?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gd7_common.py</code></td>
+<td>Đọc trạng thái lab, phân loại C0/C1/C2, truy vấn Prometheus</td>
+<td>Không</td>
+</tr>
+<tr>
+<td><code>conditions.py</code></td>
+<td><code>status</code>, <code>goto C0/C1/C2</code> (có <code>--check-only</code>)</td>
+<td>Có, có lưu trước/sau và kiểm UID</td>
+</tr>
+<tr>
+<td><code>perf_run.py</code></td>
+<td>Một lượt đo khối P (Locust tạm, seed 42, ghim w1)</td>
+<td>Chỉ tạo/xóa Pod Locust tạm</td>
+</tr>
+<tr>
+<td><code>perf_summary.py</code>, <code>perf_aggregate.py</code></td>
+<td>Tính p50/p95/p99, throughput, CPU/RAM; tổng hợp trung vị (min–max)</td>
+<td>Không</td>
+</tr>
+<tr>
+<td><code>gd7-d-protocol.json</code> + <code>mitigation/run_s2.py</code></td>
+<td>Khối D, 10 ca auto</td>
+<td>Như GĐ6 (Pod tạm, NP có lease)</td>
+</tr>
+<tr>
+<td><code>latency_d.py</code></td>
+<td>Dòng thời gian từng ca khối D</td>
+<td>Không</td>
+</tr>
+<tr>
+<td><code>blast_run.py</code>, <code>blast_client.py</code></td>
+<td>Khối B</td>
+<td>Pod actor tạm; B2 có NP lease</td>
+</tr>
+<tr>
+<td><code>test_gd7.py</code></td>
+<td>Test offline</td>
+<td>Không</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7b-viec-can-lam-truoc-khi-do">7b. Việc cần làm trước khi đo</h2>
 <ol>
 <li>Viết script: chuyển điều kiện (có <code>--check-only</code>), chạy lượt đo P, xuất số liệu Prometheus, khối B, phân tích độ lệch offline; tận dụng <code>run_s2.py</code>/<code>live_s2.py</code> cho khối D bằng protocol JSON mới.</li>
 <li>Test không cần lab (giống 19 test GĐ6) + chạy thử khô (dry-run) không đổi cluster.</li>
 <li>Pilot ngắn, sửa công cụ nếu cần, rồi đóng băng protocol v1 (SHA-256).</li>
 <li>Đo chính thức: P → D → B. Viết báo cáo kết quả, bảng, biểu đồ; cập nhật website.</li>
 </ol>
-<h2 id="quyet-dinh-can-chot">Quyết định cần chốt</h2>
+<h2 id="quyet-dinh-da-chot-10-12-2026">Quyết định đã chốt (10/12/2026)</h2>
+<p>Người thực hiện đồng ý triển khai GĐ7 theo các phương án đề xuất dưới đây (Q1–Q6). Bản này là <strong>v0.1</strong>: v0 + đính chính điều kiện của khối D/B2 + công cụ đo. Sẽ đóng băng v1 (SHA-256) sau khi pilot các khối đạt.</p>
+<h2 id="quyet-dinh-can-chot-bang-goc-cua-v0">Quyết định cần chốt (bảng gốc của v0)</h2>
 <table>
 <thead>
 <tr>
@@ -334,7 +390,74 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 </tbody>
 </table>
 <h2 id="ghi-chu-dinh-chinh">Ghi chú đính chính</h2>
-<p>Số độ trễ S2 trong bảng mục 2 lấy trực tiếp từ <code>mitigation/recheck-20261206/np-audit.json</code> (3 ca auto): sự kiện → quyết định 208,7 / 635,2 / 1.137,8 ms; quyết định → ACK 441,3 / 447,4 / 483,8 ms; ACK → RPC lỗi đầu 388,5 / 924,1 / 1.355,3 ms. Đây là chênh lệch đồng hồ giữa các node, chỉ mang tính gần đúng.</p><div class="finish"><button class="button" data-complete="34-gd7-protocol-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="33-ban-giao-gd1-gd6.html">← Bàn giao GĐ1–GĐ6</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<p>Số độ trễ S2 trong bảng mục 2 lấy trực tiếp từ <code>mitigation/recheck-20261206/np-audit.json</code> (3 ca auto): sự kiện → quyết định 208,7 / 635,2 / 1.137,8 ms; quyết định → ACK 441,3 / 447,4 / 483,8 ms; ACK → RPC lỗi đầu 388,5 / 924,1 / 1.355,3 ms. Đây là chênh lệch đồng hồ giữa các node, chỉ mang tính gần đúng.</p>
+<h2 id="nhat-ky-pilot-truoc-khi-dong-bang-10-12-2026-khong-tinh-vao-ket-qua">Nhật ký pilot trước khi đóng băng (10/12/2026, không tính vào kết quả)</h2>
+<table>
+<thead>
+<tr>
+<th>Lượt</th>
+<th>Kết quả</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gd7-perf-C2-pilot1</code></td>
+<td><strong>failed</strong></td>
+<td>Lỗi công cụ: đếm cả Pod Locust tạm vào 11 Pod ứng dụng → sửa <code>observe()</code> chỉ đếm Pod ứng dụng</td>
+</tr>
+<tr>
+<td><code>gd7-perf-C2-pilot2</code></td>
+<td>đạt</td>
+<td>264 request, 0 lỗi; p95 107 ms; Tetragon ~90 mcore, sidecar ~7,5 mcore</td>
+</tr>
+<tr>
+<td><code>gd7-blast-B1-pilot1</code></td>
+<td><strong>failed</strong></td>
+<td>Lỗi công cụ: chưa tạo thư mục <code>actor-setup</code> trước <code>prepare_s2</code> → sửa</td>
+</tr>
+<tr>
+<td><code>gd7-blast-B1-pilot2</code></td>
+<td>đạt</td>
+<td>TCP 11/11 service; <code>Charge</code> 3/3 <code>UNAVAILABLE</code> (STRICT mTLS)</td>
+</tr>
+<tr>
+<td><code>gd7-cond</code> C2→C1</td>
+<td>đạt</td>
+<td>gỡ 2 guard theo UID, khôi phục template từ <code>gd6-mesh-setup-1796634003680521967</code>, istiod → 0</td>
+</tr>
+<tr>
+<td><code>gd7-blast-B0-pilot1</code></td>
+<td>đạt</td>
+<td>11/11 service, <code>Charge</code> 3/3 OK</td>
+</tr>
+<tr>
+<td><code>gd7-blast-B2-pilot1</code></td>
+<td>đạt</td>
+<td>trước cô lập 1 RPC lọt, 29 bị chặn; khi cô lập 0/11 service; sau rollback 11/11</td>
+</tr>
+<tr>
+<td><code>gd6-s2-20261210T032951Z-896290</code> (khối D, 1 ca)</td>
+<td>đạt</td>
+<td>tấn công→Tetragon 0,06 s; →quyết định 0,25 s; →API ACK 0,59 s; →RPC lỗi đầu 1,11 s</td>
+</tr>
+<tr>
+<td><code>gd7-cond</code> C1→C0, <code>gd7-perf-C0-pilot3</code>, <code>gd7-cond</code> C0→C2</td>
+<td>đạt</td>
+<td>tắt/bật Tetragon và dựng lại mesh + guard mới (owner <code>gd7-cond-…</code>)</td>
+</tr>
+<tr>
+<td><code>gd7-blast-B1-pilot3</code></td>
+<td>đạt</td>
+<td>guard dựng lại vẫn từ chối <code>Charge</code> 3/3</td>
+</tr>
+</tbody>
+</table>
+<p>Bài học vận hành: lệnh dài phải chạy bằng <code>nohup</code> trên lab-cp; phiên SSH bị cắt không được làm dừng lượt đo.</p>
+<p>Giới hạn ghi nhận từ pilot: actor của khối B không có sidecar, nên B1 cho thấy tác dụng của <strong>STRICT mTLS</strong>; phần phân quyền theo ServiceAccount (ALLOW) đã được GĐ6 kiểm bằng caller có mesh và không đo lại ở đây.</p>
+<h2 id="thu-tu-chay-chinh-thuc">Thứ tự chạy chính thức</h2>
+<p><code>evaluation/gd7-batch-v1.sh</code>: khối P 3 lần lặp theo thứ tự xoay; khối B (B0, B2 ở C1; B1 ở C2) và khối D (10 ca ở C1) chèn vào lần lặp 3 khi lab đang ở đúng điều kiện. Batch dừng ở lỗi đầu tiên.</p>
+<p>Mức tải L2 (30 users, Q2): pilot C0 có 0 lỗi nên L2 được giữ. L2 chạy thành batch riêng <strong>sau</strong> batch v1 (cùng khối P, cùng thứ tự xoay, <code>--users 30</code>), để batch v1 kết thúc trong một buổi.</p><div class="finish"><button class="button" data-complete="34-gd7-protocol-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="33-ban-giao-gd1-gd6.html">← Bàn giao GĐ1–GĐ6</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
 <li><a href="#gd7-de-lam-gi">GĐ7 để làm gì?</a></li>
 <li><a href="#vi-sao-can-protocol-truoc-khi-do">Vì sao cần protocol trước khi đo?</a></li>
@@ -352,9 +475,13 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 <li><a href="#4-khoi-d-do-tre-phat-hien-va-phan-ung-s2-live">4. Khối D · Độ trễ phát hiện và phản ứng (S2 live)</a></li>
 <li><a href="#5-khoi-b-blast-radius-ke-tan-cong-con-cham-duoc-bao-nhieu-service">5. Khối B · Blast radius (kẻ tấn công còn chạm được bao nhiêu service)</a></li>
 <li><a href="#6-quy-tac-an-toan-dung-va-luu-tru">6. Quy tắc an toàn, dừng và lưu trữ</a></li>
-<li><a href="#7-viec-can-lam-truoc-khi-do">7. Việc cần làm trước khi đo</a></li>
-<li><a href="#quyet-dinh-can-chot">Quyết định cần chốt</a></li>
+<li><a href="#7-cong-cu-thu-muc-evaluation">7. Công cụ (thư mục evaluation/)</a></li>
+<li><a href="#7b-viec-can-lam-truoc-khi-do">7b. Việc cần làm trước khi đo</a></li>
+<li><a href="#quyet-dinh-da-chot-10-12-2026">Quyết định đã chốt (10/12/2026)</a></li>
+<li><a href="#quyet-dinh-can-chot-bang-goc-cua-v0">Quyết định cần chốt (bảng gốc của v0)</a></li>
 <li><a href="#ghi-chu-dinh-chinh">Ghi chú đính chính</a></li>
+<li><a href="#nhat-ky-pilot-truoc-khi-dong-bang-10-12-2026-khong-tinh-vao-ket-qua">Nhật ký pilot trước khi đóng băng (10/12/2026, không tính vào kết quả)</a></li>
+<li><a href="#thu-tu-chay-chinh-thuc">Thứ tự chạy chính thức</a></li>
 </ul>
 </div>
 </aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>
