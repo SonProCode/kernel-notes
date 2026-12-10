@@ -5,12 +5,45 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 11 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 12 PHÚT ĐỌC</div>
 <h1>GĐ7 · Protocol đánh giá (bản nháp)</h1><p>Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.</p></header>
 <div class="shell reading"><article class="prose"><blockquote>
 <p><strong>Trạng thái:</strong> bản nháp, <strong>chưa duyệt, chưa viết code đo, chưa chạy gì trên lab</strong>. Ngày soạn: 10/12/2026.
 Khi người thực hiện duyệt xong các mục ở phần <a href="#quyet-dinh-can-chot">Quyết định cần chốt</a>, bản này được đóng băng thành v1 (ghi SHA-256) <strong>trước</strong> khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.</p>
 </blockquote>
+<h2 id="gd7-de-lam-gi">GĐ7 để làm gì?</h2>
+<p>GĐ1–GĐ6 đã <strong>xây xong hệ thống</strong>: có lab, có telemetry eBPF, có dữ liệu tấn công, có detector và có cơ chế chặn. Nhưng luận văn không chỉ cần chứng minh "hệ thống chạy được", mà phải trả lời bằng con số: <strong>hệ thống tốt đến đâu và phải trả giá bao nhiêu?</strong> GĐ7 là giai đoạn đo đạc để trả lời việc đó. Theo đề cương, đây là tuần 23–26: "đo đạc, phân tích kết quả, so sánh baseline, viết luận văn".</p>
+<p>Ví dụ đời thường: lắp camera và bảo vệ cho một cửa hàng xong, chủ cửa hàng sẽ hỏi ba câu:</p>
+<ol>
+<li><strong>Có bắt được trộm không, và bắt nhanh cỡ nào?</strong> Đây là detection rate, precision, độ trễ phát hiện và độ trễ phản ứng.</li>
+<li><strong>Khi bị chặn, trộm còn đi được tới bao nhiêu quầy?</strong> Đây là blocked attack ratio và blast radius.</li>
+<li><strong>Khách mua hàng có bị chậm hơn, cửa hàng có tốn thêm điện không?</strong> Đây là request latency, throughput và CPU/RAM overhead.</li>
+</ol>
+<p>GĐ7 nối với câu hỏi nghiên cứu như sau:</p>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi nghiên cứu trong đề cương</th>
+<th>Phần GĐ7 trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH2. Rule-based có đủ cho kịch bản đơn giản không?</td>
+<td>Tổng hợp kết quả holdout GĐ5 và độ trễ live ở khối D</td>
+</tr>
+<tr>
+<td>CH4. Zero Trust giảm blast radius đến mức nào?</td>
+<td>Khối B</td>
+</tr>
+<tr>
+<td>CH5. Runtime security và mesh làm chậm ứng dụng bao nhiêu?</td>
+<td>Khối P</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đầu ra của GĐ7:</strong> các bảng số liệu và biểu đồ có thể đưa thẳng vào chương "Thực nghiệm và đánh giá" của luận văn, kèm các giới hạn được ghi rõ ràng.</p>
+<p>Điều GĐ7 <strong>không</strong> làm: không xây thêm detector, không chỉnh lại ngưỡng, không đổi kịch bản tấn công. GĐ7 chỉ đo hệ thống đã đóng băng.</p>
 <h2 id="vi-sao-can-protocol-truoc-khi-do">Vì sao cần protocol trước khi đo?</h2>
 <p>Ví dụ: nếu đo xong mới chọn "lấy p95 của 3 lượt đẹp nhất", kết quả sẽ thiên lệch mà người đọc không biết. Protocol ghi trước <em>đo cái gì, đo bao lâu, lặp mấy lần, lượt nào bị loại vì lý do gì</em>. Đây là cùng nguyên tắc đã dùng ở GĐ5 (khóa ngưỡng trước test) và GĐ6 (đăng ký v2–v5 trước khi thu).</p>
 <h2 id="1-trang-thai-xuat-phat-kiem-ngay-10-12-2026-chi-doc">1. Trạng thái xuất phát (kiểm ngày 10/12/2026, chỉ đọc)</h2>
@@ -303,6 +336,7 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 <h2 id="ghi-chu-dinh-chinh">Ghi chú đính chính</h2>
 <p>Số độ trễ S2 trong bảng mục 2 lấy trực tiếp từ <code>mitigation/recheck-20261206/np-audit.json</code> (3 ca auto): sự kiện → quyết định 208,7 / 635,2 / 1.137,8 ms; quyết định → ACK 441,3 / 447,4 / 483,8 ms; ACK → RPC lỗi đầu 388,5 / 924,1 / 1.355,3 ms. Đây là chênh lệch đồng hồ giữa các node, chỉ mang tính gần đúng.</p><div class="finish"><button class="button" data-complete="34-gd7-protocol-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="33-ban-giao-gd1-gd6.html">← Bàn giao GĐ1–GĐ6</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
+<li><a href="#gd7-de-lam-gi">GĐ7 để làm gì?</a></li>
 <li><a href="#vi-sao-can-protocol-truoc-khi-do">Vì sao cần protocol trước khi đo?</a></li>
 <li><a href="#1-trang-thai-xuat-phat-kiem-ngay-10-12-2026-chi-doc">1. Trạng thái xuất phát (kiểm ngày 10/12/2026, chỉ đọc)</a></li>
 <li><a href="#2-cau-hoi-gd7-phai-tra-loi-theo-de-cuong-muc-10">2. Câu hỏi GĐ7 phải trả lời (theo đề cương mục 10)</a></li>

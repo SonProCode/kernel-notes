@@ -3,6 +3,28 @@
 > **Trạng thái:** bản nháp, **chưa duyệt, chưa viết code đo, chưa chạy gì trên lab**. Ngày soạn: 10/12/2026.
 > Khi người thực hiện duyệt xong các mục ở phần [Quyết định cần chốt](#quyet-dinh-can-chot), bản này được đóng băng thành v1 (ghi SHA-256) **trước** khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.
 
+## GĐ7 để làm gì?
+
+GĐ1–GĐ6 đã **xây xong hệ thống**: có lab, có telemetry eBPF, có dữ liệu tấn công, có detector và có cơ chế chặn. Nhưng luận văn không chỉ cần chứng minh "hệ thống chạy được", mà phải trả lời bằng con số: **hệ thống tốt đến đâu và phải trả giá bao nhiêu?** GĐ7 là giai đoạn đo đạc để trả lời việc đó. Theo đề cương, đây là tuần 23–26: "đo đạc, phân tích kết quả, so sánh baseline, viết luận văn".
+
+Ví dụ đời thường: lắp camera và bảo vệ cho một cửa hàng xong, chủ cửa hàng sẽ hỏi ba câu:
+
+1. **Có bắt được trộm không, và bắt nhanh cỡ nào?** Đây là detection rate, precision, độ trễ phát hiện và độ trễ phản ứng.
+2. **Khi bị chặn, trộm còn đi được tới bao nhiêu quầy?** Đây là blocked attack ratio và blast radius.
+3. **Khách mua hàng có bị chậm hơn, cửa hàng có tốn thêm điện không?** Đây là request latency, throughput và CPU/RAM overhead.
+
+GĐ7 nối với câu hỏi nghiên cứu như sau:
+
+| Câu hỏi nghiên cứu trong đề cương | Phần GĐ7 trả lời |
+|---|---|
+| CH2. Rule-based có đủ cho kịch bản đơn giản không? | Tổng hợp kết quả holdout GĐ5 và độ trễ live ở khối D |
+| CH4. Zero Trust giảm blast radius đến mức nào? | Khối B |
+| CH5. Runtime security và mesh làm chậm ứng dụng bao nhiêu? | Khối P |
+
+**Đầu ra của GĐ7:** các bảng số liệu và biểu đồ có thể đưa thẳng vào chương "Thực nghiệm và đánh giá" của luận văn, kèm các giới hạn được ghi rõ ràng.
+
+Điều GĐ7 **không** làm: không xây thêm detector, không chỉnh lại ngưỡng, không đổi kịch bản tấn công. GĐ7 chỉ đo hệ thống đã đóng băng.
+
 ## Vì sao cần protocol trước khi đo?
 
 Ví dụ: nếu đo xong mới chọn "lấy p95 của 3 lượt đẹp nhất", kết quả sẽ thiên lệch mà người đọc không biết. Protocol ghi trước *đo cái gì, đo bao lâu, lặp mấy lần, lượt nào bị loại vì lý do gì*. Đây là cùng nguyên tắc đã dùng ở GĐ5 (khóa ngưỡng trước test) và GĐ6 (đăng ký v2–v5 trước khi thu).
