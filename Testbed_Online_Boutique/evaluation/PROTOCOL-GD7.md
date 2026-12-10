@@ -230,3 +230,13 @@ Mức tải L2 (30 users, Q2): pilot C0 có 0 lỗi nên L2 được giữ. L2 c
 **Sửa gì.** Chỉ một chỗ trong `perf_run.py`: bước kiểm tra trên được thử lại tối đa 3 lần (mỗi lần timeout 60 s, nghỉ 5 s); lần thử lại được ghi vào `status.json` (`tetragon_log_read_retries`). Phần đo (Locust, cửa sổ đo, truy vấn Prometheus, cách tổng hợp) **không đổi**, nên 4 lượt `rep1` đã chạy vẫn dùng được cùng các lượt mới.
 
 **Chạy tiếp.** `gd7-batch-v1-resume.sh` chạy phần còn lại theo đúng thứ tự cũ, bắt đầu lại từ `P rep2 C3` (lượt mới, lượt failed vẫn giữ). Mã băm mới ghi ở `protocol-v1.1-manifest.json`; `protocol-v1-manifest.json` giữ nguyên làm bằng chứng của bản v1.
+
+## Sửa đổi v1.2 (10/12/2026) · bước kiểm tra Tetragon báo sai lần nữa
+
+**Chuyện gì xảy ra.** Sau khi chạy tiếp theo v1.1, ba lượt `P rep2 C3`, `P rep2 C2` và bước chuyển sang C1 đều đạt. Lượt `P rep2 C1` (`gd7-perf-C1-rep2-1796895930034890657`) dừng vì bước kiểm tra đếm được **0** sự kiện `boutique-tcp-connect` trên lab-w2 (lab-w1: 3876). Lượt này giữ là **failed**, dọn dẹp sạch.
+
+**Kiểm chứng: Tetragon vẫn chạy, bước kiểm tra sai.** Bộ đếm của chính Tetragon trong Prometheus (`tetragon_policy_events_total`, policy `boutique-tcp-connect`) cho thấy lab-w2 ghi đều **58–80 sự kiện/giây** trong suốt khoảng thời gian đó; agent không restart. Nguyên nhân: bước kiểm tra đọc log container `export-stdout` qua kubelet, mà log này bị kubelet **xoay vòng (rotate) vài phút một lần**; đúng lúc vừa xoay thì `--since=60s` trả về gần như rỗng. Lỗi v1.1 (treo khi đọc log) có cùng gốc: đọc log container không phải nguồn tin cậy cho bước này.
+
+**Sửa gì.** Bước kiểm tra giờ dùng bộ đếm Prometheus ở trên: mỗi node phải có tốc độ sự kiện `boutique-tcp-connect` > 0 trong 1 phút trước khi đo (`tetragon_policy_events_per_s` trong `status.json`). Số đếm từ log vẫn được ghi để tham khảo nhưng không còn quyết định dừng. Phần đo không đổi.
+
+**Chạy tiếp.** `gd7-batch-v1-resume2.sh` chạy phần còn lại, bắt đầu lại từ `P rep2 C1`. Mã băm ở `protocol-v1.2-manifest.json`; manifest v1 và v1.1 giữ nguyên.

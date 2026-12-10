@@ -142,21 +142,26 @@ def main():
         mark('warmup_start')
         pause(a.warmup)
         if base != 'C0':
+            # v1.2: the gate is Tetragon's own per-policy counter in Prometheus.
+            # Reading the agent's container log (v1/v1.1) gave false negatives:
+            # kubelet rotates that log every few minutes, so --since=60s could
+            # return nothing (C1 rep2 failed with lab-w2=0 while Prometheus
+            # shows 60-80 boutique-tcp-connect events/s on lab-w2). The log
+            # count is still recorded, for information only.
+            rates = {}
+            r = prom('query', query='sum by (node) (rate(tetragon_policy_events_total{policy="boutique-tcp-connect"}[1m]))')
+            for series in r['data']['result']:
+                rates[series['metric'].get('node')] = float(series['value'][1])
+            status['tetragon_policy_events_per_s'] = rates
             counts = {}
             for agent in live(get('-n', 'telemetry', 'get', 'pods', '-l', 'app.kubernetes.io/name=tetragon')['items']):
-                # v1.1: retry, a single kubelet log-read hiccup must not end the run
-                # (rep2 C3 under v1 failed here with TimeoutExpired; reads take ~0.2 s).
-                for attempt in range(3):
-                    try:
-                        text = k('-n', 'telemetry', 'logs', agent['metadata']['name'], '-c', 'export-stdout', '--since=60s', timeout=60)
-                        break
-                    except subprocess.TimeoutExpired:
-                        need(attempt < 2, 'Tetragon log read timed out 3 times')
-                        status.setdefault('tetragon_log_read_retries', []).append(agent['metadata']['name'])
-                        time.sleep(5)
-                counts[agent['spec']['nodeName']] = text.count('"boutique-tcp-connect"')
+                try:
+                    text = k('-n', 'telemetry', 'logs', agent['metadata']['name'], '-c', 'export-stdout', '--since=60s', timeout=60)
+                    counts[agent['spec']['nodeName']] = text.count('"boutique-tcp-connect"')
+                except Exception as e:
+                    counts[agent['spec']['nodeName']] = 'error: ' + type(e).__name__
             status['tetragon_events_last_60s'] = counts
-            need(len(counts) == 2 and all(v > 0 for v in counts.values()), 'Tetragon is on but no boutique events seen')
+            need(len(rates) == 2 and all(v > 0 for v in rates.values()), 'Tetragon is on but no boutique-tcp-connect events in Prometheus')
         usage0 = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
         mark('measure_start')
         pause(a.measure)
