@@ -1,0 +1,36 @@
+{
+  "protocol": "gd7-v1.3",
+  "frozen_utc": "2026-12-10",
+  "sha256": {
+    "PROTOCOL-GD7.md": "e339763487fa2f64a27c5f5dce68a27cdea9ef7c2c644b9807a9820c80e1aeec",
+    "blast_client.py": "6f84e20c369b7d21a0c8d199ca81fd1a286a0f841e117c8ec1e89091c6c59466",
+    "blast_run.py": "1a7d9548a2bbda294a2f7cc5781d811ffd56b6c968b84d54a6738ea82dda9c70",
+    "conditions.py": "fbcdfe13dd27d31a908af8a1a224df00e1916e68a71df551dcacdd45952cf209",
+    "gd7-batch-l2.sh": "b2be1f0a438f16072bf175390329c2bc686bc9f4c3d32c285ec0d5e366fae873",
+    "gd7-batch-v1-resume.sh": "00b69069e69d85304bb05c3ba7b1bbe1440116715f01c174eb5e94b3e3cf43dd",
+    "gd7-batch-v1-resume2.sh": "aba790533a0ebe6c01bb76115a55ce1c5705d6f864f6351a2fd4ae9504e02d74",
+    "gd7-batch-v1.sh": "36d5a0f9adca392b679d428826936c6cfc6f16f42f1bd31fd0e38df30cec54cd",
+    "gd7-d-pilot.json": "cf6102761378339e9441270d7d10a7e0ce5f13633f8146e52e5e448983dff334",
+    "gd7-d-protocol.json": "290e7e6402a381f58cc3ea41280ba928ee3b411883d4d8954f4cddcd9e366809",
+    "gd7_common.py": "fccaf5c444ad9de34bc681046aae7aacdb2ee13a5b9f0ea744b53e06d15ab71a",
+    "latency_d.py": "0f7a05df7d6833cd3a6246bd6453b7505486d8dc2c1ff9458d52aebc5aea458a",
+    "perf_aggregate.py": "0131a70e0b4e43da61d7310f08317df0c0b3043c33ae4987fccfbd37c352b7e3",
+    "perf_run.py": "edf9d37ea98f85d6bee950c4fa8d2016631daabd3654deffef8705026e0c710f",
+    "perf_summary.py": "5557f870666fe50e7fe08db20770a9c8353b1f5ddca86e76d373a2cd0f0ecd67",
+    "test_gd7.py": "dac2431eb26fb75ec2e5341ac66cc8e1996dbd7f4122540b82c31bde43041ed9"
+  },
+  "external": {
+    "experiments/s4/locust_wrapper.py": "38d7a50a763d9ad6105f4ba027cc6aa9bf2855f0110771f63b511753af34e6f1",
+    "mitigation/run_s2.py": "d04adb52838412230101b2b1d2f1c6e8217a4d44c9af3c8cd8d4f741b3e08339"
+  },
+  "decisions": {
+    "Q1": "3 repetitions",
+    "Q2": "L2 (30 users) kept: C0 pilot had 0 failures; runs as a separate block-P batch after batch v1",
+    "Q3": "nodeSelector patch",
+    "Q4": "no mesh-only condition",
+    "Q5": "S5 egress deferred",
+    "Q6": "10 auto cases"
+  },
+  "amends": "gd7-v1.2",
+  "amendment": "L2 (30 users) block-P batch gd7-batch-l2.sh; perf_aggregate.py --users filter (default 10); measurement code unchanged"
+}

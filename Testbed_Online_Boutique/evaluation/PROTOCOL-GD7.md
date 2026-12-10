@@ -240,3 +240,7 @@ Mức tải L2 (30 users, Q2): pilot C0 có 0 lỗi nên L2 được giữ. L2 c
 **Sửa gì.** Bước kiểm tra giờ dùng bộ đếm Prometheus ở trên: mỗi node phải có tốc độ sự kiện `boutique-tcp-connect` > 0 trong 1 phút trước khi đo (`tetragon_policy_events_per_s` trong `status.json`). Số đếm từ log vẫn được ghi để tham khảo nhưng không còn quyết định dừng. Phần đo không đổi.
 
 **Chạy tiếp.** `gd7-batch-v1-resume2.sh` chạy phần còn lại, bắt đầu lại từ `P rep2 C1`. Mã băm ở `protocol-v1.2-manifest.json`; manifest v1 và v1.1 giữ nguyên.
+
+## Batch L2 (10/12/2026) · tải 30 users
+
+Batch v1 (L1) đã xong, kết quả ở [RESULTS-GD7.md](RESULTS-GD7.md). Theo Q2, chạy thêm **khối P với 30 users** bằng `gd7-batch-l2.sh`: cùng 4 điều kiện, 3 lần lặp, cùng thứ tự xoay, cùng thời lượng; nhãn `l2-rep1..3`. Khối B và D không chạy lại vì không phụ thuộc mức tải. Công cụ đo giữ nguyên v1.2; chỉ thêm tuỳ chọn `--users` cho `perf_aggregate.py` để không trộn lượt 10 users và 30 users (mặc định 10, nên bảng L1 không đổi). Mã băm ở `protocol-v1.3-manifest.json`.

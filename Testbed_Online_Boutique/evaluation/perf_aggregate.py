@@ -1,6 +1,7 @@
 """Aggregate completed, non-pilot GD7 perf runs into one table (median, min-max).
 
   python3 evaluation/perf_aggregate.py --runs-root runs --out evaluation/results-perf.json --markdown evaluation/RESULTS-PERF.md
+  python3 evaluation/perf_aggregate.py --users 30 --runs-root runs --out evaluation/results-perf-l2.json --markdown evaluation/RESULTS-PERF-L2.md
 
 Failed and pilot runs are listed separately, never dropped silently.
 """
@@ -50,10 +51,13 @@ def main():
     ap.add_argument('--runs-root', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--markdown', type=Path)
+    ap.add_argument('--users', type=int, default=10, help='load level to aggregate: 10 (L1) or 30 (L2); other runs are skipped')
     a = ap.parse_args()
     good, excluded = {c: [] for c in CONDS}, []
     for st in sorted(a.runs_root.glob('gd7-perf-*/status.json')):
         s = json.loads(st.read_text())
+        if s.get('users', 10) != a.users:
+            continue
         summ = st.parent / 'summary.json'
         if s.get('pilot') or s.get('status') != 'completed' or not summ.exists():
             excluded.append({'run': s['run_id'], 'status': s.get('status'), 'pilot': s.get('pilot'), 'error': s.get('error')})
@@ -63,7 +67,7 @@ def main():
     keys = sorted({k for runs in good.values() for r in runs for k in r['metrics']})
     for c in CONDS:
         table[c] = {k: ps.median_range([r['metrics'].get(k) for r in good[c]]) for k in keys}
-    result = {'runs': good, 'excluded': excluded, 'table': table,
+    result = {'users': a.users, 'runs': good, 'excluded': excluded, 'table': table,
               'note': 'median and min-max over repetitions; overlapping ranges = not distinguishable'}
     a.out.write_text(json.dumps(result, indent=2) + '\n')
     if a.markdown:
@@ -75,7 +79,7 @@ def main():
                 cells.append('—' if not v else f"{v['median']:.1f} ({v['min']:.1f}–{v['max']:.1f}, n={v['n']})")
             lines.append(f'| {k} | ' + ' | '.join(cells) + ' |')
         lines.append('')
-        lines.append(f'Lượt bị loại hoặc pilot: {len(excluded)}')
+        lines.append(f'Mức tải: {a.users} users. Lượt bị loại hoặc pilot: {len(excluded)}')
         a.markdown.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(json.dumps({c: len(v) for c, v in good.items()}), 'excluded', len(excluded))
 
