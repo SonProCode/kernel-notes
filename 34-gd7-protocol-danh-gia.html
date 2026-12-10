@@ -1,0 +1,326 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GĐ7 · Protocol đánh giá (bản nháp) · Kernel Notes</title><meta name="description" content="Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell bar">
+<a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
+<nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
+<a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 11 PHÚT ĐỌC</div>
+<h1>GĐ7 · Protocol đánh giá (bản nháp)</h1><p>Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.</p></header>
+<div class="shell reading"><article class="prose"><blockquote>
+<p><strong>Trạng thái:</strong> bản nháp, <strong>chưa duyệt, chưa viết code đo, chưa chạy gì trên lab</strong>. Ngày soạn: 10/12/2026.
+Khi người thực hiện duyệt xong các mục ở phần <a href="#quyet-dinh-can-chot">Quyết định cần chốt</a>, bản này được đóng băng thành v1 (ghi SHA-256) <strong>trước</strong> khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.</p>
+</blockquote>
+<h2 id="vi-sao-can-protocol-truoc-khi-do">Vì sao cần protocol trước khi đo?</h2>
+<p>Ví dụ: nếu đo xong mới chọn "lấy p95 của 3 lượt đẹp nhất", kết quả sẽ thiên lệch mà người đọc không biết. Protocol ghi trước <em>đo cái gì, đo bao lâu, lặp mấy lần, lượt nào bị loại vì lý do gì</em>. Đây là cùng nguyên tắc đã dùng ở GĐ5 (khóa ngưỡng trước test) và GĐ6 (đăng ký v2–v5 trước khi thu).</p>
+<h2 id="1-trang-thai-xuat-phat-kiem-ngay-10-12-2026-chi-doc">1. Trạng thái xuất phát (kiểm ngày 10/12/2026, chỉ đọc)</h2>
+<ul>
+<li>3 node Ready, K3s v1.35.9, kernel 5.15.0-198; RAM dùng ~48–50 %/node, CPU 2–4 % lúc nghỉ.</li>
+<li>11 Pod Online Boutique Running, <strong>cùng UID với snapshot 07/12</strong>; checkout/payment có sidecar (2/2).</li>
+<li>Không NetworkPolicy; còn guard mesh <code>gd6-payment-strict</code> (STRICT) và <code>gd6-pay-auth-301d0e0c1e5d436c</code> (ALLOW).</li>
+<li>Tetragon 2 agent, 0 restart, 2 TracingPolicy; istiod 1/1; monitoring 7 Pod; loadgenerator = 0.</li>
+<li>Không còn responder/timer GĐ6 nào chạy.</li>
+</ul>
+<p>Trước mỗi ngày đo, chạy lại đúng các lệnh này. Nếu khác trạng thái trên (Pod mới, policy lạ, node NotReady…), <strong>dừng và ghi lại</strong>, chưa đo.</p>
+<h2 id="2-cau-hoi-gd7-phai-tra-loi-theo-de-cuong-muc-10">2. Câu hỏi GĐ7 phải trả lời (theo đề cương mục 10)</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Chỉ số</th>
+<th>Đã có từ GĐ5–GĐ6?</th>
+<th>GĐ7 làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bảo mật</td>
+<td>Detection rate, precision, FPR</td>
+<td>Có (holdout 03/12, đóng băng)</td>
+<td><strong>Không đo lại, không fit lại.</strong> Trích bảng từ holdout + thêm FP live trên traffic thường (khối P)</td>
+</tr>
+<tr>
+<td>Bảo mật</td>
+<td>Detection latency</td>
+<td>S2 live 3 ca: sự kiện → quyết định 0,21–1,14 s</td>
+<td>Khối D: lặp nhiều ca S2, tính từ lúc tấn công bắt đầu; S1/S3/S4/S5 báo độ lệch offline</td>
+</tr>
+<tr>
+<td>Bảo mật</td>
+<td>Mitigation latency</td>
+<td>S2 3 ca: quyết định → API ACK 0,44–0,48 s; ACK → RPC lỗi đầu 0,39–1,36 s</td>
+<td>Khối D: lặp, tách từng đoạn</td>
+</tr>
+<tr>
+<td>Hiệu năng</td>
+<td>CPU/RAM overhead</td>
+<td><strong>Chưa</strong></td>
+<td>Khối P: bật/tắt từng lớp</td>
+</tr>
+<tr>
+<td>Hiệu năng</td>
+<td>p50/p95/p99 latency, throughput</td>
+<td>Chỉ có p95 trong S4 (không phải overhead)</td>
+<td>Khối P</td>
+</tr>
+<tr>
+<td>Giảm thiểu</td>
+<td>Blocked attack ratio</td>
+<td>NP 87/90, mesh 26/30 mỗi vòng</td>
+<td>Khối D tính lại trên nhiều ca</td>
+</tr>
+<tr>
+<td>Giảm thiểu</td>
+<td>Blast radius reduction</td>
+<td><strong>Chưa</strong></td>
+<td>Khối B</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-khoi-p-chi-phi-hieu-nang-overhead">3. Khối P · Chi phí hiệu năng (overhead)</h2>
+<h3 id="3-1-bon-dieu-kien-bac-thang">3.1 Bốn điều kiện (bậc thang)</h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Tetragon</th>
+<th>Sidecar + guard Istio (checkout, payment)</th>
+<th>Responder <code>live_s2</code></th>
+<th>Ví dụ để hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C0</strong></td>
+<td>tắt</td>
+<td>gỡ; istiod scale 0</td>
+<td>không</td>
+<td>"Cửa hàng không có camera, không bảo vệ"</td>
+</tr>
+<tr>
+<td><strong>C1</strong></td>
+<td>bật (2 TracingPolicy như GĐ6)</td>
+<td>gỡ; istiod scale 0</td>
+<td>không</td>
+<td>Có camera ghi hình</td>
+</tr>
+<tr>
+<td><strong>C2</strong></td>
+<td>bật</td>
+<td>bật (như lab hiện tại)</td>
+<td>không</td>
+<td>Camera + bảo vệ kiểm thẻ ở quầy thanh toán</td>
+</tr>
+<tr>
+<td><strong>C3</strong></td>
+<td>bật</td>
+<td>bật</td>
+<td>chạy chế độ <code>watch</code> trên CP</td>
+<td>Thêm người ngồi xem camera và sẵn sàng khóa cửa</td>
+</tr>
+</tbody>
+</table>
+<p>Overhead của từng lớp = hiệu số giữa hai bậc liền kề (C1−C0 là chi phí Tetragon, C2−C1 là chi phí mesh chọn lọc, C3−C2 là chi phí detector live).</p>
+<p>Giới hạn cần ghi rõ trong luận văn: mesh chỉ gắn <strong>2/11 service</strong>, nên đây là chi phí <em>mesh chọn lọc</em>, không phải mesh toàn hệ. Monitoring (Prometheus/Grafana) bật ở mọi điều kiện vì cần để đo; nó là hằng số chung, không tính vào overhead.</p>
+<h3 id="3-2-cach-chuyen-dieu-kien-deu-co-buoc-luu-trang-thai-va-rollback">3.2 Cách chuyển điều kiện (đều có bước lưu trạng thái và rollback)</h3>
+<ul>
+<li><strong>Tắt/bật Tetragon (đề xuất):</strong> lưu JSON DaemonSet, rồi patch thêm <code>nodeSelector</code> trỏ tới nhãn không node nào có → agent dừng, operator và 2 TracingPolicy vẫn còn. Bật lại = gỡ đúng patch đó. Kiểm sau khi bật: 2 agent Ready, có sự kiện <code>tcp_sendmsg</code> mới của boutique trong 60 s. <em>Phương án khác:</em> <code>helm uninstall</code> rồi cài lại cùng <code>values-tetragon.yaml</code> (chậm hơn, rủi ro cấu hình lệch).</li>
+<li><strong>Gỡ mesh:</strong> <code>rollback_deployed.py --check-only</code> trước, rồi chạy thật (script có sẵn từ GĐ6: kiểm UID/template, xóa đúng 2 guard, khôi phục template không sidecar). Sau đó scale istiod về 0 và ghi lại.</li>
+<li><strong>Bật lại mesh:</strong> scale istiod 1 → <code>setup_mesh.py</code> → cài guard bằng đường giữ guard của <code>run_mesh.py</code> như v5. Việc này tạo Pod checkout/payment <strong>mới (UID mới)</strong>: ghi lại, không coi là lỗi.</li>
+<li><strong>C3:</strong> chạy <code>controller.py</code>/<code>live_s2</code> ở <code>watch</code> (chỉ đọc log, không tạo policy) suốt lượt đo.</li>
+</ul>
+<h3 id="3-3-tai">3.3 Tải</h3>
+<ul>
+<li>Dùng Locust có instrument của S4/S5 (<code>locust_wrapper.py</code>), <strong>seed cố định 42</strong>, chạy Pod tạm ghim cố định trên <strong>w1</strong> ở mọi điều kiện (loadgenerator gốc vẫn = 0).</li>
+<li><strong>Mức L1 = 10 users, spawn rate 1</strong> (giống GĐ2–GĐ6, so sánh được với dữ liệu cũ).</li>
+<li>Mức L2 (tùy chọn, xem quyết định Q2): 30 users, để thấy ảnh hưởng khi hệ bận hơn. Trước khi đưa L2 vào protocol phải chạy thử để chắc lỗi checkout &lt; 1 % ở C0.</li>
+<li>Seed chỉ cố định chuỗi lựa chọn ngẫu nhiên của Locust; thứ tự request song song vẫn có thể khác giữa các lượt. Vì vậy cần lặp (3.5).</li>
+</ul>
+<h3 id="3-4-mot-luot-do">3.4 Một lượt đo</h3>
+<table>
+<thead>
+<tr>
+<th>Pha</th>
+<th>Thời gian</th>
+<th>Ghi gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểm trước (preflight)</td>
+<td>~1 phút</td>
+<td>trạng thái cluster, đúng điều kiện, không Pod thí nghiệm sót, chênh đồng hồ (chrony) 3 node</td>
+</tr>
+<tr>
+<td>Ổn định sau khi chuyển điều kiện</td>
+<td>≥ 120 s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Warm-up có tải</td>
+<td>300 s</td>
+<td><strong>loại khỏi số đo</strong></td>
+</tr>
+<tr>
+<td>Đo</td>
+<td>600 s</td>
+<td>Locust: mọi request (thời gian, mã lỗi); Prometheus: CPU/RAM</td>
+</tr>
+<tr>
+<td>Cooldown</td>
+<td>120 s</td>
+<td>kiểm Pod còn khỏe</td>
+</tr>
+</tbody>
+</table>
+<p>Chỉ số trong cửa sổ đo:</p>
+<ul>
+<li><strong>Người dùng:</strong> p50/p95/p99 toàn bộ và riêng <code>/cart/checkout</code>; throughput (request/s đạt được); tỉ lệ lỗi.</li>
+<li><strong>Node:</strong> CPU = <code>1 − rate(idle)</code> từng node; RAM = <code>MemTotal − MemAvailable</code>.</li>
+<li><strong>Theo namespace/container:</strong> CPU và working-set RAM của <code>boutique</code> (tách riêng container <code>istio-proxy</code>), <code>telemetry</code>, <code>istio-system</code>; với C3 thêm CPU/RSS của tiến trình <code>live_s2</code> trên CP (đọc <code>/proc</code>).</li>
+<li><strong>FP live (C3):</strong> số quyết định <code>serviceaccount_policy_deviation</code> trên traffic thường. Kỳ vọng 0; nếu khác 0 phải báo đúng số, không loại bỏ.</li>
+</ul>
+<p>Throughput ở đây là thông lượng đạt được với 10 users cố định (hệ khép kín), không phải thông lượng tối đa. Nếu cần "năng lực tối đa" phải thêm thí nghiệm tăng tải riêng (ngoài phạm vi v0).</p>
+<h3 id="3-5-lap-va-thu-tu">3.5 Lặp và thứ tự</h3>
+<ul>
+<li><strong>3 lần lặp mỗi điều kiện</strong> (đề xuất tối thiểu; xem Q1).</li>
+<li>Thứ tự xoay để tránh "càng về sau càng chậm" bị gán nhầm cho điều kiện: lần 1 <code>C0→C1→C2→C3</code>, lần 2 <code>C3→C2→C1→C0</code>, lần 3 <code>C0→C1→C2→C3</code>. Kết thúc ở C3 → tắt responder → lab trở về đúng trạng thái xuất phát (C2).</li>
+<li>Thời gian ước tính: ~19 phút/lượt × 12 lượt + chuyển điều kiện ≈ <strong>5–6 giờ</strong>, chia 2 buổi.</li>
+</ul>
+<h3 id="3-6-cach-bao-ket-qua">3.6 Cách báo kết quả</h3>
+<ul>
+<li>Mỗi chỉ số: trung vị và khoảng (min–max) của 3 lần, kèm hiệu số so với bậc trước.</li>
+<li>Nếu khoảng của hai điều kiện chồng lên nhau → viết "<strong>chưa phân biệt được</strong> với 3 lần lặp", không kết luận có/không overhead.</li>
+<li>Không dùng kiểm định thống kê để tuyên bố "có ý nghĩa" khi chỉ có 3 mẫu.</li>
+</ul>
+<h2 id="4-khoi-d-do-tre-phat-hien-va-phan-ung-s2-live">4. Khối D · Độ trễ phát hiện và phản ứng (S2 live)</h2>
+<ul>
+<li>Điều kiện C3, responder chế độ <code>auto</code>; mỗi ca là một Pod actor <strong>mới</strong>, opt-in, SA <code>default</code>; xen kẽ w1/w2. Tải L1 chạy nền.</li>
+<li><strong>10 ca</strong> (đề xuất). Mỗi ca: RPC <code>Charge</code> mới mỗi 2 s, deadline 3 s, 30 lần như GĐ6.</li>
+<li>Dòng thời gian mỗi ca:</li>
+</ul>
+<pre><code>t_attack   actor gửi RPC đầu tiên (receipt, đồng hồ worker)
+t_event    Tetragon ghi tcp_connect/sendmsg (kernel, đồng hồ worker)
+t_decision live_s2 ra quyết định (đồng hồ CP)
+t_ack      API server nhận NetworkPolicy (đồng hồ CP)
+t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
+</code></pre>
+<ul>
+<li>Báo cáo: <code>t_event−t_attack</code>, <code>t_decision−t_event</code> (detection latency), <code>t_ack−t_decision</code>, <code>t_block−t_ack</code> (mitigation latency), và tổng <code>t_block−t_attack</code>. Các hiệu giữa node khác nhau kèm biên sai số đồng hồ (chrony đo trước/sau mỗi ca).</li>
+<li><code>t_block</code> gồm cả deadline và nhịp RPC → chỉ là <strong>cận trên</strong> của thời điểm datapath có hiệu lực (giống ghi chú GĐ6).</li>
+<li>Blocked attack ratio = RPC tấn công thất bại / tổng RPC tấn công, báo cả số RPC lọt trước phản ứng.</li>
+<li>Kiểm an toàn mỗi ca: 30 RPC hợp lệ từ checkout và checkout của người mua vẫn thành công; policy hết hạn được reaper xóa đúng UID.</li>
+</ul>
+<p><strong>S1/S3/S4/S5 (không chạy live):</strong> chỉ có detector offline. Tính <em>độ lệch phát hiện khi chạy lại</em> = thời điểm cảnh báo đúng đầu tiên − thời điểm bắt đầu tấn công trong receipt, đọc từ kết quả holdout đã đóng băng (không fit lại, không đổi ngưỡng; script mới, đầu ra thư mục mới). Ghi rõ đây không phải độ trễ thời gian thực.</p>
+<h2 id="5-khoi-b-blast-radius-ke-tan-cong-con-cham-duoc-bao-nhieu-service">5. Khối B · Blast radius (kẻ tấn công còn chạm được bao nhiêu service)</h2>
+<ul>
+<li>Actor: Pod opt-in, SA <code>default</code>, trên w1. Dùng lại danh sách <strong>22 đích của S1</strong> (11 Service × cổng thật + cổng 65000) và thêm 1 RPC <code>Charge</code>.</li>
+<li>"Chạm được" một service = TCP connect thành công tới cổng thật của nó; với payment ghi thêm kết quả RPC <code>Charge</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Kỳ vọng (giả thuyết, cần đo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 · không bảo vệ (C1)</td>
+<td>~11/11 service, Charge OK</td>
+</tr>
+<tr>
+<td>B1 · chỉ guard mesh (C2)</td>
+<td>TCP có thể vẫn 11/11, nhưng Charge bị <code>PermissionDenied</code> → giảm ở tầng API cho payment</td>
+</tr>
+<tr>
+<td>B2 · sau khi NP cô lập tự động (C3 auto)</td>
+<td>0/11 service</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Mỗi trạng thái 3 lần. Báo: số service chạm được, % giảm so với B0, và riêng hành động nhạy cảm (Charge).</li>
+<li>Đây là phạm vi tiếp cận <strong>của một Pod actor</strong>, không mô phỏng attacker chiếm thêm Pod khác.</li>
+</ul>
+<h2 id="6-quy-tac-an-toan-dung-va-luu-tru">6. Quy tắc an toàn, dừng và lưu trữ</h2>
+<ul>
+<li>Không sửa 196 file đóng băng của GĐ5, không sửa dữ liệu/run cũ. Mọi đầu ra vào <code>runs/gd7-*</code> mới; báo cáo vào <code>evaluation/</code>.</li>
+<li>Trước mỗi thao tác thay đổi: lưu JSON đối tượng; xóa chỉ khi khớp UID và nhãn owner (cách của GĐ6).</li>
+<li><strong>Dừng ngay và rollback về trạng thái xuất phát</strong> nếu: Pod boutique không Ready &gt; 60 s; RAM node &gt; 90 %; lỗi checkout &gt; 5 % trong một lượt; Tetragon hoặc mesh không khôi phục được; đồng hồ lệch &gt; 100 ms.</li>
+<li>Lượt lỗi được giữ nguyên và ghi "failed" kèm lý do; chạy lại là lượt mới, không ghép phần đẹp.</li>
+<li>Một lượt thử nghiệm công cụ (pilot ngắn ở C2) được chạy trước và <strong>không tính</strong> vào kết quả.</li>
+</ul>
+<h2 id="7-viec-can-lam-truoc-khi-do">7. Việc cần làm trước khi đo</h2>
+<ol>
+<li>Viết script: chuyển điều kiện (có <code>--check-only</code>), chạy lượt đo P, xuất số liệu Prometheus, khối B, phân tích độ lệch offline; tận dụng <code>run_s2.py</code>/<code>live_s2.py</code> cho khối D bằng protocol JSON mới.</li>
+<li>Test không cần lab (giống 19 test GĐ6) + chạy thử khô (dry-run) không đổi cluster.</li>
+<li>Pilot ngắn, sửa công cụ nếu cần, rồi đóng băng protocol v1 (SHA-256).</li>
+<li>Đo chính thức: P → D → B. Viết báo cáo kết quả, bảng, biểu đồ; cập nhật website.</li>
+</ol>
+<h2 id="quyet-dinh-can-chot">Quyết định cần chốt</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Câu hỏi</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Mỗi điều kiện lặp mấy lần?</td>
+<td>3 lần (~5–6 giờ). 5 lần chắc hơn nhưng ~9–10 giờ</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Thêm mức tải L2 (30 users)?</td>
+<td>Có, nếu pilot cho thấy C0 không lỗi; nếu không thì chỉ L1</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Cách tắt Tetragon?</td>
+<td>Patch <code>nodeSelector</code> (giữ nguyên cấu hình, khôi phục nhanh)</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Thêm điều kiện "chỉ mesh, không Tetragon"?</td>
+<td>Không bắt buộc; thêm nếu muốn tách hoàn toàn chi phí mesh (+3 lượt)</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Làm phần mở rộng S5 (egress allowlist tĩnh chặn lab-cp:18080)?</td>
+<td>Để sau cùng, chỉ khi còn thời gian</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Số ca khối D?</td>
+<td>10 ca</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ghi-chu-dinh-chinh">Ghi chú đính chính</h2>
+<p>Số độ trễ S2 trong bảng mục 2 lấy trực tiếp từ <code>mitigation/recheck-20261206/np-audit.json</code> (3 ca auto): sự kiện → quyết định 208,7 / 635,2 / 1.137,8 ms; quyết định → ACK 441,3 / 447,4 / 483,8 ms; ACK → RPC lỗi đầu 388,5 / 924,1 / 1.355,3 ms. Đây là chênh lệch đồng hồ giữa các node, chỉ mang tính gần đúng.</p><div class="finish"><button class="button" data-complete="34-gd7-protocol-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="33-ban-giao-gd1-gd6.html">← Bàn giao GĐ1–GĐ6</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<ul>
+<li><a href="#vi-sao-can-protocol-truoc-khi-do">Vì sao cần protocol trước khi đo?</a></li>
+<li><a href="#1-trang-thai-xuat-phat-kiem-ngay-10-12-2026-chi-doc">1. Trạng thái xuất phát (kiểm ngày 10/12/2026, chỉ đọc)</a></li>
+<li><a href="#2-cau-hoi-gd7-phai-tra-loi-theo-de-cuong-muc-10">2. Câu hỏi GĐ7 phải trả lời (theo đề cương mục 10)</a></li>
+<li><a href="#3-khoi-p-chi-phi-hieu-nang-overhead">3. Khối P · Chi phí hiệu năng (overhead)</a><ul>
+<li><a href="#3-1-bon-dieu-kien-bac-thang">3.1 Bốn điều kiện (bậc thang)</a></li>
+<li><a href="#3-2-cach-chuyen-dieu-kien-deu-co-buoc-luu-trang-thai-va-rollback">3.2 Cách chuyển điều kiện (đều có bước lưu trạng thái và rollback)</a></li>
+<li><a href="#3-3-tai">3.3 Tải</a></li>
+<li><a href="#3-4-mot-luot-do">3.4 Một lượt đo</a></li>
+<li><a href="#3-5-lap-va-thu-tu">3.5 Lặp và thứ tự</a></li>
+<li><a href="#3-6-cach-bao-ket-qua">3.6 Cách báo kết quả</a></li>
+</ul>
+</li>
+<li><a href="#4-khoi-d-do-tre-phat-hien-va-phan-ung-s2-live">4. Khối D · Độ trễ phát hiện và phản ứng (S2 live)</a></li>
+<li><a href="#5-khoi-b-blast-radius-ke-tan-cong-con-cham-duoc-bao-nhieu-service">5. Khối B · Blast radius (kẻ tấn công còn chạm được bao nhiêu service)</a></li>
+<li><a href="#6-quy-tac-an-toan-dung-va-luu-tru">6. Quy tắc an toàn, dừng và lưu trữ</a></li>
+<li><a href="#7-viec-can-lam-truoc-khi-do">7. Việc cần làm trước khi đo</a></li>
+<li><a href="#quyet-dinh-can-chot">Quyết định cần chốt</a></li>
+<li><a href="#ghi-chu-dinh-chinh">Ghi chú đính chính</a></li>
+</ul>
+</div>
+</aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>
