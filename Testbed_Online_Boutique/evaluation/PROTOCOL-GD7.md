@@ -220,3 +220,13 @@ Giới hạn ghi nhận từ pilot: actor của khối B không có sidecar, nê
 `evaluation/gd7-batch-v1.sh`: khối P 3 lần lặp theo thứ tự xoay; khối B (B0, B2 ở C1; B1 ở C2) và khối D (10 ca ở C1) chèn vào lần lặp 3 khi lab đang ở đúng điều kiện. Batch dừng ở lỗi đầu tiên.
 
 Mức tải L2 (30 users, Q2): pilot C0 có 0 lỗi nên L2 được giữ. L2 chạy thành batch riêng **sau** batch v1 (cùng khối P, cùng thứ tự xoay, `--users 30`), để batch v1 kết thúc trong một buổi.
+
+## Sửa đổi v1.1 (10/12/2026) · batch v1 dừng giữa chừng
+
+**Chuyện gì xảy ra.** Batch v1 chạy xong 4 lượt của lần lặp 1 (C0, C1, C2, C3 đều `completed`). Đến lượt `P rep2 C3` (`gd7-perf-C3-rep2-1796879183842944533`), sau warm-up, bước *kiểm tra Tetragon có ghi sự kiện không* gọi `kubectl logs --since=60s` lên agent ở lab-w1 và lệnh này treo quá 60 s → `TimeoutExpired` → lượt đo bị đánh dấu **failed**, batch dừng đúng quy tắc. Phần dọn dẹp chạy sạch (`cleanup_errors: []`): Pod Locust đã xoá, responder đã đóng, không còn NetworkPolicy, lab vẫn ở C2, 11/11 Pod khỏe.
+
+**Đây là lỗi công cụ, không phải lỗi hệ thống được đo.** Đo lại ngay sau đó, cùng lệnh chỉ mất ~0,2 s trên cả hai agent; Tetragon không restart. Đây là một lần nghẽn tạm thời khi đọc log qua kubelet.
+
+**Sửa gì.** Chỉ một chỗ trong `perf_run.py`: bước kiểm tra trên được thử lại tối đa 3 lần (mỗi lần timeout 60 s, nghỉ 5 s); lần thử lại được ghi vào `status.json` (`tetragon_log_read_retries`). Phần đo (Locust, cửa sổ đo, truy vấn Prometheus, cách tổng hợp) **không đổi**, nên 4 lượt `rep1` đã chạy vẫn dùng được cùng các lượt mới.
+
+**Chạy tiếp.** `gd7-batch-v1-resume.sh` chạy phần còn lại theo đúng thứ tự cũ, bắt đầu lại từ `P rep2 C3` (lượt mới, lượt failed vẫn giữ). Mã băm mới ghi ở `protocol-v1.1-manifest.json`; `protocol-v1-manifest.json` giữ nguyên làm bằng chứng của bản v1.

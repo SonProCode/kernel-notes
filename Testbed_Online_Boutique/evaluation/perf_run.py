@@ -144,7 +144,16 @@ def main():
         if base != 'C0':
             counts = {}
             for agent in live(get('-n', 'telemetry', 'get', 'pods', '-l', 'app.kubernetes.io/name=tetragon')['items']):
-                text = k('-n', 'telemetry', 'logs', agent['metadata']['name'], '-c', 'export-stdout', '--since=60s', timeout=60)
+                # v1.1: retry, a single kubelet log-read hiccup must not end the run
+                # (rep2 C3 under v1 failed here with TimeoutExpired; reads take ~0.2 s).
+                for attempt in range(3):
+                    try:
+                        text = k('-n', 'telemetry', 'logs', agent['metadata']['name'], '-c', 'export-stdout', '--since=60s', timeout=60)
+                        break
+                    except subprocess.TimeoutExpired:
+                        need(attempt < 2, 'Tetragon log read timed out 3 times')
+                        status.setdefault('tetragon_log_read_retries', []).append(agent['metadata']['name'])
+                        time.sleep(5)
                 counts[agent['spec']['nodeName']] = text.count('"boutique-tcp-connect"')
             status['tetragon_events_last_60s'] = counts
             need(len(counts) == 2 and all(v > 0 for v in counts.values()), 'Tetragon is on but no boutique events seen')
