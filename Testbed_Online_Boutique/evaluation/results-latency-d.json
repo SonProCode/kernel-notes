@@ -1,0 +1,198 @@
+{
+  "run": "gd6-s2-20261210T115524Z-1692842",
+  "run_status": "completed",
+  "cases": [
+    {
+      "case": "d01-auto",
+      "node": "w1",
+      "usable": true,
+      "attack_to_event_ms": 0.66318,
+      "event_to_decision_ms": 1153.116022,
+      "received_to_decision_ms": 191.682081,
+      "decision_to_ack_ms": 442.51318,
+      "ack_to_first_failed_rpc_ms": 409.346291,
+      "attack_to_first_failed_rpc_ms": 2005.638673,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d02-auto",
+      "node": "w2",
+      "usable": true,
+      "attack_to_event_ms": 0.796204,
+      "event_to_decision_ms": 308.07055,
+      "received_to_decision_ms": 0.305473,
+      "decision_to_ack_ms": 408.636734,
+      "ack_to_first_failed_rpc_ms": 1292.098706,
+      "attack_to_first_failed_rpc_ms": 2009.602194,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d03-auto",
+      "node": "w1",
+      "usable": true,
+      "attack_to_event_ms": 0.637174,
+      "event_to_decision_ms": 502.235641,
+      "received_to_decision_ms": 1.951076,
+      "decision_to_ack_ms": 444.456334,
+      "ack_to_first_failed_rpc_ms": 1056.566773,
+      "attack_to_first_failed_rpc_ms": 2003.895922,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d04-auto",
+      "node": "w2",
+      "usable": true,
+      "attack_to_event_ms": 0.687941,
+      "event_to_decision_ms": 576.019735,
+      "received_to_decision_ms": 2.920308,
+      "decision_to_ack_ms": 427.770604,
+      "ack_to_first_failed_rpc_ms": 1002.930605,
+      "attack_to_first_failed_rpc_ms": 2007.408885,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d05-auto",
+      "node": "w1",
+      "usable": true,
+      "attack_to_event_ms": 0.832447,
+      "event_to_decision_ms": 80.725553,
+      "received_to_decision_ms": 0.579298,
+      "decision_to_ack_ms": 436.714679,
+      "ack_to_first_failed_rpc_ms": 1484.839362,
+      "attack_to_first_failed_rpc_ms": 2003.112041,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d06-auto",
+      "node": "w2",
+      "usable": true,
+      "attack_to_event_ms": 0.573437,
+      "event_to_decision_ms": 675.94342,
+      "received_to_decision_ms": 4.043496,
+      "decision_to_ack_ms": 425.20275,
+      "ack_to_first_failed_rpc_ms": 902.355913,
+      "attack_to_first_failed_rpc_ms": 2004.07552,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d07-auto",
+      "node": "w1",
+      "usable": true,
+      "attack_to_event_ms": 0.742493,
+      "event_to_decision_ms": 734.459787,
+      "received_to_decision_ms": 1.740777,
+      "decision_to_ack_ms": 424.166752,
+      "ack_to_first_failed_rpc_ms": 846.845207,
+      "attack_to_first_failed_rpc_ms": 2006.214239,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d08-auto",
+      "node": "w2",
+      "usable": true,
+      "attack_to_event_ms": 1.080169,
+      "event_to_decision_ms": 570.521719,
+      "received_to_decision_ms": 1.440469,
+      "decision_to_ack_ms": 434.890132,
+      "ack_to_first_failed_rpc_ms": 998.763435,
+      "attack_to_first_failed_rpc_ms": 2005.255455,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d09-auto",
+      "node": "w1",
+      "usable": true,
+      "attack_to_event_ms": 0.593827,
+      "event_to_decision_ms": 1096.042184,
+      "received_to_decision_ms": 246.925464,
+      "decision_to_ack_ms": 425.668728,
+      "ack_to_first_failed_rpc_ms": 483.643361,
+      "attack_to_first_failed_rpc_ms": 2005.9481,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    },
+    {
+      "case": "d10-auto",
+      "node": "w2",
+      "usable": true,
+      "attack_to_event_ms": 0.615498,
+      "event_to_decision_ms": 85.293807,
+      "received_to_decision_ms": 0.368908,
+      "decision_to_ack_ms": 435.363192,
+      "ack_to_first_failed_rpc_ms": 1484.446037,
+      "attack_to_first_failed_rpc_ms": 2005.718534,
+      "source_rpc_ok": 1,
+      "source_rpc_failed": 29,
+      "legit_charge_ok": 30,
+      "shopping_confirmed": 18
+    }
+  ],
+  "summary_ms": {
+    "attack_to_event_ms": {
+      "median": 0.6755605,
+      "min": 0.573437,
+      "max": 1.080169,
+      "n": 10
+    },
+    "event_to_decision_ms": {
+      "median": 573.270727,
+      "min": 80.725553,
+      "max": 1153.116022,
+      "n": 10
+    },
+    "received_to_decision_ms": {
+      "median": 1.8459265,
+      "min": 0.305473,
+      "max": 246.925464,
+      "n": 10
+    },
+    "decision_to_ack_ms": {
+      "median": 431.330368,
+      "min": 408.636734,
+      "max": 444.456334,
+      "n": 10
+    },
+    "ack_to_first_failed_rpc_ms": {
+      "median": 1000.8470199999999,
+      "min": 409.346291,
+      "max": 1484.839362,
+      "n": 10
+    },
+    "attack_to_first_failed_rpc_ms": {
+      "median": 2005.6786035,
+      "min": 2003.112041,
+      "max": 2009.602194,
+      "n": 10
+    }
+  },
+  "blocked_attack_ratio": 0.9666666666666667,
+  "attack_rpcs": 300,
+  "attack_rpcs_ok": 10,
+  "note": "GD7 block D: per-case detection/mitigation timeline from one run_s2.py run (read-only)."
+}

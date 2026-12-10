@@ -1,0 +1,374 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GĐ7 · Kết quả đánh giá (tải 10 users) · Kernel Notes</title><meta name="description" content="Overhead của Tetragon/Istio/responder, độ trễ phát hiện–chặn ~1 s, blast radius 11/11 → 0/11 và phát hiện báo nhầm khi có mesh.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a><header class="top"><div class="shell bar">
+<a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
+<nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
+<a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 34 · LAB THỰC TẾ · GĐ7 · Kết quả · 10 PHÚT ĐỌC</div>
+<h1>GĐ7 · Kết quả đánh giá (tải 10 users)</h1><p>Overhead của Tetragon/Istio/responder, độ trễ phát hiện–chặn ~1 s, blast radius 11/11 → 0/11 và phát hiện báo nhầm khi có mesh.</p></header>
+<div class="shell reading"><article class="prose"><p>Cập nhật 10/12/2026. Batch chạy trên lab từ 03:47 đến 13:04 UTC theo <a href="34-gd7-protocol-danh-gia.html">protocol</a> v1 → v1.1 → v1.2. Đây là kết quả <strong>mức tải L1 (10 users)</strong>; mức tải L2 (30 users) chưa chạy.</p>
+<h2 id="gd7-de-lam-gi-nhac-lai-mot-dong">GĐ7 để làm gì? (nhắc lại một dòng)</h2>
+<p>GĐ1–GĐ6 xây xong hệ thống. GĐ7 trả lời bằng con số: <strong>hệ thống bắt và chặn tốt đến đâu, và phải trả bao nhiêu tài nguyên, độ trễ cho việc đó.</strong> Giống chủ cửa hàng vừa lắp camera và thuê bảo vệ: muốn biết bắt trộm nhanh cỡ nào, trộm còn đi được bao nhiêu quầy, và khách có bị chậm hơn không.</p>
+<h2 id="tom-tat-trong-6-cau">Tóm tắt trong 6 câu</h2>
+<ol>
+<li><strong>Chặn đường di chuyển ngang:</strong> khi bị cô lập tự động, Pod tấn công từ chạm được <strong>11/11 service</strong> xuống <strong>0/11</strong>, cả 3 lần lặp; gỡ cô lập thì trở lại 11/11.</li>
+<li><strong>Tốc độ:</strong> từ lúc tấn công đến khi Tetragon thấy mất ~0,7 ms; từ sự kiện đến khi NetworkPolicy có hiệu lực ở API mất trung vị <strong>~1,0 s</strong> (0,52–1,60 s, 10 ca).</li>
+<li><strong>Mức chặn:</strong> 290/300 RPC tấn công bị chặn (<strong>96,7 %</strong>); mỗi ca đúng 1 RPC đầu lọt vì tới trước khi policy kịp áp. 300/300 RPC hợp lệ và 180/180 lượt mua hàng vẫn thành công.</li>
+<li><strong>Chi phí lớn nhất là Tetragon:</strong> ~<strong>79 millicore</strong> CPU và ~<strong>422 MiB</strong> RAM cho 2 agent; độ trễ p95 của web tăng từ ~57 ms lên ~94 ms. Mesh (2 sidecar) chỉ thêm ~10 millicore và ~110 MiB; responder làm CPU máy CP tăng từ ~6,8 % lên ~13,6 %.</li>
+<li><strong>Không có lỗi do giám sát:</strong> throughput giữ 2,2 request/s, tỉ lệ lỗi request ≤ 0,16 % ở mọi lượt.</li>
+<li><strong>Phát hiện mới, quan trọng:</strong> khi chạy cùng Istio, rule S2 đã đóng băng <strong>báo nhầm ~82 lần/phút</strong> từ chính sidecar của paymentservice (<code>pilot-agent</code>, <code>envoy</code>). Ở chế độ chỉ theo dõi nên không có hành động nào, nhưng <strong>không được bật phản ứng tự động khi có mesh</strong> nếu chưa xử lý điểm này.</li>
+</ol>
+<h2 id="1-khoi-p-chi-phi-hieu-nang">1. Khối P · Chi phí hiệu năng</h2>
+<p>Mỗi điều kiện 3 lượt, thứ tự xoay (C0→C3, C3→C0, C0→C3). Mỗi lượt: Locust 10 users, seed 42, warm-up 5 phút, đo 10 phút (~1.300 request). Số trong bảng: <strong>trung vị (min–max)</strong>. Hai khoảng min–max chồng nhau thì coi là <strong>chưa phân biệt được</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Điều kiện</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0</td>
+<td>Không Tetragon, không mesh (đối chứng)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>+ Tetragon (2 TracingPolicy)</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>+ Istio: sidecar ở checkout/payment, STRICT mTLS + ALLOW <code>Charge</code></td>
+</tr>
+<tr>
+<td>C3</td>
+<td>+ responder <code>live_s2</code> chế độ watch trên máy CP</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>C0</th>
+<th>C1</th>
+<th>C2</th>
+<th>C3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Throughput (request/s)</td>
+<td>2,2 (2,1–2,2)</td>
+<td>2,2 (2,2–2,2)</td>
+<td>2,2 (2,2–2,2)</td>
+<td>2,2 (2,1–2,2)</td>
+</tr>
+<tr>
+<td>Tỉ lệ lỗi</td>
+<td>0 % (0–0,08 %)</td>
+<td>0 %</td>
+<td>0 %</td>
+<td>0 % (0–0,16 %)</td>
+</tr>
+<tr>
+<td>p50 (ms)</td>
+<td>22,3 (22,0–24,0)</td>
+<td>27,2 (26,8–31,5)</td>
+<td>26,9 (26,7–27,8)</td>
+<td>28,6 (28,1–28,9)</td>
+</tr>
+<tr>
+<td>p95 (ms)</td>
+<td><strong>56,6</strong> (51,0–76,6)</td>
+<td><strong>93,7</strong> (93,5–108,6)</td>
+<td>91,9 (86,6–104,0)</td>
+<td>92,5 (90,4–99,7)</td>
+</tr>
+<tr>
+<td>p99 (ms)</td>
+<td>89,1 (86,8–106,2)</td>
+<td>158,5 (156,0–187,6)</td>
+<td>162,2 (134,8–<strong>1.302</strong>)</td>
+<td>137,4 (118,4–173,7)</td>
+</tr>
+<tr>
+<td>p95 checkout (ms)</td>
+<td>78,1 (70,3–97,7)</td>
+<td>112,7 (110,1–120,4)</td>
+<td>105,9 (105,9–134,9)</td>
+<td>126,5 (109,7–128,8)</td>
+</tr>
+<tr>
+<td>CPU Tetragon (mcore)</td>
+<td>0,2</td>
+<td><strong>79,1</strong> (78,3–88,6)</td>
+<td>78,4 (78,1–84,1)</td>
+<td>84,2 (80,1–85,6)</td>
+</tr>
+<tr>
+<td>RAM Tetragon (MiB)</td>
+<td>12</td>
+<td><strong>434,6</strong> (428–436)</td>
+<td>433,7 (431–447)</td>
+<td>436,8 (435–444)</td>
+</tr>
+<tr>
+<td>CPU ứng dụng boutique (mcore)</td>
+<td>68,1 (67,8–75,8)</td>
+<td>86,7 (85,0–97,6)</td>
+<td>90,3 (89,4–92,2)</td>
+<td>93,9 (90,5–95,0)</td>
+</tr>
+<tr>
+<td>RAM ứng dụng boutique (MiB)</td>
+<td>358,5</td>
+<td>358,1</td>
+<td><strong>430,1</strong> (420–439)</td>
+<td>438,0 (428–439)</td>
+</tr>
+<tr>
+<td>CPU sidecar istio-proxy (mcore)</td>
+<td>0</td>
+<td>0</td>
+<td><strong>7,6</strong> (7,5–7,6)</td>
+<td>7,8 (7,5–7,9)</td>
+</tr>
+<tr>
+<td>istiod CPU / RAM</td>
+<td>—</td>
+<td>—</td>
+<td>2,8 mcore / 39,7 MiB</td>
+<td>2,9 / 39,5</td>
+</tr>
+<tr>
+<td>CPU máy CP (%)</td>
+<td>6,7</td>
+<td>6,7</td>
+<td>6,8</td>
+<td><strong>13,6</strong> (13,5–14,1)</td>
+</tr>
+<tr>
+<td>RAM máy CP (MiB)</td>
+<td>1.685</td>
+<td>1.694</td>
+<td>1.720</td>
+<td>1.789</td>
+</tr>
+<tr>
+<td>RAM worker w1 / w2 (MiB)</td>
+<td>1.839 / 1.710</td>
+<td>2.044 / 1.915</td>
+<td>2.075 / 1.991</td>
+<td>2.080 / 2.006</td>
+</tr>
+</tbody>
+</table>
+<h3 id="doc-bang-the-nao">Đọc bảng thế nào</h3>
+<ul>
+<li><strong>Tetragon (C0 → C1)</strong> là chi phí rõ nhất, cả hai khoảng không chồng nhau:</li>
+<li>agent tốn ~79 mcore (≈ 0,08 core) và ~422 MiB; mỗi worker tốn thêm ~205 MiB RAM, tức ~5 % RAM của VM 4 GB;</li>
+<li>CPU của chính ứng dụng tăng ~19 mcore (68 → 87). Lý do: hook eBPF chạy <em>bên trong</em> syscall của ứng dụng, nên kernel tính phần đó vào CPU của ứng dụng;</li>
+<li>p95 tăng ~37 ms (57 → 94 ms), p50 tăng ~5 ms. Ví dụ: một trang trước đây 95 % yêu cầu xong trong 57 ms, nay là 94 ms.</li>
+<li><strong>Mesh (C1 → C2)</strong> nhẹ vì chỉ 2 service có sidecar: thêm ~7,6 mcore ở proxy, ~2,8 mcore ở istiod, ~72 MiB RAM cho 2 sidecar và ~40 MiB cho istiod. <strong>Độ trễ p50/p95 không phân biệt được với C1.</strong> Lượt <code>C2-rep1</code> có p99 = 1,3 s: chỉ một lượt, hai lượt còn lại 135–162 ms, nên đây là đuôi bất thường của một lượt, không phải xu hướng.</li>
+<li><strong>Responder (C2 → C3)</strong> chạy trên CP: CPU máy CP tăng ~6,8 điểm % (≈ 0,27 core trên 4 vCPU), RAM CP +69 MiB. Chính tiến trình runner/<code>live_s2</code> chỉ dùng 13,6–14,4 s CPU trong 600 s đo (≈ 23 mcore); phần còn lại là các tiến trình <code>kubectl logs -f</code> kéo log Tetragon (~140.000 dòng/10 phút) và API server phục vụ luồng log đó. Độ trễ ứng dụng không phân biệt được với C2.</li>
+</ul>
+<h2 id="2-khoi-d-do-tre-phat-hien-va-phan-ung-s2-live-10-ca">2. Khối D · Độ trễ phát hiện và phản ứng (S2 live, 10 ca)</h2>
+<p>Run <code>gd6-s2-20261210T115524Z-1692842</code>, điều kiện C1, 10 ca auto xen kẽ w1/w2, cleanup sạch. Lý do chạy ở C1: ở C2, STRICT mTLS chặn Pod tấn công ngay ở bước TLS nên không đo được NetworkPolicy.</p>
+<table>
+<thead>
+<tr>
+<th>Đoạn thời gian</th>
+<th>Trung vị</th>
+<th>Min–max</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tấn công → Tetragon ghi sự kiện</td>
+<td>0,68 ms</td>
+<td>0,57–1,08 ms</td>
+<td>eBPF thấy gần như tức thì</td>
+</tr>
+<tr>
+<td>Sự kiện → detector quyết định</td>
+<td>573 ms</td>
+<td>81–1.153 ms</td>
+<td>chủ yếu là đường log Tetragon → <code>kubectl logs -f</code> → detector</td>
+</tr>
+<tr>
+<td>… trong đó: nhận được → quyết định</td>
+<td>1,8 ms</td>
+<td>0,3–247 ms</td>
+<td>bản thân rule rất nhanh</td>
+</tr>
+<tr>
+<td>Quyết định → API server nhận NetworkPolicy</td>
+<td>431 ms</td>
+<td>409–444 ms</td>
+<td>ghi policy + lease</td>
+</tr>
+<tr>
+<td><strong>Sự kiện → policy có hiệu lực ở API</strong></td>
+<td><strong>~1.005 ms</strong></td>
+<td>518–1.596 ms</td>
+<td>tổng thời gian phản ứng</td>
+</tr>
+<tr>
+<td>Tấn công → RPC tấn công đầu tiên thất bại</td>
+<td>2.006 ms</td>
+<td>2.003–2.010 ms</td>
+<td>cận trên: tool tấn công gửi 1 RPC mỗi 2 s, nên RPC thứ 2 luôn thất bại</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>RPC tấn công: <strong>290/300 bị chặn (96,7 %)</strong>, mỗi ca lọt đúng 1 RPC đầu.</li>
+<li>Không ảnh hưởng hợp lệ: <strong>300/300</strong> <code>Charge</code> đúng danh tính và <strong>180/180</strong> lượt mua hàng thành công.</li>
+<li>So với GĐ6 (3 ca): GĐ6 sự kiện → quyết định 209–1.138 ms, quyết định → ACK 441–484 ms; GĐ7 nằm cùng khoảng, giờ có 10 ca.</li>
+</ul>
+<p>Giới hạn: chỉ S2 có đường live. S1/S3/S4/S5 chỉ phát hiện được bằng R5/ancestry chạy offline; độ lệch thời gian của chúng lấy từ kết quả holdout GĐ5 đã đóng băng, không phải độ trễ live.</p>
+<h2 id="3-khoi-b-blast-radius">3. Khối B · Blast radius</h2>
+<p>Pod tấn công (SA <code>default</code>, không sidecar, ở w1) thử TCP tới 22 đích (11 Service × cổng thật + cổng 65000 đóng) và gọi <code>Charge</code> 3 lần. Mỗi trạng thái 3 lần lặp, cả 9 lượt <code>completed</code>, 3 lần lặp <strong>giống hệt nhau</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Service chạm được (TCP)</th>
+<th><code>Charge</code></th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 · không bảo vệ (C1)</td>
+<td><strong>11/11</strong></td>
+<td>3/3 OK</td>
+<td>đi khắp cửa hàng, lấy được tiền</td>
+</tr>
+<tr>
+<td>B1 · chỉ mesh (C2)</td>
+<td>11/11</td>
+<td><strong>3/3 UNAVAILABLE</strong></td>
+<td>két (payment) đã khoá, nhưng vẫn đi lại khắp nơi</td>
+</tr>
+<tr>
+<td>B2 · cô lập tự động (C1)</td>
+<td><strong>0/11</strong></td>
+<td>3/3 UNAVAILABLE</td>
+<td>14 đích bị từ chối, 8 timeout; trước khi cô lập 1/30 RPC kích hoạt lọt</td>
+</tr>
+<tr>
+<td>Sau khi gỡ cô lập (B2)</td>
+<td>11/11</td>
+<td>—</td>
+<td>Pod hoạt động lại bình thường</td>
+</tr>
+</tbody>
+</table>
+<p>Cổng 65000 đóng không kết nối được ở mọi trạng thái (0/11), chứng tỏ công cụ không đếm nhầm.</p>
+<p>Đọc kết quả: mesh bảo vệ <strong>đúng một tài sản</strong> (API <code>Charge</code>) nhưng không giới hạn phạm vi di chuyển; cô lập NetworkPolicy giảm phạm vi từ 11 xuống 0 service. Hai lớp bổ sung cho nhau, đúng tinh thần Zero Trust “nhiều lớp”.</p>
+<p>Giới hạn: actor không có sidecar nên B1 chứng minh tác dụng của <strong>STRICT mTLS</strong>; phân quyền theo ServiceAccount (ALLOW) đã được GĐ6 kiểm bằng caller có mesh và không đo lại ở đây.</p>
+<h2 id="4-phat-hien-moi-rule-s2-bao-nham-khi-co-istio">4. Phát hiện mới: rule S2 báo nhầm khi có Istio</h2>
+<p>Trong C3, <code>live_s2</code> chạy chế độ <strong>watch</strong> (chỉ ghi, không chặn) trên traffic bình thường của Locust. Kết quả ở cả 3 lượt:</p>
+<table>
+<thead>
+<tr>
+<th>Lượt</th>
+<th>Quyết định “vi phạm” trong 10 phút đo</th>
+<th>Toàn bộ thời gian chạy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C3-rep1</td>
+<td>803</td>
+<td>1.212</td>
+</tr>
+<tr>
+<td>C3-rep2</td>
+<td>828</td>
+<td>1.231</td>
+</tr>
+<tr>
+<td>C3-rep3</td>
+<td>821</td>
+<td>1.236</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tất cả</strong> đều cùng một nguồn: Pod <code>paymentservice</code>, binary <code>/usr/local/bin/pilot-agent</code> (~78 %) và <code>/usr/local/bin/envoy</code>, kết nối tới chính <code>paymentservice</code>. Đây là sidecar Istio tự kiểm tra sức khỏe và chuyển tiếp traffic vào ứng dụng. Rule S2 chỉ cho checkout gọi payment, nên khi sidecar của payment kết nối vào payment, rule coi là “ServiceAccount payment gọi payment” và báo vi phạm.</p>
+<p>Ý nghĩa:
+- Đây là <strong>dương tính giả</strong> (~82 lần/phút), không phải tấn công.
+- Không có hành động nào vì đang ở watch, và Pod ứng dụng chưa opt-in cô lập. Nhưng nếu bật auto cho payment khi có mesh, hệ thống sẽ <strong>tự cô lập chính payment</strong>.
+- Nguyên nhân gốc trùng với giới hạn đã biết: rule và R5 được xây trên dữ liệu <strong>không có mesh</strong>. GĐ6 chạy auto NP khi không có sidecar, nên không gặp.
+- Theo quy tắc của đề tài, <strong>không sửa rule hay ngưỡng</strong> trong GĐ7. Hướng sửa cho phiên bản sau: loại trừ tiến trình sidecar (<code>pilot-agent</code>, <code>envoy</code>, UID 1337) hoặc traffic tự gọi chính mình, rồi đánh giá lại trên holdout.</p>
+<p>Bằng chứng: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-c3-watch-decisions.json">results-c3-watch-decisions.json</a>.</p>
+<h2 id="5-luot-loi-va-sua-doi-protocol-giu-nguyen-khong-xoa">5. Lượt lỗi và sửa đổi protocol (giữ nguyên, không xoá)</h2>
+<table>
+<thead>
+<tr>
+<th>Lượt</th>
+<th>Trạng thái</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gd7-perf-C2-pilot1</code></td>
+<td>failed (pilot)</td>
+<td>đếm cả Pod Locust vào Pod ứng dụng → sửa trước khi đóng băng</td>
+</tr>
+<tr>
+<td><code>gd7-blast-B1-pilot1</code></td>
+<td>failed (pilot)</td>
+<td>thiếu thư mục <code>actor-setup</code> → sửa trước khi đóng băng</td>
+</tr>
+<tr>
+<td><code>gd7-perf-C3-rep2-1796879183842944533</code></td>
+<td><strong>failed</strong></td>
+<td>đọc log Tetragon qua kubelet bị treo &gt; 60 s → <strong>v1.1</strong> thử lại 3 lần</td>
+</tr>
+<tr>
+<td><code>gd7-perf-C1-rep2-1796895930034890657</code></td>
+<td><strong>failed</strong></td>
+<td>log container vừa bị rotate, đếm được 0 sự kiện ở w2 trong khi Prometheus ghi 58–80 sự kiện/s → <strong>v1.2</strong> dùng bộ đếm Prometheus</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai lỗi chính thức đều ở <strong>bước kiểm tra trước khi đo</strong>, không chạm phần đo. Tetragon không restart; dọn dẹp sạch. Mỗi lượt chạy lại là lượt mới với mã băm riêng. Kết quả cuối dùng 12 lượt <code>completed</code> (3 × 4 điều kiện): 4 lượt rep1 chạy bằng mã v1, các lượt sau chạy bằng v1.1/v1.2. Manifest: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/protocol-v1-manifest.json">v1</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/protocol-v1.1-manifest.json">v1.1</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/protocol-v1.2-manifest.json">v1.2</a>.</p>
+<p>Trạng thái lab sau batch: <strong>C2</strong> (Tetragon bật, mesh + 2 guard của run <code>gd7-cond-*</code>), không NetworkPolicy, 11/11 Pod Ready.</p>
+<h2 id="6-gioi-han-cua-ket-qua">6. Giới hạn của kết quả</h2>
+<ol>
+<li>Mỗi điều kiện chỉ 3 lượt và tải nhẹ (2,2 request/s), nên chỉ phân biệt được chênh lệch lớn (Tetragon), không kết luận được chênh lệch nhỏ (mesh, responder) về độ trễ.</li>
+<li>CPU/RAM là trung bình theo Prometheus (bước 15 s) trong 10 phút đo, không phải đỉnh.</li>
+<li>Lab 3 VM nhỏ, 1 control plane: số tuyệt đối không áp dụng thẳng cho cluster production.</li>
+<li>Độ trễ cross-node mang theo sai lệch đồng hồ giữa các node (đã giới hạn riêng trong <code>latency_d.py</code>).</li>
+<li>Mức tải 30 users (L2) chưa chạy.</li>
+</ol>
+<h2 id="7-bang-chung">7. Bằng chứng</h2>
+<ul>
+<li>Hiệu năng: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-perf.json">results-perf.json</a>, bảng tự sinh <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/RESULTS-PERF.md">RESULTS-PERF.md</a></li>
+<li>Khối D: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-latency-d.json">results-latency-d.json</a></li>
+<li>Khối B: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-blast.json">results-blast.json</a></li>
+<li>Báo nhầm khi có mesh: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-c3-watch-decisions.json">results-c3-watch-decisions.json</a></li>
+<li>Toàn bộ thư mục run nằm trên lab-cp ở <code>~/Testbed_Online_Boutique/runs/gd7-*</code> và <code>gd6-s2-20261210T115524Z-1692842</code>.</li>
+</ul><div class="finish"><button class="button" data-complete="35-gd7-ket-qua-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="34-gd7-protocol-danh-gia.html">← GĐ7 · Protocol đánh giá (v1.2)</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<ul>
+<li><a href="#gd7-de-lam-gi-nhac-lai-mot-dong">GĐ7 để làm gì? (nhắc lại một dòng)</a></li>
+<li><a href="#tom-tat-trong-6-cau">Tóm tắt trong 6 câu</a></li>
+<li><a href="#1-khoi-p-chi-phi-hieu-nang">1. Khối P · Chi phí hiệu năng</a><ul>
+<li><a href="#doc-bang-the-nao">Đọc bảng thế nào</a></li>
+</ul>
+</li>
+<li><a href="#2-khoi-d-do-tre-phat-hien-va-phan-ung-s2-live-10-ca">2. Khối D · Độ trễ phát hiện và phản ứng (S2 live, 10 ca)</a></li>
+<li><a href="#3-khoi-b-blast-radius">3. Khối B · Blast radius</a></li>
+<li><a href="#4-phat-hien-moi-rule-s2-bao-nham-khi-co-istio">4. Phát hiện mới: rule S2 báo nhầm khi có Istio</a></li>
+<li><a href="#5-luot-loi-va-sua-doi-protocol-giu-nguyen-khong-xoa">5. Lượt lỗi và sửa đổi protocol (giữ nguyên, không xoá)</a></li>
+<li><a href="#6-gioi-han-cua-ket-qua">6. Giới hạn của kết quả</a></li>
+<li><a href="#7-bang-chung">7. Bằng chứng</a></li>
+</ul>
+</div>
+</aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>

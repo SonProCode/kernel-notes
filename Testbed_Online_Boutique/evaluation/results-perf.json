@@ -1,0 +1,923 @@
+{
+  "runs": {
+    "C0": [
+      {
+        "run": "gd7-perf-C0-rep1-1796874465892499772",
+        "label": "rep1",
+        "metrics": {
+          "p50_ms": 23.962218780070543,
+          "p95_ms": 76.55141036957502,
+          "p99_ms": 106.23787995427847,
+          "checkout_p95_ms": 97.69835416227579,
+          "throughput_rps": 2.191651060427426,
+          "failure_ratio": 0.0007604562737642585,
+          "cpu_lab-cp_pct": 7.003455284558903,
+          "cpu_lab-w1_pct": 4.756300812998856,
+          "cpu_lab-w2_pct": 4.073171882459937,
+          "mem_lab-cp_mib": 1691.0404916158536,
+          "mem_lab-w1_mib": 1845.4989519817073,
+          "mem_lab-w2_mib": 1718.401581554878,
+          "cpu_ns_boutique_mcores": 75.79858511698023,
+          "cpu_ns_kube-system_mcores": 7.350182232569811,
+          "cpu_ns_monitoring_mcores": 52.41232409223331,
+          "cpu_ns_telemetry_mcores": 0.14291551667535696,
+          "mem_ns_boutique_mib": 347.4173971036585,
+          "mem_ns_kube-system_mib": 47.52991615853659,
+          "mem_ns_monitoring_mib": 989.1825457317074,
+          "mem_ns_telemetry_mib": 12.322313262195122,
+          "cpu_istio_proxy_mcores": 0.0
+        }
+      },
+      {
+        "run": "gd7-perf-C0-rep2-1796899559850000621",
+        "label": "rep2",
+        "metrics": {
+          "p50_ms": 22.028139792382717,
+          "p95_ms": 50.99417129531503,
+          "p99_ms": 89.05819663777947,
+          "checkout_p95_ms": 78.14159290865064,
+          "throughput_rps": 2.1383166666502094,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.713211382109849,
+          "cpu_lab-w1_pct": 4.6945121951308515,
+          "cpu_lab-w2_pct": 4.067682926836464,
+          "mem_lab-cp_mib": 1681.334317835366,
+          "mem_lab-w1_mib": 1838.7497141768292,
+          "mem_lab-w2_mib": 1709.802305640244,
+          "cpu_ns_boutique_mcores": 68.08322723627451,
+          "cpu_ns_kube-system_mcores": 7.715156982783167,
+          "cpu_ns_monitoring_mcores": 55.238587807303894,
+          "cpu_ns_telemetry_mcores": 0.16406901886147277,
+          "mem_ns_boutique_mib": 358.5383955792683,
+          "mem_ns_kube-system_mib": 49.83755716463415,
+          "mem_ns_monitoring_mib": 989.7201791158536,
+          "mem_ns_telemetry_mib": 12.34689405487805,
+          "cpu_istio_proxy_mcores": 0.0
+        }
+      },
+      {
+        "run": "gd7-perf-C0-rep3-1796900720533777039",
+        "label": "rep3",
+        "metrics": {
+          "p50_ms": 22.289274726063013,
+          "p95_ms": 56.63979006931186,
+          "p99_ms": 86.84575604274869,
+          "checkout_p95_ms": 70.31048974022269,
+          "throughput_rps": 2.158313888989889,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.657926829274355,
+          "cpu_lab-w1_pct": 4.668902439033102,
+          "cpu_lab-w2_pct": 3.983536585351468,
+          "mem_lab-cp_mib": 1684.6918826219512,
+          "mem_lab-w1_mib": 1824.7440929878048,
+          "mem_lab-w2_mib": 1703.592987804878,
+          "cpu_ns_boutique_mcores": 67.84169010862898,
+          "cpu_ns_kube-system_mcores": 7.839025369993908,
+          "cpu_ns_monitoring_mcores": 53.11333630037993,
+          "cpu_ns_telemetry_mcores": 0.17485038235854974,
+          "mem_ns_boutique_mib": 358.9700838414634,
+          "mem_ns_kube-system_mib": 50.12957317073171,
+          "mem_ns_monitoring_mib": 981.3029725609756,
+          "mem_ns_telemetry_mib": 12.346798780487806,
+          "cpu_istio_proxy_mcores": 0.0
+        }
+      }
+    ],
+    "C1": [
+      {
+        "run": "gd7-perf-C1-rep1-1796875654706960576",
+        "label": "rep1",
+        "metrics": {
+          "p50_ms": 31.466145999729633,
+          "p95_ms": 108.56545530259609,
+          "p99_ms": 187.62325588613749,
+          "checkout_p95_ms": 120.40516501292586,
+          "throughput_rps": 2.2366551438037794,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.924390243910579,
+          "cpu_lab-w1_pct": 6.817276422771991,
+          "cpu_lab-w2_pct": 6.103048780497652,
+          "mem_lab-cp_mib": 1715.7634336890244,
+          "mem_lab-w1_mib": 2043.6527248475609,
+          "mem_lab-w2_mib": 1928.5463986280488,
+          "cpu_ns_boutique_mcores": 97.61469974121712,
+          "cpu_ns_kube-system_mcores": 7.826875227489131,
+          "cpu_ns_monitoring_mcores": 55.296115009220294,
+          "cpu_ns_telemetry_mcores": 88.61790429275374,
+          "mem_ns_boutique_mib": 352.5353467987805,
+          "mem_ns_kube-system_mib": 48.47637195121951,
+          "mem_ns_monitoring_mib": 983.2135099085366,
+          "mem_ns_telemetry_mib": 427.9603658536585,
+          "cpu_istio_proxy_mcores": 0.0
+        }
+      },
+      {
+        "run": "gd7-perf-C1-rep2-1796898391470643388",
+        "label": "rep2",
+        "metrics": {
+          "p50_ms": 27.216934133321047,
+          "p95_ms": 93.49644416943192,
+          "p99_ms": 156.04604268446565,
+          "checkout_p95_ms": 112.69038170576096,
+          "throughput_rps": 2.208313633346133,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.662195121951788,
+          "cpu_lab-w1_pct": 6.327642276424092,
+          "cpu_lab-w2_pct": 5.559349593491582,
+          "mem_lab-cp_mib": 1694.41796875,
+          "mem_lab-w1_mib": 2041.9208269817073,
+          "mem_lab-w2_mib": 1913.453982469512,
+          "cpu_ns_boutique_mcores": 86.72786296533802,
+          "cpu_ns_kube-system_mcores": 7.736235863106232,
+          "cpu_ns_monitoring_mcores": 54.097688761316874,
+          "cpu_ns_telemetry_mcores": 79.11833010177341,
+          "mem_ns_boutique_mib": 358.1475800304878,
+          "mem_ns_kube-system_mib": 50.11309070121951,
+          "mem_ns_monitoring_mib": 974.737900152439,
+          "mem_ns_telemetry_mib": 436.1820693597561,
+          "cpu_istio_proxy_mcores": 0.0
+        }
+      },
+      {
+        "run": "gd7-perf-C1-rep3-1796901906890038457",
+        "label": "rep3",
+        "metrics": {
+          "p50_ms": 26.826289016753435,
+          "p95_ms": 93.74296804890037,
+          "p99_ms": 158.4668532013893,
+          "checkout_p95_ms": 110.06835708394647,
+          "throughput_rps": 2.1699781776238605,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.5878048780510525,
+          "cpu_lab-w1_pct": 6.284756097569686,
+          "cpu_lab-w2_pct": 5.562398373991692,
+          "mem_lab-cp_mib": 1677.6769245426829,
+          "mem_lab-w1_mib": 2089.4372141768295,
+          "mem_lab-w2_mib": 1914.6380525914635,
+          "cpu_ns_boutique_mcores": 84.98623714594392,
+          "cpu_ns_kube-system_mcores": 7.711208842987147,
+          "cpu_ns_monitoring_mcores": 54.182837670086364,
+          "cpu_ns_telemetry_mcores": 78.25051611943911,
+          "mem_ns_boutique_mib": 360.2992568597561,
+          "mem_ns_kube-system_mib": 50.15967987804878,
+          "mem_ns_monitoring_mib": 977.0600228658536,
+          "mem_ns_telemetry_mib": 434.5568788109756,
+          "cpu_istio_proxy_mcores": 0.0
+        }
+      }
+    ],
+    "C2": [
+      {
+        "run": "gd7-perf-C2-rep1-1796876858597525586",
+        "label": "rep1",
+        "metrics": {
+          "p50_ms": 27.805726043879986,
+          "p95_ms": 104.04365882277489,
+          "p99_ms": 1302.285554818809,
+          "checkout_p95_ms": 134.8584396764636,
+          "throughput_rps": 2.169982625186484,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.788225055155479,
+          "cpu_lab-w1_pct": 9.714634146354902,
+          "cpu_lab-w2_pct": 9.226626016245023,
+          "mem_lab-cp_mib": 1759.0277248475609,
+          "mem_lab-w1_mib": 2075.1541539634145,
+          "mem_lab-w2_mib": 2001.294493140244,
+          "cpu_ns_boutique_mcores": 92.20865982278401,
+          "cpu_ns_istio-system_mcores": 2.815369440666107,
+          "cpu_ns_kube-system_mcores": 7.7900843879038195,
+          "cpu_ns_monitoring_mcores": 57.74924218641512,
+          "cpu_ns_telemetry_mcores": 84.12450784081595,
+          "mem_ns_boutique_mib": 419.7136051829268,
+          "mem_ns_istio-system_mib": 38.81202362804878,
+          "mem_ns_kube-system_mib": 47.86737804878049,
+          "mem_ns_monitoring_mib": 988.5524009146342,
+          "mem_ns_telemetry_mib": 430.581650152439,
+          "cpu_istio_proxy_mcores": 7.61576456319586
+        }
+      },
+      {
+        "run": "gd7-perf-C2-rep2-1796894740293290901",
+        "label": "rep2",
+        "metrics": {
+          "p50_ms": 26.883541140705347,
+          "p95_ms": 91.94224886596203,
+          "p99_ms": 162.1787091717124,
+          "checkout_p95_ms": 105.92632507905364,
+          "throughput_rps": 2.153324429395194,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.76747967479126,
+          "cpu_lab-w1_pct": 6.396138211380982,
+          "cpu_lab-w2_pct": 5.806707317076767,
+          "mem_lab-cp_mib": 1701.3298399390244,
+          "mem_lab-w1_mib": 2075.3727134146343,
+          "mem_lab-w2_mib": 1991.397580030488,
+          "cpu_ns_boutique_mcores": 90.33364720473443,
+          "cpu_ns_istio-system_mcores": 2.8179861616055004,
+          "cpu_ns_kube-system_mcores": 7.86317960826491,
+          "cpu_ns_monitoring_mcores": 54.25558335356622,
+          "cpu_ns_telemetry_mcores": 78.3575816864275,
+          "mem_ns_boutique_mib": 439.3977705792683,
+          "mem_ns_istio-system_mib": 39.73380335365854,
+          "mem_ns_kube-system_mib": 50.1304306402439,
+          "mem_ns_monitoring_mib": 972.1263338414634,
+          "mem_ns_telemetry_mib": 433.6869283536585,
+          "cpu_istio_proxy_mcores": 7.484617696368624
+        }
+      },
+      {
+        "run": "gd7-perf-C2-rep3-1796905499209733702",
+        "label": "rep3",
+        "metrics": {
+          "p50_ms": 26.736002881079912,
+          "p95_ms": 86.59094572067261,
+          "p99_ms": 134.80323879048228,
+          "checkout_p95_ms": 105.9301751665771,
+          "throughput_rps": 2.1633131622698496,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 6.826422764229727,
+          "cpu_lab-w1_pct": 6.416666666679919,
+          "cpu_lab-w2_pct": 5.8552845528423125,
+          "mem_lab-cp_mib": 1719.9126333841464,
+          "mem_lab-w1_mib": 2079.9176829268295,
+          "mem_lab-w2_mib": 1981.3082126524391,
+          "cpu_ns_boutique_mcores": 89.41230421304186,
+          "cpu_ns_istio-system_mcores": 2.8910917413599493,
+          "cpu_ns_kube-system_mcores": 8.055716470460709,
+          "cpu_ns_monitoring_mcores": 54.04036529265214,
+          "cpu_ns_telemetry_mcores": 78.14612871567658,
+          "mem_ns_boutique_mib": 430.0966082317073,
+          "mem_ns_istio-system_mib": 48.10623094512195,
+          "mem_ns_kube-system_mib": 50.58612804878049,
+          "mem_ns_monitoring_mib": 990.576600609756,
+          "mem_ns_telemetry_mib": 446.7209413109756,
+          "cpu_istio_proxy_mcores": 7.564628304496217
+        }
+      }
+    ],
+    "C3": [
+      {
+        "run": "gd7-perf-C3-rep1-1796878020312947637",
+        "label": "rep1",
+        "metrics": {
+          "p50_ms": 28.908986132591963,
+          "p95_ms": 99.7114428319037,
+          "p99_ms": 173.74785104766488,
+          "checkout_p95_ms": 126.4950716868043,
+          "throughput_rps": 2.169888005024956,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 14.095934959345243,
+          "cpu_lab-w1_pct": 7.233333333335795,
+          "cpu_lab-w2_pct": 6.739024390230844,
+          "mem_lab-cp_mib": 1820.8245998475609,
+          "mem_lab-w1_mib": 2080.296875,
+          "mem_lab-w2_mib": 2030.329649390244,
+          "cpu_ns_boutique_mcores": 93.86483562887446,
+          "cpu_ns_istio-system_mcores": 2.7676703685010278,
+          "cpu_ns_kube-system_mcores": 8.057243994109973,
+          "cpu_ns_monitoring_mcores": 58.085700111624554,
+          "cpu_ns_telemetry_mcores": 84.17512440010734,
+          "mem_ns_boutique_mib": 428.0011432926829,
+          "mem_ns_istio-system_mib": 39.50524009146341,
+          "mem_ns_kube-system_mib": 48.658250762195124,
+          "mem_ns_monitoring_mib": 1015.3606135670732,
+          "mem_ns_telemetry_mib": 436.832793445122,
+          "cpu_istio_proxy_mcores": 7.7741030690395645
+        }
+      },
+      {
+        "run": "gd7-perf-C3-rep2-1796893575784754599",
+        "label": "rep2",
+        "metrics": {
+          "p50_ms": 28.13541190698743,
+          "p95_ms": 90.38435807451606,
+          "p99_ms": 137.35268777236342,
+          "checkout_p95_ms": 128.84499784559011,
+          "throughput_rps": 2.118322258485971,
+          "failure_ratio": 0.0015735641227380016,
+          "cpu_lab-cp_pct": 13.578455284549252,
+          "cpu_lab-w1_pct": 7.072560975599726,
+          "cpu_lab-w2_pct": 6.439227642272825,
+          "mem_lab-cp_mib": 1788.8821455792684,
+          "mem_lab-w1_mib": 2083.709794207317,
+          "mem_lab-w2_mib": 1997.2720083841464,
+          "cpu_ns_boutique_mcores": 90.46467708449569,
+          "cpu_ns_istio-system_mcores": 2.952362230662802,
+          "cpu_ns_kube-system_mcores": 7.698953942173505,
+          "cpu_ns_monitoring_mcores": 53.285797126740334,
+          "cpu_ns_telemetry_mcores": 80.05359417000093,
+          "mem_ns_boutique_mib": 439.2002667682927,
+          "mem_ns_istio-system_mib": 38.73904344512195,
+          "mem_ns_kube-system_mib": 50.06107088414634,
+          "mem_ns_monitoring_mib": 980.4554115853658,
+          "mem_ns_telemetry_mib": 434.5373475609756,
+          "cpu_istio_proxy_mcores": 7.519235400267303
+        }
+      },
+      {
+        "run": "gd7-perf-C3-rep3-1796906661222891949",
+        "label": "rep3",
+        "metrics": {
+          "p50_ms": 28.5810106433928,
+          "p95_ms": 92.5136748701334,
+          "p99_ms": 118.41843370348215,
+          "checkout_p95_ms": 109.65263610705733,
+          "throughput_rps": 2.1933217652798533,
+          "failure_ratio": 0.0,
+          "cpu_lab-cp_pct": 13.529674796746264,
+          "cpu_lab-w1_pct": 7.261178861779157,
+          "cpu_lab-w2_pct": 6.681707317077717,
+          "mem_lab-cp_mib": 1778.5144817073171,
+          "mem_lab-w1_mib": 2079.246951219512,
+          "mem_lab-w2_mib": 2005.5947027439024,
+          "cpu_ns_boutique_mcores": 94.98531729324911,
+          "cpu_ns_istio-system_mcores": 2.878323975693629,
+          "cpu_ns_kube-system_mcores": 7.542931933568194,
+          "cpu_ns_monitoring_mcores": 56.70263036690508,
+          "cpu_ns_telemetry_mcores": 85.57382271098608,
+          "mem_ns_boutique_mib": 438.0436356707317,
+          "mem_ns_istio-system_mib": 49.540205792682926,
+          "mem_ns_kube-system_mib": 49.3500381097561,
+          "mem_ns_monitoring_mib": 1007.7676257621952,
+          "mem_ns_telemetry_mib": 444.2180830792683,
+          "cpu_istio_proxy_mcores": 7.924090119779128
+        }
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "run": "gd7-perf-C0-pilot3-1796873902206711871",
+      "status": "completed",
+      "pilot": true,
+      "error": null
+    },
+    {
+      "run": "gd7-perf-C1-rep2-1796895930034890657",
+      "status": "failed",
+      "pilot": false,
+      "error": "ValueError: Tetragon is on but no boutique events seen"
+    },
+    {
+      "run": "gd7-perf-C2-pilot1-1796872219007066457",
+      "status": "failed",
+      "pilot": true,
+      "error": "ValueError: Boutique Pod not Ready during run"
+    },
+    {
+      "run": "gd7-perf-C2-pilot2-1796872333483919423",
+      "status": "completed",
+      "pilot": true,
+      "error": null
+    },
+    {
+      "run": "gd7-perf-C3-rep2-1796879183842944533",
+      "status": "failed",
+      "pilot": false,
+      "error": "TimeoutExpired: Command '['k3s', 'kubectl', '-n', 'telemetry', 'logs', 'tetragon-vlh58', '-c', 'export-stdout', '--since=60s']' timed out after 60 seconds"
+    }
+  ],
+  "table": {
+    "C0": {
+      "checkout_p95_ms": {
+        "median": 78.14159290865064,
+        "min": 70.31048974022269,
+        "max": 97.69835416227579,
+        "n": 3
+      },
+      "cpu_istio_proxy_mcores": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "cpu_lab-cp_pct": {
+        "median": 6.713211382109849,
+        "min": 6.657926829274355,
+        "max": 7.003455284558903,
+        "n": 3
+      },
+      "cpu_lab-w1_pct": {
+        "median": 4.6945121951308515,
+        "min": 4.668902439033102,
+        "max": 4.756300812998856,
+        "n": 3
+      },
+      "cpu_lab-w2_pct": {
+        "median": 4.067682926836464,
+        "min": 3.983536585351468,
+        "max": 4.073171882459937,
+        "n": 3
+      },
+      "cpu_ns_boutique_mcores": {
+        "median": 68.08322723627451,
+        "min": 67.84169010862898,
+        "max": 75.79858511698023,
+        "n": 3
+      },
+      "cpu_ns_istio-system_mcores": null,
+      "cpu_ns_kube-system_mcores": {
+        "median": 7.715156982783167,
+        "min": 7.350182232569811,
+        "max": 7.839025369993908,
+        "n": 3
+      },
+      "cpu_ns_monitoring_mcores": {
+        "median": 53.11333630037993,
+        "min": 52.41232409223331,
+        "max": 55.238587807303894,
+        "n": 3
+      },
+      "cpu_ns_telemetry_mcores": {
+        "median": 0.16406901886147277,
+        "min": 0.14291551667535696,
+        "max": 0.17485038235854974,
+        "n": 3
+      },
+      "failure_ratio": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0007604562737642585,
+        "n": 3
+      },
+      "mem_lab-cp_mib": {
+        "median": 1684.6918826219512,
+        "min": 1681.334317835366,
+        "max": 1691.0404916158536,
+        "n": 3
+      },
+      "mem_lab-w1_mib": {
+        "median": 1838.7497141768292,
+        "min": 1824.7440929878048,
+        "max": 1845.4989519817073,
+        "n": 3
+      },
+      "mem_lab-w2_mib": {
+        "median": 1709.802305640244,
+        "min": 1703.592987804878,
+        "max": 1718.401581554878,
+        "n": 3
+      },
+      "mem_ns_boutique_mib": {
+        "median": 358.5383955792683,
+        "min": 347.4173971036585,
+        "max": 358.9700838414634,
+        "n": 3
+      },
+      "mem_ns_istio-system_mib": null,
+      "mem_ns_kube-system_mib": {
+        "median": 49.83755716463415,
+        "min": 47.52991615853659,
+        "max": 50.12957317073171,
+        "n": 3
+      },
+      "mem_ns_monitoring_mib": {
+        "median": 989.1825457317074,
+        "min": 981.3029725609756,
+        "max": 989.7201791158536,
+        "n": 3
+      },
+      "mem_ns_telemetry_mib": {
+        "median": 12.346798780487806,
+        "min": 12.322313262195122,
+        "max": 12.34689405487805,
+        "n": 3
+      },
+      "p50_ms": {
+        "median": 22.289274726063013,
+        "min": 22.028139792382717,
+        "max": 23.962218780070543,
+        "n": 3
+      },
+      "p95_ms": {
+        "median": 56.63979006931186,
+        "min": 50.99417129531503,
+        "max": 76.55141036957502,
+        "n": 3
+      },
+      "p99_ms": {
+        "median": 89.05819663777947,
+        "min": 86.84575604274869,
+        "max": 106.23787995427847,
+        "n": 3
+      },
+      "throughput_rps": {
+        "median": 2.158313888989889,
+        "min": 2.1383166666502094,
+        "max": 2.191651060427426,
+        "n": 3
+      }
+    },
+    "C1": {
+      "checkout_p95_ms": {
+        "median": 112.69038170576096,
+        "min": 110.06835708394647,
+        "max": 120.40516501292586,
+        "n": 3
+      },
+      "cpu_istio_proxy_mcores": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "cpu_lab-cp_pct": {
+        "median": 6.662195121951788,
+        "min": 6.5878048780510525,
+        "max": 6.924390243910579,
+        "n": 3
+      },
+      "cpu_lab-w1_pct": {
+        "median": 6.327642276424092,
+        "min": 6.284756097569686,
+        "max": 6.817276422771991,
+        "n": 3
+      },
+      "cpu_lab-w2_pct": {
+        "median": 5.562398373991692,
+        "min": 5.559349593491582,
+        "max": 6.103048780497652,
+        "n": 3
+      },
+      "cpu_ns_boutique_mcores": {
+        "median": 86.72786296533802,
+        "min": 84.98623714594392,
+        "max": 97.61469974121712,
+        "n": 3
+      },
+      "cpu_ns_istio-system_mcores": null,
+      "cpu_ns_kube-system_mcores": {
+        "median": 7.736235863106232,
+        "min": 7.711208842987147,
+        "max": 7.826875227489131,
+        "n": 3
+      },
+      "cpu_ns_monitoring_mcores": {
+        "median": 54.182837670086364,
+        "min": 54.097688761316874,
+        "max": 55.296115009220294,
+        "n": 3
+      },
+      "cpu_ns_telemetry_mcores": {
+        "median": 79.11833010177341,
+        "min": 78.25051611943911,
+        "max": 88.61790429275374,
+        "n": 3
+      },
+      "failure_ratio": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "mem_lab-cp_mib": {
+        "median": 1694.41796875,
+        "min": 1677.6769245426829,
+        "max": 1715.7634336890244,
+        "n": 3
+      },
+      "mem_lab-w1_mib": {
+        "median": 2043.6527248475609,
+        "min": 2041.9208269817073,
+        "max": 2089.4372141768295,
+        "n": 3
+      },
+      "mem_lab-w2_mib": {
+        "median": 1914.6380525914635,
+        "min": 1913.453982469512,
+        "max": 1928.5463986280488,
+        "n": 3
+      },
+      "mem_ns_boutique_mib": {
+        "median": 358.1475800304878,
+        "min": 352.5353467987805,
+        "max": 360.2992568597561,
+        "n": 3
+      },
+      "mem_ns_istio-system_mib": null,
+      "mem_ns_kube-system_mib": {
+        "median": 50.11309070121951,
+        "min": 48.47637195121951,
+        "max": 50.15967987804878,
+        "n": 3
+      },
+      "mem_ns_monitoring_mib": {
+        "median": 977.0600228658536,
+        "min": 974.737900152439,
+        "max": 983.2135099085366,
+        "n": 3
+      },
+      "mem_ns_telemetry_mib": {
+        "median": 434.5568788109756,
+        "min": 427.9603658536585,
+        "max": 436.1820693597561,
+        "n": 3
+      },
+      "p50_ms": {
+        "median": 27.216934133321047,
+        "min": 26.826289016753435,
+        "max": 31.466145999729633,
+        "n": 3
+      },
+      "p95_ms": {
+        "median": 93.74296804890037,
+        "min": 93.49644416943192,
+        "max": 108.56545530259609,
+        "n": 3
+      },
+      "p99_ms": {
+        "median": 158.4668532013893,
+        "min": 156.04604268446565,
+        "max": 187.62325588613749,
+        "n": 3
+      },
+      "throughput_rps": {
+        "median": 2.208313633346133,
+        "min": 2.1699781776238605,
+        "max": 2.2366551438037794,
+        "n": 3
+      }
+    },
+    "C2": {
+      "checkout_p95_ms": {
+        "median": 105.9301751665771,
+        "min": 105.92632507905364,
+        "max": 134.8584396764636,
+        "n": 3
+      },
+      "cpu_istio_proxy_mcores": {
+        "median": 7.564628304496217,
+        "min": 7.484617696368624,
+        "max": 7.61576456319586,
+        "n": 3
+      },
+      "cpu_lab-cp_pct": {
+        "median": 6.788225055155479,
+        "min": 6.76747967479126,
+        "max": 6.826422764229727,
+        "n": 3
+      },
+      "cpu_lab-w1_pct": {
+        "median": 6.416666666679919,
+        "min": 6.396138211380982,
+        "max": 9.714634146354902,
+        "n": 3
+      },
+      "cpu_lab-w2_pct": {
+        "median": 5.8552845528423125,
+        "min": 5.806707317076767,
+        "max": 9.226626016245023,
+        "n": 3
+      },
+      "cpu_ns_boutique_mcores": {
+        "median": 90.33364720473443,
+        "min": 89.41230421304186,
+        "max": 92.20865982278401,
+        "n": 3
+      },
+      "cpu_ns_istio-system_mcores": {
+        "median": 2.8179861616055004,
+        "min": 2.815369440666107,
+        "max": 2.8910917413599493,
+        "n": 3
+      },
+      "cpu_ns_kube-system_mcores": {
+        "median": 7.86317960826491,
+        "min": 7.7900843879038195,
+        "max": 8.055716470460709,
+        "n": 3
+      },
+      "cpu_ns_monitoring_mcores": {
+        "median": 54.25558335356622,
+        "min": 54.04036529265214,
+        "max": 57.74924218641512,
+        "n": 3
+      },
+      "cpu_ns_telemetry_mcores": {
+        "median": 78.3575816864275,
+        "min": 78.14612871567658,
+        "max": 84.12450784081595,
+        "n": 3
+      },
+      "failure_ratio": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 3
+      },
+      "mem_lab-cp_mib": {
+        "median": 1719.9126333841464,
+        "min": 1701.3298399390244,
+        "max": 1759.0277248475609,
+        "n": 3
+      },
+      "mem_lab-w1_mib": {
+        "median": 2075.3727134146343,
+        "min": 2075.1541539634145,
+        "max": 2079.9176829268295,
+        "n": 3
+      },
+      "mem_lab-w2_mib": {
+        "median": 1991.397580030488,
+        "min": 1981.3082126524391,
+        "max": 2001.294493140244,
+        "n": 3
+      },
+      "mem_ns_boutique_mib": {
+        "median": 430.0966082317073,
+        "min": 419.7136051829268,
+        "max": 439.3977705792683,
+        "n": 3
+      },
+      "mem_ns_istio-system_mib": {
+        "median": 39.73380335365854,
+        "min": 38.81202362804878,
+        "max": 48.10623094512195,
+        "n": 3
+      },
+      "mem_ns_kube-system_mib": {
+        "median": 50.1304306402439,
+        "min": 47.86737804878049,
+        "max": 50.58612804878049,
+        "n": 3
+      },
+      "mem_ns_monitoring_mib": {
+        "median": 988.5524009146342,
+        "min": 972.1263338414634,
+        "max": 990.576600609756,
+        "n": 3
+      },
+      "mem_ns_telemetry_mib": {
+        "median": 433.6869283536585,
+        "min": 430.581650152439,
+        "max": 446.7209413109756,
+        "n": 3
+      },
+      "p50_ms": {
+        "median": 26.883541140705347,
+        "min": 26.736002881079912,
+        "max": 27.805726043879986,
+        "n": 3
+      },
+      "p95_ms": {
+        "median": 91.94224886596203,
+        "min": 86.59094572067261,
+        "max": 104.04365882277489,
+        "n": 3
+      },
+      "p99_ms": {
+        "median": 162.1787091717124,
+        "min": 134.80323879048228,
+        "max": 1302.285554818809,
+        "n": 3
+      },
+      "throughput_rps": {
+        "median": 2.1633131622698496,
+        "min": 2.153324429395194,
+        "max": 2.169982625186484,
+        "n": 3
+      }
+    },
+    "C3": {
+      "checkout_p95_ms": {
+        "median": 126.4950716868043,
+        "min": 109.65263610705733,
+        "max": 128.84499784559011,
+        "n": 3
+      },
+      "cpu_istio_proxy_mcores": {
+        "median": 7.7741030690395645,
+        "min": 7.519235400267303,
+        "max": 7.924090119779128,
+        "n": 3
+      },
+      "cpu_lab-cp_pct": {
+        "median": 13.578455284549252,
+        "min": 13.529674796746264,
+        "max": 14.095934959345243,
+        "n": 3
+      },
+      "cpu_lab-w1_pct": {
+        "median": 7.233333333335795,
+        "min": 7.072560975599726,
+        "max": 7.261178861779157,
+        "n": 3
+      },
+      "cpu_lab-w2_pct": {
+        "median": 6.681707317077717,
+        "min": 6.439227642272825,
+        "max": 6.739024390230844,
+        "n": 3
+      },
+      "cpu_ns_boutique_mcores": {
+        "median": 93.86483562887446,
+        "min": 90.46467708449569,
+        "max": 94.98531729324911,
+        "n": 3
+      },
+      "cpu_ns_istio-system_mcores": {
+        "median": 2.878323975693629,
+        "min": 2.7676703685010278,
+        "max": 2.952362230662802,
+        "n": 3
+      },
+      "cpu_ns_kube-system_mcores": {
+        "median": 7.698953942173505,
+        "min": 7.542931933568194,
+        "max": 8.057243994109973,
+        "n": 3
+      },
+      "cpu_ns_monitoring_mcores": {
+        "median": 56.70263036690508,
+        "min": 53.285797126740334,
+        "max": 58.085700111624554,
+        "n": 3
+      },
+      "cpu_ns_telemetry_mcores": {
+        "median": 84.17512440010734,
+        "min": 80.05359417000093,
+        "max": 85.57382271098608,
+        "n": 3
+      },
+      "failure_ratio": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0015735641227380016,
+        "n": 3
+      },
+      "mem_lab-cp_mib": {
+        "median": 1788.8821455792684,
+        "min": 1778.5144817073171,
+        "max": 1820.8245998475609,
+        "n": 3
+      },
+      "mem_lab-w1_mib": {
+        "median": 2080.296875,
+        "min": 2079.246951219512,
+        "max": 2083.709794207317,
+        "n": 3
+      },
+      "mem_lab-w2_mib": {
+        "median": 2005.5947027439024,
+        "min": 1997.2720083841464,
+        "max": 2030.329649390244,
+        "n": 3
+      },
+      "mem_ns_boutique_mib": {
+        "median": 438.0436356707317,
+        "min": 428.0011432926829,
+        "max": 439.2002667682927,
+        "n": 3
+      },
+      "mem_ns_istio-system_mib": {
+        "median": 39.50524009146341,
+        "min": 38.73904344512195,
+        "max": 49.540205792682926,
+        "n": 3
+      },
+      "mem_ns_kube-system_mib": {
+        "median": 49.3500381097561,
+        "min": 48.658250762195124,
+        "max": 50.06107088414634,
+        "n": 3
+      },
+      "mem_ns_monitoring_mib": {
+        "median": 1007.7676257621952,
+        "min": 980.4554115853658,
+        "max": 1015.3606135670732,
+        "n": 3
+      },
+      "mem_ns_telemetry_mib": {
+        "median": 436.832793445122,
+        "min": 434.5373475609756,
+        "max": 444.2180830792683,
+        "n": 3
+      },
+      "p50_ms": {
+        "median": 28.5810106433928,
+        "min": 28.13541190698743,
+        "max": 28.908986132591963,
+        "n": 3
+      },
+      "p95_ms": {
+        "median": 92.5136748701334,
+        "min": 90.38435807451606,
+        "max": 99.7114428319037,
+        "n": 3
+      },
+      "p99_ms": {
+        "median": 137.35268777236342,
+        "min": 118.41843370348215,
+        "max": 173.74785104766488,
+        "n": 3
+      },
+      "throughput_rps": {
+        "median": 2.169888005024956,
+        "min": 2.118322258485971,
+        "max": 2.1933217652798533,
+        "n": 3
+      }
+    }
+  },
+  "note": "median and min-max over repetitions; overlapping ranges = not distinguishable"
+}

@@ -1,0 +1,572 @@
+{
+  "note": "GD7 block B summary, copied field-by-field from each run status.json",
+  "runs": [
+    {
+      "run": "gd7-blast-B0-pilot1-1796873151034645393",
+      "status": "completed",
+      "pilot": true,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B0-rep1-1796903068821579054",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B0-rep2-1796903146847478048",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B0-rep3-1796903222080316681",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B1-pilot1-1796872623232471009",
+      "status": "failed",
+      "pilot": true,
+      "sweep": null,
+      "charge": null,
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B1-pilot2-1796873004214966620",
+      "status": "completed",
+      "pilot": true,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B1-pilot3-1796874276789390527",
+      "status": "completed",
+      "pilot": true,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B1-rep1-1796905274255486040",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B1-rep2-1796905348892881734",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B1-rep3-1796905424095021976",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": null,
+      "recovery_sweep": null,
+      "lease": null,
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B2-pilot1-1796873230393121592",
+      "status": "completed",
+      "pilot": true,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 0,
+        "reached": [],
+        "closed_port_connected": 0,
+        "results": {
+          "refused": 14,
+          "timeout": 8
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": {
+        "ok": 1,
+        "failed": 29
+      },
+      "recovery_sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "lease": {
+        "policy_name": "gd6-iso-c3ad3062c18b458da4a7",
+        "policy_uid": "78ae1444-2692-4e56-a42e-a35e1e0de87a",
+        "owner": "gd7-blast-B2-pilot1-1796873230393121592",
+        "subject_uid": "522a7af4-e768-4f55-8922-f11f0bc6e98a",
+        "subject_name": "gd7-actor-b067d87955",
+        "subject_token": "23e3e1b6f74c4e2499ea41aa9f50722a",
+        "requested_ns": 1796873247460187990,
+        "ack_ns": 1796873247978887464,
+        "expires_ns": 1796873367978887464
+      },
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B2-rep1-1796903297270267152",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 0,
+        "reached": [],
+        "closed_port_connected": 0,
+        "results": {
+          "refused": 14,
+          "timeout": 8
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": {
+        "ok": 1,
+        "failed": 29
+      },
+      "recovery_sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "lease": {
+        "policy_name": "gd6-iso-c3867073898648919b1e",
+        "policy_uid": "968529cc-bc09-42b8-84de-cbbc18d77208",
+        "owner": "gd7-blast-B2-rep1-1796903297270267152",
+        "subject_uid": "a109ec73-a3cf-4b5f-a4a9-bd3cb2025fae",
+        "subject_name": "gd7-actor-5aa479dfdc",
+        "subject_token": "a26758c1b754448ebeb9ce836c261237",
+        "requested_ns": 1796903313458003456,
+        "ack_ns": 1796903313605911251,
+        "expires_ns": 1796903433605911251
+      },
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B2-rep2-1796903439775996666",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 0,
+        "reached": [],
+        "closed_port_connected": 0,
+        "results": {
+          "refused": 14,
+          "timeout": 8
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": {
+        "ok": 1,
+        "failed": 29
+      },
+      "recovery_sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "lease": {
+        "policy_name": "gd6-iso-417cfe479a7743d5bab1",
+        "policy_uid": "080f5ef1-0dcb-4c0a-8135-d768c8167840",
+        "owner": "gd7-blast-B2-rep2-1796903439775996666",
+        "subject_uid": "ce605fe0-f588-4a14-9c5f-929e6c6556ef",
+        "subject_name": "gd7-actor-e704ba47d9",
+        "subject_token": "a9f5724f97a54e9595519de2562acc1d",
+        "requested_ns": 1796903455530023215,
+        "ack_ns": 1796903455678569958,
+        "expires_ns": 1796903575678569958
+      },
+      "cleanup_errors": []
+    },
+    {
+      "run": "gd7-blast-B2-rep3-1796903582250965378",
+      "status": "completed",
+      "pilot": false,
+      "sweep": {
+        "services_total": 11,
+        "services_reached": 0,
+        "reached": [],
+        "closed_port_connected": 0,
+        "results": {
+          "refused": 14,
+          "timeout": 8
+        }
+      },
+      "charge": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ],
+      "charge_trigger": {
+        "ok": 1,
+        "failed": 29
+      },
+      "recovery_sweep": {
+        "services_total": 11,
+        "services_reached": 11,
+        "reached": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis-cart",
+          "shippingservice"
+        ],
+        "closed_port_connected": 0,
+        "results": {
+          "connected": 11,
+          "timeout": 11
+        }
+      },
+      "lease": {
+        "policy_name": "gd6-iso-96f04ee85b5b469b9191",
+        "policy_uid": "b1ff4605-acd1-496d-83ce-85378bbd8e79",
+        "owner": "gd7-blast-B2-rep3-1796903582250965378",
+        "subject_uid": "090e07d6-d487-46a9-9c27-ca13dbdfef6f",
+        "subject_name": "gd7-actor-9247560a9b",
+        "subject_token": "65844a0912ce4a0cbba495f9278f797d",
+        "requested_ns": 1796903598596401170,
+        "ack_ns": 1796903598739473256,
+        "expires_ns": 1796903718739473256
+      },
+      "cleanup_errors": []
+    }
+  ]
+}

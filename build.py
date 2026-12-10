@@ -42,7 +42,8 @@ ARTICLES = [
     ("31-kiem-chung-du-lieu-moi", "Kiểm chứng bằng dữ liệu mới", "Thu mới 24 case S0–S5 và đối chứng, giữ nguyên baseline v2.1 rồi kiểm từng quyết định.", "GĐ5 · Kiểm chứng", "chart"),
     ("32-gd6-chan-va-co-lap", "GĐ6 · Từ cảnh báo đến chặn và cô lập", "Pilot S2 thực tế: Tetragon → rule → cô lập nguồn, mTLS/phân quyền API, rollback và cách tự tái hiện.", "GĐ6 · Mitigation", "shield"),
     ("33-ban-giao-gd1-gd6", "Bàn giao GĐ1–GĐ6", "Đọc lại toàn bộ đề tài, lab, dữ liệu, detector và mitigation trước khi mở phiên làm việc mới.", "GĐ1–GĐ6 · Bàn giao", "layers"),
-    ("34-gd7-protocol-danh-gia", "GĐ7 · Protocol đánh giá (bản nháp)", "Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.", "GĐ7 · Protocol", "chart"),
+    ("34-gd7-protocol-danh-gia", "GĐ7 · Protocol đánh giá (v1.2)", "Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.", "GĐ7 · Protocol", "chart"),
+    ("35-gd7-ket-qua-danh-gia", "GĐ7 · Kết quả đánh giá (tải 10 users)", "Overhead của Tetragon/Istio/responder, độ trễ phát hiện–chặn ~1 s, blast radius 11/11 → 0/11 và phát hiện báo nhầm khi có mesh.", "GĐ7 · Kết quả", "chart"),
 ]
 WEEKS = [
     (0, 3, "Nền tảng bảo mật", "Hiểu hệ thống, danh tính và đường đi của một cuộc tấn công."),
@@ -99,6 +100,7 @@ def layout(title, body, meta="Học bảo mật Kubernetes và eBPF từ đầu 
 LAB_SOURCES = {
     "33-ban-giao-gd1-gd6": "BAN_GIAO_GD1_GD6.md",
     "34-gd7-protocol-danh-gia": "Testbed_Online_Boutique/evaluation/PROTOCOL-GD7.md",
+    "35-gd7-ket-qua-danh-gia": "Testbed_Online_Boutique/evaluation/RESULTS-GD7.md",
     "30-detector-v21-hau-kiem": "Testbed_Online_Boutique/detection/V21.md",
     "31-kiem-chung-du-lieu-moi": "Testbed_Online_Boutique/detection/holdout-20261203/RESULTS.md",
     "32-gd6-chan-va-co-lap": "Testbed_Online_Boutique/mitigation/README.md",
