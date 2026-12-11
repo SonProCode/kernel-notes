@@ -1,0 +1,600 @@
+{
+  "runs": [
+    {
+      "run": "gd7-perf-C0-l2-rep1-1796912895577813665",
+      "kind": "perf",
+      "condition": "C0",
+      "users": 30,
+      "label": "l2-rep1",
+      "recomputed": {
+        "count": 3981,
+        "failures": 0,
+        "p50_ms": 23.082121275365353,
+        "p95_ms": 95.00097809359431,
+        "p99_ms": 203.38568091392517
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.375,
+        "requests_before_window": 2115,
+        "requests_after_window": 743,
+        "telemetry_cpu_mcores": 0.2
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C0-l2-rep2-1796921262187310521",
+      "kind": "perf",
+      "condition": "C0",
+      "users": 30,
+      "label": "l2-rep2",
+      "recomputed": {
+        "count": 3963,
+        "failures": 2,
+        "p50_ms": 23.15516909584403,
+        "p95_ms": 92.67441369593143,
+        "p99_ms": 175.8987926878035
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.482,
+        "requests_before_window": 2119,
+        "requests_after_window": 772,
+        "telemetry_cpu_mcores": 0.2
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C0-l2-rep3-1796922443247984080",
+      "kind": "perf",
+      "condition": "C0",
+      "users": 30,
+      "label": "l2-rep3",
+      "recomputed": {
+        "count": 3954,
+        "failures": 1,
+        "p50_ms": 23.40946299955249,
+        "p95_ms": 95.41665390133858,
+        "p99_ms": 186.14086881279945
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.376,
+        "requests_before_window": 2142,
+        "requests_after_window": 736,
+        "telemetry_cpu_mcores": 0.1
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C0-rep1-1796874465892499772",
+      "kind": "perf",
+      "condition": "C0",
+      "users": 10,
+      "label": "rep1",
+      "recomputed": {
+        "count": 1315,
+        "failures": 1,
+        "p50_ms": 23.962218780070543,
+        "p95_ms": 76.55141036957502,
+        "p99_ms": 106.23787995427847
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.96,
+        "requests_before_window": 698,
+        "requests_after_window": 274,
+        "telemetry_cpu_mcores": 0.1
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C0-rep2-1796899559850000621",
+      "kind": "perf",
+      "condition": "C0",
+      "users": 10,
+      "label": "rep2",
+      "recomputed": {
+        "count": 1283,
+        "failures": 0,
+        "p50_ms": 22.028139792382717,
+        "p95_ms": 50.99417129531503,
+        "p99_ms": 89.05819663777947
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.148,
+        "requests_before_window": 714,
+        "requests_after_window": 264,
+        "telemetry_cpu_mcores": 0.2
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C0-rep3-1796900720533777039",
+      "kind": "perf",
+      "condition": "C0",
+      "users": 10,
+      "label": "rep3",
+      "recomputed": {
+        "count": 1295,
+        "failures": 0,
+        "p50_ms": 22.289274726063013,
+        "p95_ms": 56.63979006931186,
+        "p99_ms": 86.84575604274869
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.335,
+        "requests_before_window": 701,
+        "requests_after_window": 264,
+        "telemetry_cpu_mcores": 0.2
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C1-l2-rep1-1796914102803003989",
+      "kind": "perf",
+      "condition": "C1",
+      "users": 30,
+      "label": "l2-rep1",
+      "recomputed": {
+        "count": 3957,
+        "failures": 1,
+        "p50_ms": 34.086016938090324,
+        "p95_ms": 200.1153202727437,
+        "p99_ms": 329.6007551252842
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.337,
+        "requests_before_window": 2113,
+        "requests_after_window": 769,
+        "telemetry_cpu_mcores": 216.0
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C1-l2-rep2-1796920074466394405",
+      "kind": "perf",
+      "condition": "C1",
+      "users": 30,
+      "label": "l2-rep2",
+      "recomputed": {
+        "count": 3938,
+        "failures": 1,
+        "p50_ms": 35.07018694654107,
+        "p95_ms": 197.33049860224128,
+        "p99_ms": 312.0707389898598
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.166,
+        "requests_before_window": 2134,
+        "requests_after_window": 756,
+        "telemetry_cpu_mcores": 218.9
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C1-l2-rep3-1796923650425463507",
+      "kind": "perf",
+      "condition": "C1",
+      "users": 30,
+      "label": "l2-rep3",
+      "recomputed": {
+        "count": 3955,
+        "failures": 1,
+        "p50_ms": 35.147921182215214,
+        "p95_ms": 204.5070379972458,
+        "p99_ms": 311.64678605273366
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.375,
+        "requests_before_window": 2135,
+        "requests_after_window": 727,
+        "telemetry_cpu_mcores": 220.9
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C1-rep1-1796875654706960576",
+      "kind": "perf",
+      "condition": "C1",
+      "users": 10,
+      "label": "rep1",
+      "recomputed": {
+        "count": 1342,
+        "failures": 0,
+        "p50_ms": 31.466145999729633,
+        "p95_ms": 108.56545530259609,
+        "p99_ms": 187.62325588613749
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.535,
+        "requests_before_window": 704,
+        "requests_after_window": 265,
+        "telemetry_cpu_mcores": 88.6
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C1-rep2-1796898391470643388",
+      "kind": "perf",
+      "condition": "C1",
+      "users": 10,
+      "label": "rep2",
+      "recomputed": {
+        "count": 1325,
+        "failures": 0,
+        "p50_ms": 27.216934133321047,
+        "p95_ms": 93.49644416943192,
+        "p99_ms": 156.04604268446565
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.197,
+        "requests_before_window": 705,
+        "requests_after_window": 266,
+        "telemetry_cpu_mcores": 79.1
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C1-rep3-1796901906890038457",
+      "kind": "perf",
+      "condition": "C1",
+      "users": 10,
+      "label": "rep3",
+      "recomputed": {
+        "count": 1302,
+        "failures": 0,
+        "p50_ms": 26.826289016753435,
+        "p95_ms": 93.74296804890037,
+        "p99_ms": 158.4668532013893
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.166,
+        "requests_before_window": 692,
+        "requests_after_window": 263,
+        "telemetry_cpu_mcores": 78.3
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C2-l2-rep1-1796915313201332828",
+      "kind": "perf",
+      "condition": "C2",
+      "users": 30,
+      "label": "l2-rep1",
+      "recomputed": {
+        "count": 3931,
+        "failures": 1,
+        "p50_ms": 35.197647754102945,
+        "p95_ms": 213.97218899801373,
+        "p99_ms": 388.3117325603962
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.368,
+        "requests_before_window": 2122,
+        "requests_after_window": 771,
+        "telemetry_cpu_mcores": 218.0
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C2-l2-rep2-1796918863482723986",
+      "kind": "perf",
+      "condition": "C2",
+      "users": 30,
+      "label": "l2-rep2",
+      "recomputed": {
+        "count": 3973,
+        "failures": 1,
+        "p50_ms": 33.2742678001523,
+        "p95_ms": 187.49596690759063,
+        "p99_ms": 279.68220645561814
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.366,
+        "requests_before_window": 2108,
+        "requests_after_window": 759,
+        "telemetry_cpu_mcores": 220.3
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C2-l2-rep3-1796924860196428157",
+      "kind": "perf",
+      "condition": "C2",
+      "users": 30,
+      "label": "l2-rep3",
+      "recomputed": {
+        "count": 3949,
+        "failures": 1,
+        "p50_ms": 33.6401523090899,
+        "p95_ms": 194.61024506017566,
+        "p99_ms": 299.6235750615597
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.204,
+        "requests_before_window": 2093,
+        "requests_after_window": 768,
+        "telemetry_cpu_mcores": 221.8
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C2-rep1-1796876858597525586",
+      "kind": "perf",
+      "condition": "C2",
+      "users": 10,
+      "label": "rep1",
+      "recomputed": {
+        "count": 1302,
+        "failures": 0,
+        "p50_ms": 27.805726043879986,
+        "p95_ms": 104.04365882277489,
+        "p99_ms": 1302.285554818809
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.053,
+        "requests_before_window": 709,
+        "requests_after_window": 270,
+        "telemetry_cpu_mcores": 84.1
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C2-rep2-1796894740293290901",
+      "kind": "perf",
+      "condition": "C2",
+      "users": 10,
+      "label": "rep2",
+      "recomputed": {
+        "count": 1292,
+        "failures": 0,
+        "p50_ms": 26.883541140705347,
+        "p95_ms": 91.94224886596203,
+        "p99_ms": 162.1787091717124
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.241,
+        "requests_before_window": 709,
+        "requests_after_window": 263,
+        "telemetry_cpu_mcores": 78.4
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C2-rep3-1796905499209733702",
+      "kind": "perf",
+      "condition": "C2",
+      "users": 10,
+      "label": "rep3",
+      "recomputed": {
+        "count": 1298,
+        "failures": 0,
+        "p50_ms": 26.736002881079912,
+        "p95_ms": 86.59094572067261,
+        "p99_ms": 134.80323879048228
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.157,
+        "requests_before_window": 697,
+        "requests_after_window": 272,
+        "telemetry_cpu_mcores": 78.1
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C3-l2-rep1-1796916495735157813",
+      "kind": "perf",
+      "condition": "C3",
+      "users": 30,
+      "label": "l2-rep1",
+      "recomputed": {
+        "count": 3914,
+        "failures": 1,
+        "p50_ms": 38.74671179801226,
+        "p95_ms": 193.4797461144626,
+        "p99_ms": 302.3844761773944
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.36,
+        "requests_before_window": 2144,
+        "requests_after_window": 774,
+        "telemetry_cpu_mcores": 230.9,
+        "responder_actions": {
+          "observe": 1406
+        }
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C3-l2-rep2-1796917679881499653",
+      "kind": "perf",
+      "condition": "C3",
+      "users": 30,
+      "label": "l2-rep2",
+      "recomputed": {
+        "count": 3889,
+        "failures": 0,
+        "p50_ms": 39.575640112161636,
+        "p95_ms": 206.36029681190848,
+        "p99_ms": 714.9195391684771
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.364,
+        "requests_before_window": 2109,
+        "requests_after_window": 769,
+        "telemetry_cpu_mcores": 227.2,
+        "responder_actions": {
+          "observe": 1384
+        }
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C3-l2-rep3-1796926042527891470",
+      "kind": "perf",
+      "condition": "C3",
+      "users": 30,
+      "label": "l2-rep3",
+      "recomputed": {
+        "count": 3938,
+        "failures": 0,
+        "p50_ms": 39.39069900661707,
+        "p95_ms": 195.03124989569187,
+        "p99_ms": 325.08937269449234
+      },
+      "info": {
+        "first_request_minus_spawned_s": -29.149,
+        "requests_before_window": 2108,
+        "requests_after_window": 752,
+        "telemetry_cpu_mcores": 231.2,
+        "responder_actions": {
+          "observe": 1382
+        }
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C3-rep1-1796878020312947637",
+      "kind": "perf",
+      "condition": "C3",
+      "users": 10,
+      "label": "rep1",
+      "recomputed": {
+        "count": 1302,
+        "failures": 0,
+        "p50_ms": 28.908986132591963,
+        "p95_ms": 99.7114428319037,
+        "p99_ms": 173.74785104766488
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.025,
+        "requests_before_window": 699,
+        "requests_after_window": 253,
+        "telemetry_cpu_mcores": 84.2,
+        "responder_actions": {
+          "observe": 1212
+        }
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C3-rep2-1796893575784754599",
+      "kind": "perf",
+      "condition": "C3",
+      "users": 10,
+      "label": "rep2",
+      "recomputed": {
+        "count": 1271,
+        "failures": 2,
+        "p50_ms": 28.13541190698743,
+        "p95_ms": 90.38435807451606,
+        "p99_ms": 137.35268777236342
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.73,
+        "requests_before_window": 691,
+        "requests_after_window": 270,
+        "telemetry_cpu_mcores": 80.1,
+        "responder_actions": {
+          "observe": 1231
+        }
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-perf-C3-rep3-1796906661222891949",
+      "kind": "perf",
+      "condition": "C3",
+      "users": 10,
+      "label": "rep3",
+      "recomputed": {
+        "count": 1316,
+        "failures": 0,
+        "p50_ms": 28.5810106433928,
+        "p95_ms": 92.5136748701334,
+        "p99_ms": 118.41843370348215
+      },
+      "info": {
+        "first_request_minus_spawned_s": -9.239,
+        "requests_before_window": 722,
+        "requests_after_window": 262,
+        "telemetry_cpu_mcores": 85.6,
+        "responder_actions": {
+          "observe": 1236
+        }
+      },
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B0-rep1-1796903068821579054",
+      "kind": "blast",
+      "state": "B0",
+      "reached_recount": 11,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B0-rep2-1796903146847478048",
+      "kind": "blast",
+      "state": "B0",
+      "reached_recount": 11,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B0-rep3-1796903222080316681",
+      "kind": "blast",
+      "state": "B0",
+      "reached_recount": 11,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B1-rep1-1796905274255486040",
+      "kind": "blast",
+      "state": "B1",
+      "reached_recount": 11,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B1-rep2-1796905348892881734",
+      "kind": "blast",
+      "state": "B1",
+      "reached_recount": 11,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B1-rep3-1796905424095021976",
+      "kind": "blast",
+      "state": "B1",
+      "reached_recount": 11,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B2-rep1-1796903297270267152",
+      "kind": "blast",
+      "state": "B2",
+      "reached_recount": 0,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B2-rep2-1796903439775996666",
+      "kind": "blast",
+      "state": "B2",
+      "reached_recount": 0,
+      "issues": []
+    },
+    {
+      "run": "gd7-blast-B2-rep3-1796903582250965378",
+      "kind": "blast",
+      "state": "B2",
+      "reached_recount": 0,
+      "issues": []
+    },
+    {
+      "run": "gd6-s2-20261210T115524Z-1692842",
+      "kind": "latency-D",
+      "cases": 10,
+      "issues": []
+    }
+  ],
+  "overlapping_runs": [],
+  "summary": {
+    "audited": 34,
+    "with_issues": []
+  }
+}

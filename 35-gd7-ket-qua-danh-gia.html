@@ -542,6 +542,8 @@
 </table>
 <p>Cả hai lỗi chính thức đều ở <strong>bước kiểm tra trước khi đo</strong>, không chạm phần đo. Tetragon không restart; dọn dẹp sạch. Mỗi lượt chạy lại là lượt mới với mã băm riêng. Kết quả cuối dùng 12 lượt <code>completed</code> (3 × 4 điều kiện): 4 lượt rep1 chạy bằng mã v1, các lượt sau chạy bằng v1.1/v1.2. Manifest: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/protocol-v1-manifest.json">v1</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/protocol-v1.1-manifest.json">v1.1</a>, <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/protocol-v1.2-manifest.json">v1.2</a>.</p>
 <p>Trạng thái lab sau batch L2 (11/12): <strong>C2</strong> (Tetragon bật, mesh + 2 guard của run <code>gd7-cond-*</code>), không NetworkPolicy, 11/11 Pod Ready.</p>
+<h2 id="5b-hau-kiem-doc-lap">5b. Hậu kiểm độc lập</h2>
+<p>Một bộ kiểm riêng (<code>audit_gd7.py</code>, không dùng lại mã tính toán của bộ đo) đã đọc lại dữ liệu thô của <strong>34 lượt</strong> (24 P, 9 B, 1 D). Kết quả: <strong>0 sai lệch</strong>, không lượt nào chạy chồng thời gian, điều kiện lab trước/sau mỗi lượt đều đúng; đồng hồ worker và CP lệch nhau dưới ~1 s. 196 file đóng băng của GĐ5 vẫn khớp mã băm. Chi tiết: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/audit-gd7.json">audit-gd7.json</a>, mục “Hậu kiểm độc lập” trong <a href="34-gd7-protocol-danh-gia.html">protocol</a>.</p>
 <h2 id="6-gioi-han-cua-ket-qua">6. Giới hạn của kết quả</h2>
 <ol>
 <li>Mỗi điều kiện chỉ 3 lượt và tải vừa phải (2,2 và 6,6 request/s), nên chỉ phân biệt được chênh lệch lớn (Tetragon; responder ở 30 users), không kết luận được chênh lệch nhỏ (mesh).</li>
@@ -557,7 +559,8 @@
 <li>Khối D: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-latency-d.json">results-latency-d.json</a></li>
 <li>Khối B: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-blast.json">results-blast.json</a></li>
 <li>Báo nhầm khi có mesh: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/results-c3-watch-decisions.json">results-c3-watch-decisions.json</a></li>
-<li>Toàn bộ thư mục run nằm trên lab-cp ở <code>~/Testbed_Online_Boutique/runs/gd7-*</code> và <code>gd6-s2-20261210T115524Z-1692842</code>.</li>
+<li>Hậu kiểm độc lập: <a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/audit-gd7.json">audit-gd7.json</a></li>
+<li><strong>Tải toàn bộ bằng chứng:</strong> <a href="https://github.com/SonProCode/kernel-notes/releases/tag/gd7-eval-v1-20261211">release gd7-eval-v1-20261211</a>, gồm mọi thư mục run (cả lượt lỗi và pilot), log Tetragon thô của các lượt C3 (4,3 GB nén còn 20 MB) và <code>SHA256SUMS.txt</code>. Bản gốc vẫn nằm trên lab-cp ở <code>~/Testbed_Online_Boutique/runs/</code>.</li>
 </ul><div class="finish"><button class="button" data-complete="35-gd7-ket-qua-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="34-gd7-protocol-danh-gia.html">← GĐ7 · Protocol đánh giá (v1.2)</a><a href="09-tra-cuu.html">Tra cứu →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
 <li><a href="#gd7-de-lam-gi-nhac-lai-mot-dong">GĐ7 để làm gì? (nhắc lại một dòng)</a></li>
@@ -574,6 +577,7 @@
 <li><a href="#3-khoi-b-blast-radius">3. Khối B · Blast radius</a></li>
 <li><a href="#4-phat-hien-moi-rule-s2-bao-nham-khi-co-istio">4. Phát hiện mới: rule S2 báo nhầm khi có Istio</a></li>
 <li><a href="#5-luot-loi-va-sua-doi-protocol-giu-nguyen-khong-xoa">5. Lượt lỗi và sửa đổi protocol (giữ nguyên, không xoá)</a></li>
+<li><a href="#5b-hau-kiem-doc-lap">5b. Hậu kiểm độc lập</a></li>
 <li><a href="#6-gioi-han-cua-ket-qua">6. Giới hạn của kết quả</a></li>
 <li><a href="#7-bang-chung">7. Bằng chứng</a></li>
 </ul>

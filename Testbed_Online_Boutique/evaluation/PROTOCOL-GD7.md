@@ -1,6 +1,8 @@
-# GĐ7 · Protocol đánh giá tổng thể (bản nháp v0)
+# GĐ7 · Protocol đánh giá tổng thể (v1, sửa đổi đến v1.3)
 
-> **Trạng thái:** **v1 — đóng băng ngày 10/12/2026**, trước khi thu số đo chính thức. SHA-256 của protocol và mọi công cụ nằm trong `protocol-v1-manifest.json`. Sửa sau thời điểm này phải tạo v2; lượt đã chạy giữ nguyên.
+> **Trạng thái:** **v1 — đóng băng ngày 10/12/2026**, trước khi thu số đo chính thức. SHA-256 của protocol và mọi công cụ nằm trong `protocol-v1-manifest.json`. Sửa sau thời điểm này phải tạo phiên bản mới; lượt đã chạy giữ nguyên.
+>
+> **Ghi chú 11/12/2026:** các sửa đổi sau đó được đánh số v1.1, v1.2, v1.3 thay vì v2, vì chúng chỉ đổi *bước kiểm tra trước khi đo* (v1.1, v1.2) và *công cụ tổng hợp* (v1.3); phần đo (tải, cửa sổ, truy vấn Prometheus, cách tính phân vị) không đổi. Mỗi bản có manifest mã băm riêng. Dòng tiêu đề và ghi chú này được sửa sau v1.3 (chỉ là văn bản), nên mã băm của riêng file này khác với manifest v1.3.
 > Khi người thực hiện duyệt xong các mục ở phần [Quyết định cần chốt](#quyet-dinh-can-chot), bản này được đóng băng thành v1 (ghi SHA-256) **trước** khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.
 
 ## GĐ7 để làm gì?
@@ -244,3 +246,19 @@ Mức tải L2 (30 users, Q2): pilot C0 có 0 lỗi nên L2 được giữ. L2 c
 ## Batch L2 (10/12/2026) · tải 30 users
 
 Batch v1 (L1) đã xong, kết quả ở [RESULTS-GD7.md](RESULTS-GD7.md). Theo Q2, chạy thêm **khối P với 30 users** bằng `gd7-batch-l2.sh`: cùng 4 điều kiện, 3 lần lặp, cùng thứ tự xoay, cùng thời lượng; nhãn `l2-rep1..3`. Khối B và D không chạy lại vì không phụ thuộc mức tải. Công cụ đo giữ nguyên v1.2; chỉ thêm tuỳ chọn `--users` cho `perf_aggregate.py` để không trộn lượt 10 users và 30 users (mặc định 10, nên bảng L1 không đổi). Mã băm ở `protocol-v1.3-manifest.json`.
+
+## Hậu kiểm độc lập (11/12/2026)
+
+`audit_gd7.py` đọc lại dữ liệu thô của từng lượt, **không dùng lại** mã tính toán của `perf_summary.py`/`perf_aggregate.py`, và kiểm:
+- trạng thái lab trước/sau mỗi lượt đúng điều kiện (số agent Tetragon, istiod, sidecar, guard) và lab sạch (11/11 Pod, không NetworkPolicy, không Pod thí nghiệm);
+- cửa sổ đo 600 s, warm-up ≥ 300 s, seed 42;
+- tính lại số request, số lỗi, p50/p95/p99 từ `locust.log` và so với `summary.json`;
+- đủ điểm dữ liệu Prometheus; CPU telemetry ≈ 0 ở C0 và > 20 mcore khi bật Tetragon;
+- responder chỉ chạy ở C3 và chỉ `observe`;
+- blast: điều kiện lab, đủ 22 đích, đếm lại service chạm được từ `sweep.ndjson`;
+- khối D: đủ 10 ca `passed`, traffic hợp lệ nguyên vẹn;
+- không có hai lượt nào chạy chồng thời gian.
+
+Kết quả: **34/34 lượt không có sai lệch** (24 lượt P, 9 lượt B, 1 lượt D), không lượt nào chồng thời gian ([audit-gd7.json](audit-gd7.json)). Request đầu tiên của Locust đến trước mốc `spawned` đúng khoảng thời gian sinh user (~9 s với 10 users, ~29 s với 30 users, spawn 1 user/s), nên đồng hồ worker và CP lệch nhau dưới ~1 s. Vì vậy **không cần chạy lại lượt nào**.
+
+Ghi chú nhỏ: trường `protocol` trong `status.json` của các lượt P vẫn ghi `gd7-perf-v0` (hằng số cũ trong `perf_run.py`). Phiên bản thật của mã đã chạy được xác định bằng `sources_sha256` trong cùng file.

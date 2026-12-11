@@ -5,10 +5,11 @@
 <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg><span>Kernel<span class="mint">Notes</span></span></a>
 <nav aria-label="Điều hướng chính"><a href="./#lo-trinh">Lộ trình</a><a href="09-tra-cuu.html">Tra cứu</a><a href="./#tuan-4">Lab thực tế</a></nav>
 <a class="nav-cta" href="./#lo-trinh">Đọc bài <span aria-hidden="true">↗</span></a>
-</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 18 PHÚT ĐỌC</div>
+</div></header><main id="main"><div class="read-progress" aria-hidden="true"></div><header class="shell article-head"><a class="back" href="./#tuan-4">← Lộ trình học</a><div class="eyebrow">BÀI 33 · LAB THỰC TẾ · GĐ7 · Protocol · 19 PHÚT ĐỌC</div>
 <h1>GĐ7 · Protocol đánh giá (v1.2)</h1><p>Kế hoạch đo overhead bật/tắt Tetragon và Istio, độ trễ phát hiện/phản ứng và blast radius trước khi chạy.</p></header>
 <div class="shell reading"><article class="prose"><blockquote>
-<p><strong>Trạng thái:</strong> <strong>v1 — đóng băng ngày 10/12/2026</strong>, trước khi thu số đo chính thức. SHA-256 của protocol và mọi công cụ nằm trong <code>protocol-v1-manifest.json</code>. Sửa sau thời điểm này phải tạo v2; lượt đã chạy giữ nguyên.
+<p><strong>Trạng thái:</strong> <strong>v1 — đóng băng ngày 10/12/2026</strong>, trước khi thu số đo chính thức. SHA-256 của protocol và mọi công cụ nằm trong <code>protocol-v1-manifest.json</code>. Sửa sau thời điểm này phải tạo phiên bản mới; lượt đã chạy giữ nguyên.</p>
+<p><strong>Ghi chú 11/12/2026:</strong> các sửa đổi sau đó được đánh số v1.1, v1.2, v1.3 thay vì v2, vì chúng chỉ đổi <em>bước kiểm tra trước khi đo</em> (v1.1, v1.2) và <em>công cụ tổng hợp</em> (v1.3); phần đo (tải, cửa sổ, truy vấn Prometheus, cách tính phân vị) không đổi. Mỗi bản có manifest mã băm riêng. Dòng tiêu đề và ghi chú này được sửa sau v1.3 (chỉ là văn bản), nên mã băm của riêng file này khác với manifest v1.3.
 Khi người thực hiện duyệt xong các mục ở phần <a href="#quyet-dinh-can-chot">Quyết định cần chốt</a>, bản này được đóng băng thành v1 (ghi SHA-256) <strong>trước</strong> khi thu bất kỳ số đo chính thức nào. Sửa sau khi đã đo phải tạo phiên bản mới, lượt cũ giữ nguyên.</p>
 </blockquote>
 <h2 id="gd7-de-lam-gi">GĐ7 để làm gì?</h2>
@@ -469,7 +470,19 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 <p><strong>Sửa gì.</strong> Bước kiểm tra giờ dùng bộ đếm Prometheus ở trên: mỗi node phải có tốc độ sự kiện <code>boutique-tcp-connect</code> &gt; 0 trong 1 phút trước khi đo (<code>tetragon_policy_events_per_s</code> trong <code>status.json</code>). Số đếm từ log vẫn được ghi để tham khảo nhưng không còn quyết định dừng. Phần đo không đổi.</p>
 <p><strong>Chạy tiếp.</strong> <code>gd7-batch-v1-resume2.sh</code> chạy phần còn lại, bắt đầu lại từ <code>P rep2 C1</code>. Mã băm ở <code>protocol-v1.2-manifest.json</code>; manifest v1 và v1.1 giữ nguyên.</p>
 <h2 id="batch-l2-10-12-2026-tai-30-users">Batch L2 (10/12/2026) · tải 30 users</h2>
-<p>Batch v1 (L1) đã xong, kết quả ở <a href="35-gd7-ket-qua-danh-gia.html">RESULTS-GD7.md</a>. Theo Q2, chạy thêm <strong>khối P với 30 users</strong> bằng <code>gd7-batch-l2.sh</code>: cùng 4 điều kiện, 3 lần lặp, cùng thứ tự xoay, cùng thời lượng; nhãn <code>l2-rep1..3</code>. Khối B và D không chạy lại vì không phụ thuộc mức tải. Công cụ đo giữ nguyên v1.2; chỉ thêm tuỳ chọn <code>--users</code> cho <code>perf_aggregate.py</code> để không trộn lượt 10 users và 30 users (mặc định 10, nên bảng L1 không đổi). Mã băm ở <code>protocol-v1.3-manifest.json</code>.</p><div class="finish"><button class="button" data-complete="34-gd7-protocol-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="33-ban-giao-gd1-gd6.html">← Bàn giao GĐ1–GĐ6</a><a href="35-gd7-ket-qua-danh-gia.html">GĐ7 · Kết quả đánh giá →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
+<p>Batch v1 (L1) đã xong, kết quả ở <a href="35-gd7-ket-qua-danh-gia.html">RESULTS-GD7.md</a>. Theo Q2, chạy thêm <strong>khối P với 30 users</strong> bằng <code>gd7-batch-l2.sh</code>: cùng 4 điều kiện, 3 lần lặp, cùng thứ tự xoay, cùng thời lượng; nhãn <code>l2-rep1..3</code>. Khối B và D không chạy lại vì không phụ thuộc mức tải. Công cụ đo giữ nguyên v1.2; chỉ thêm tuỳ chọn <code>--users</code> cho <code>perf_aggregate.py</code> để không trộn lượt 10 users và 30 users (mặc định 10, nên bảng L1 không đổi). Mã băm ở <code>protocol-v1.3-manifest.json</code>.</p>
+<h2 id="hau-kiem-doc-lap-11-12-2026">Hậu kiểm độc lập (11/12/2026)</h2>
+<p><code>audit_gd7.py</code> đọc lại dữ liệu thô của từng lượt, <strong>không dùng lại</strong> mã tính toán của <code>perf_summary.py</code>/<code>perf_aggregate.py</code>, và kiểm:
+- trạng thái lab trước/sau mỗi lượt đúng điều kiện (số agent Tetragon, istiod, sidecar, guard) và lab sạch (11/11 Pod, không NetworkPolicy, không Pod thí nghiệm);
+- cửa sổ đo 600 s, warm-up ≥ 300 s, seed 42;
+- tính lại số request, số lỗi, p50/p95/p99 từ <code>locust.log</code> và so với <code>summary.json</code>;
+- đủ điểm dữ liệu Prometheus; CPU telemetry ≈ 0 ở C0 và &gt; 20 mcore khi bật Tetragon;
+- responder chỉ chạy ở C3 và chỉ <code>observe</code>;
+- blast: điều kiện lab, đủ 22 đích, đếm lại service chạm được từ <code>sweep.ndjson</code>;
+- khối D: đủ 10 ca <code>passed</code>, traffic hợp lệ nguyên vẹn;
+- không có hai lượt nào chạy chồng thời gian.</p>
+<p>Kết quả: <strong>34/34 lượt không có sai lệch</strong> (24 lượt P, 9 lượt B, 1 lượt D), không lượt nào chồng thời gian (<a href="https://github.com/SonProCode/kernel-notes/blob/main/Testbed_Online_Boutique/evaluation/audit-gd7.json">audit-gd7.json</a>). Request đầu tiên của Locust đến trước mốc <code>spawned</code> đúng khoảng thời gian sinh user (~9 s với 10 users, ~29 s với 30 users, spawn 1 user/s), nên đồng hồ worker và CP lệch nhau dưới ~1 s. Vì vậy <strong>không cần chạy lại lượt nào</strong>.</p>
+<p>Ghi chú nhỏ: trường <code>protocol</code> trong <code>status.json</code> của các lượt P vẫn ghi <code>gd7-perf-v0</code> (hằng số cũ trong <code>perf_run.py</code>). Phiên bản thật của mã đã chạy được xác định bằng <code>sources_sha256</code> trong cùng file.</p><div class="finish"><button class="button" data-complete="34-gd7-protocol-danh-gia" aria-pressed="false">Đánh dấu đã đọc</button></div><nav class="article-nav" aria-label="Bài liền kề"><a href="33-ban-giao-gd1-gd6.html">← Bàn giao GĐ1–GĐ6</a><a href="35-gd7-ket-qua-danh-gia.html">GĐ7 · Kết quả đánh giá →</a></nav></article><aside class="toc-panel"><h2>Trong bài này</h2><div class="toc">
 <ul>
 <li><a href="#gd7-de-lam-gi">GĐ7 để làm gì?</a></li>
 <li><a href="#vi-sao-can-protocol-truoc-khi-do">Vì sao cần protocol trước khi đo?</a></li>
@@ -497,6 +510,7 @@ t_block    RPC thất bại đầu tiên của actor (đồng hồ worker)
 <li><a href="#sua-doi-v1-1-10-12-2026-batch-v1-dung-giua-chung">Sửa đổi v1.1 (10/12/2026) · batch v1 dừng giữa chừng</a></li>
 <li><a href="#sua-doi-v1-2-10-12-2026-buoc-kiem-tra-tetragon-bao-sai-lan-nua">Sửa đổi v1.2 (10/12/2026) · bước kiểm tra Tetragon báo sai lần nữa</a></li>
 <li><a href="#batch-l2-10-12-2026-tai-30-users">Batch L2 (10/12/2026) · tải 30 users</a></li>
+<li><a href="#hau-kiem-doc-lap-11-12-2026">Hậu kiểm độc lập (11/12/2026)</a></li>
 </ul>
 </div>
 </aside></div></main><footer class="shell footer"><a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg> Kernel<span class="mint">Notes</span></a><span>Bảo mật Kubernetes và eBPF</span><a href="09-tra-cuu.html">Tài liệu tham khảo ↗</a></footer></body></html>

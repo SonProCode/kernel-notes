@@ -169,6 +169,10 @@ Cả hai lỗi chính thức đều ở **bước kiểm tra trước khi đo**,
 
 Trạng thái lab sau batch L2 (11/12): **C2** (Tetragon bật, mesh + 2 guard của run `gd7-cond-*`), không NetworkPolicy, 11/11 Pod Ready.
 
+## 5b. Hậu kiểm độc lập
+
+Một bộ kiểm riêng (`audit_gd7.py`, không dùng lại mã tính toán của bộ đo) đã đọc lại dữ liệu thô của **34 lượt** (24 P, 9 B, 1 D). Kết quả: **0 sai lệch**, không lượt nào chạy chồng thời gian, điều kiện lab trước/sau mỗi lượt đều đúng; đồng hồ worker và CP lệch nhau dưới ~1 s. 196 file đóng băng của GĐ5 vẫn khớp mã băm. Chi tiết: [audit-gd7.json](audit-gd7.json), mục “Hậu kiểm độc lập” trong [protocol](PROTOCOL-GD7.md).
+
 ## 6. Giới hạn của kết quả
 
 1. Mỗi điều kiện chỉ 3 lượt và tải vừa phải (2,2 và 6,6 request/s), nên chỉ phân biệt được chênh lệch lớn (Tetragon; responder ở 30 users), không kết luận được chênh lệch nhỏ (mesh).
@@ -184,4 +188,5 @@ Trạng thái lab sau batch L2 (11/12): **C2** (Tetragon bật, mesh + 2 guard c
 - Khối D: [results-latency-d.json](results-latency-d.json)
 - Khối B: [results-blast.json](results-blast.json)
 - Báo nhầm khi có mesh: [results-c3-watch-decisions.json](results-c3-watch-decisions.json)
-- Toàn bộ thư mục run nằm trên lab-cp ở `~/Testbed_Online_Boutique/runs/gd7-*` và `gd6-s2-20261210T115524Z-1692842`.
+- Hậu kiểm độc lập: [audit-gd7.json](audit-gd7.json)
+- **Tải toàn bộ bằng chứng:** [release gd7-eval-v1-20261211](https://github.com/SonProCode/kernel-notes/releases/tag/gd7-eval-v1-20261211), gồm mọi thư mục run (cả lượt lỗi và pilot), log Tetragon thô của các lượt C3 (4,3 GB nén còn 20 MB) và `SHA256SUMS.txt`. Bản gốc vẫn nằm trên lab-cp ở `~/Testbed_Online_Boutique/runs/`.
