@@ -4,7 +4,7 @@ Blog tiếng Việt về Kubernetes, Zero Trust, di chuyển ngang và eBPF. G�
 
 **Tiếp tục ở phiên mới:** đọc [bản bàn giao GĐ1–GĐ6](BAN_GIAO_GD1_GD6.md) và dùng [đoạn mở đầu để copy](BAT_DAU_PHIEN_MOI.md). Bản bàn giao chốt bối cảnh 07/12/2026, phân biệt kết quả lịch sử với NP v4/API v5 đã hậu kiểm mới nhất.
 
-**GĐ7 (10/12/2026):** đã chạy batch đánh giá tải 10 users theo [protocol v1.2](Testbed_Online_Boutique/evaluation/PROTOCOL-GD7.md). [Kết quả GĐ7](Testbed_Online_Boutique/evaluation/RESULTS-GD7.md): cô lập tự động giảm blast radius 11/11 → 0/11 service, phản ứng ~1 s, chặn 96,7 % RPC tấn công; Tetragon tốn ~79 mcore/~422 MiB và tăng p95 ~37 ms; phát hiện rule S2 báo nhầm từ sidecar Istio. Chưa chạy mức tải 30 users.
+**GĐ7 (10/12/2026):** đã chạy đánh giá ở tải 10 và 30 users theo [protocol v1.3](Testbed_Online_Boutique/evaluation/PROTOCOL-GD7.md). [Kết quả GĐ7](Testbed_Online_Boutique/evaluation/RESULTS-GD7.md): cô lập tự động giảm blast radius 11/11 → 0/11 service, phản ứng ~1 s, chặn 96,7 % RPC tấn công; Tetragon tốn ~79 mcore (10 users) đến ~219 mcore (30 users), ~422 MiB, và tăng p95 từ ~37 ms lên ~105 ms; phát hiện rule S2 báo nhầm từ sidecar Istio.
 
 [Đọc Tuần 3 trên GitHub Pages](https://sonprocode.github.io/kernel-notes/#tuan-3)
 

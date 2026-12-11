@@ -1,6 +1,8 @@
-# GĐ7 · Kết quả đánh giá tổng thể (batch v1, tải 10 users)
+# GĐ7 · Kết quả đánh giá tổng thể
 
-Cập nhật 10/12/2026. Batch chạy trên lab từ 03:47 đến 13:04 UTC theo [protocol](PROTOCOL-GD7.md) v1 → v1.1 → v1.2. Đây là kết quả **mức tải L1 (10 users)**; mức tải L2 (30 users) chưa chạy.
+Cập nhật 11/12/2026. Theo [protocol](PROTOCOL-GD7.md) v1 → v1.3:
+- **Batch v1, tải L1 = 10 users:** khối P, B, D. Chạy trên lab 10/12, từ 03:47 đến 13:04 UTC.
+- **Batch L2, tải 30 users:** chỉ khối P. Chạy 10/12, từ 14:27 đến 18:27 UTC; 12/12 lượt `completed`, không lượt nào lỗi.
 
 ## GĐ7 để làm gì? (nhắc lại một dòng)
 
@@ -11,9 +13,12 @@ GĐ1–GĐ6 xây xong hệ thống. GĐ7 trả lời bằng con số: **hệ th�
 1. **Chặn đường di chuyển ngang:** khi bị cô lập tự động, Pod tấn công từ chạm được **11/11 service** xuống **0/11**, cả 3 lần lặp; gỡ cô lập thì trở lại 11/11.
 2. **Tốc độ:** từ lúc tấn công đến khi Tetragon thấy mất ~0,7 ms; từ sự kiện đến khi NetworkPolicy có hiệu lực ở API mất trung vị **~1,0 s** (0,52–1,60 s, 10 ca).
 3. **Mức chặn:** 290/300 RPC tấn công bị chặn (**96,7 %**); mỗi ca đúng 1 RPC đầu lọt vì tới trước khi policy kịp áp. 300/300 RPC hợp lệ và 180/180 lượt mua hàng vẫn thành công.
-4. **Chi phí lớn nhất là Tetragon:** ~**79 millicore** CPU và ~**422 MiB** RAM cho 2 agent; độ trễ p95 của web tăng từ ~57 ms lên ~94 ms. Mesh (2 sidecar) chỉ thêm ~10 millicore và ~110 MiB; responder làm CPU máy CP tăng từ ~6,8 % lên ~13,6 %.
-5. **Không có lỗi do giám sát:** throughput giữ 2,2 request/s, tỉ lệ lỗi request ≤ 0,16 % ở mọi lượt.
-6. **Phát hiện mới, quan trọng:** khi chạy cùng Istio, rule S2 đã đóng băng **báo nhầm ~82 lần/phút** từ chính sidecar của paymentservice (`pilot-agent`, `envoy`). Ở chế độ chỉ theo dõi nên không có hành động nào, nhưng **không được bật phản ứng tự động khi có mesh** nếu chưa xử lý điểm này.
+4. **Chi phí lớn nhất là Tetragon:**
+   - Ở 10 users: ~**79 millicore** CPU và ~**422 MiB** RAM cho 2 agent; p95 tăng từ ~57 ms lên ~94 ms.
+   - Ở 30 users: CPU tăng lên ~**219 millicore** (RAM gần như không đổi); p95 tăng **gấp đôi**, từ ~95 ms lên ~200 ms.
+   - Mesh (2 sidecar) chỉ thêm ~10–14 millicore và ~110 MiB. Responder làm CPU máy CP tăng từ ~7 % lên ~14–17 %.
+5. **Không có lỗi do giám sát:** throughput giữ nguyên (2,2 request/s ở L1, 6,6 request/s ở L2); tỉ lệ lỗi request ≤ 0,16 % ở mọi lượt.
+6. **Phát hiện mới, quan trọng:** khi chạy cùng Istio, rule S2 đã đóng băng **báo nhầm ~82–92 lần/phút** từ chính sidecar của paymentservice (`pilot-agent`, `envoy`). Ở chế độ chỉ theo dõi nên không có hành động nào, nhưng **không được bật phản ứng tự động khi có mesh** nếu chưa xử lý điểm này.
 
 ## 1. Khối P · Chi phí hiệu năng
 
@@ -52,6 +57,45 @@ Mỗi điều kiện 3 lượt, thứ tự xoay (C0→C3, C3→C0, C0→C3). M�
   - p95 tăng ~37 ms (57 → 94 ms), p50 tăng ~5 ms. Ví dụ: một trang trước đây 95 % yêu cầu xong trong 57 ms, nay là 94 ms.
 - **Mesh (C1 → C2)** nhẹ vì chỉ 2 service có sidecar: thêm ~7,6 mcore ở proxy, ~2,8 mcore ở istiod, ~72 MiB RAM cho 2 sidecar và ~40 MiB cho istiod. **Độ trễ p50/p95 không phân biệt được với C1.** Lượt `C2-rep1` có p99 = 1,3 s: chỉ một lượt, hai lượt còn lại 135–162 ms, nên đây là đuôi bất thường của một lượt, không phải xu hướng.
 - **Responder (C2 → C3)** chạy trên CP: CPU máy CP tăng ~6,8 điểm % (≈ 0,27 core trên 4 vCPU), RAM CP +69 MiB. Chính tiến trình runner/`live_s2` chỉ dùng 13,6–14,4 s CPU trong 600 s đo (≈ 23 mcore); phần còn lại là các tiến trình `kubectl logs -f` kéo log Tetragon (~140.000 dòng/10 phút) và API server phục vụ luồng log đó. Độ trễ ứng dụng không phân biệt được với C2.
+
+## 1b. Khối P ở tải 30 users (L2)
+
+Cùng cách đo như mục 1, chỉ đổi Locust sang 30 users (~4.000 request mỗi lượt). Nhãn `l2-rep1..3`.
+
+| Chỉ số | C0 | C1 | C2 | C3 |
+|---|---|---|---|---|
+| Throughput (request/s) | 6,6 (6,6–6,6) | 6,6 (6,6–6,6) | 6,6 (6,6–6,6) | 6,5 (6,5–6,6) |
+| Tỉ lệ lỗi | 0 % (0–0,05 %) | 0 % (0–0,03 %) | 0 % (0–0,03 %) | 0 % (0–0,03 %) |
+| p50 (ms) | 23,2 (23,1–23,4) | 35,1 (34,1–35,1) | 33,6 (33,3–35,2) | **39,4** (38,7–39,6) |
+| p95 (ms) | **95,0** (92,7–95,4) | **200,1** (197,3–204,5) | 194,6 (187,5–214,0) | 195,0 (193,5–206,4) |
+| p99 (ms) | 186,1 (175,9–203,4) | 312,1 (311,6–329,6) | 299,6 (279,7–388,3) | 325,1 (302,4–714,9) |
+| p95 checkout (ms) | 155,2 (109,4–181,6) | 219,2 (201,5–235,3) | 190,6 (183,5–199,4) | 197,2 (195,2–209,8) |
+| CPU Tetragon (mcore) | 0,2 | **218,9** (216,0–220,9) | 220,3 (218,0–221,8) | 230,9 (227,2–231,2) |
+| RAM Tetragon (MiB) | 12 | 433,5 | 436,7 | 437,7 |
+| CPU ứng dụng boutique (mcore) | 187,3 (185,3–187,8) | 253,6 (252,6–254,8) | 257,7 (254,5–258,9) | 263,8 (263,3–267,3) |
+| RAM ứng dụng boutique (MiB) | 361,9 | 360,5 | **435,2** | 446,3 |
+| CPU sidecar istio-proxy (mcore) | 0 | 0 | **11,3** (10,9–11,8) | 11,9 (11,9–12,0) |
+| CPU máy CP (%) | 6,7 | 7,2 | 7,3 | **17,1** (17,0–18,7) |
+| CPU worker w1 / w2 (%) | 7,5 / 6,3 | 12,3 / 10,8 | 12,5 / 10,9 | 14,5 / 12,8 |
+| RAM worker w1 / w2 (MiB) | 1.850 / 1.713 | 2.055 / 1.928 | 2.091 / 1.995 | 2.099 / 2.011 |
+
+### So sánh 10 users và 30 users
+
+| Chi phí | 10 users | 30 users | Nhận xét |
+|---|---|---|---|
+| CPU Tetragon | ~79 mcore | ~219 mcore | tăng ~2,8 lần khi tải tăng 3 lần: CPU **tỉ lệ với số sự kiện** |
+| RAM Tetragon | ~422 MiB | ~421 MiB | gần như **cố định**, không phụ thuộc tải |
+| CPU ứng dụng tăng thêm do Tetragon (C1 − C0) | +19 mcore | +66 mcore | phần hook eBPF chạy trong syscall của ứng dụng |
+| p95 tăng do Tetragon (C1 − C0) | +37 ms (57 → 94) | +105 ms (95 → 200) | độ trễ đuôi tăng gấp đôi ở 30 users |
+| p50 tăng do Tetragon | +5 ms | +12 ms | |
+| CPU sidecar | 7,6 mcore | 11,3 mcore | mesh vẫn nhẹ |
+| p95 do mesh (C2 − C1) | không phân biệt được | không phân biệt được | khoảng min–max chồng nhau |
+| CPU máy CP do responder (C3 − C2) | +6,8 điểm % | +9,8 điểm % | kéo ~390.000 dòng log Tetragon/10 phút ở 30 users |
+| p50 do responder (C3 − C2) | không phân biệt được | **+5,8 ms** (33,6 → 39,4) | khoảng không chồng nhau; có thể do `kubectl logs -f` làm tăng tải kubelet trên worker (CPU w1 +2 điểm %) |
+
+Ví dụ dễ hình dung: ở 30 users, nếu không có Tetragon thì 95 % yêu cầu xong trong ~0,1 s; khi bật Tetragon thì mốc đó là ~0,2 s. Người dùng vẫn thấy nhanh, nhưng **chi phí giám sát tăng theo lượng traffic**. Trên cluster lớn hơn cần đặt giới hạn CPU cho Tetragon và thu hẹp TracingPolicy.
+
+C3 `l2-rep2` có p99 = 715 ms, chỉ ở một lượt; hai lượt còn lại 302–325 ms.
 
 ## 2. Khối D · Độ trễ phát hiện và phản ứng (S2 live, 10 ca)
 
@@ -98,8 +142,11 @@ Trong C3, `live_s2` chạy chế độ **watch** (chỉ ghi, không chặn) trê
 | C3-rep1 | 803 | 1.212 |
 | C3-rep2 | 828 | 1.231 |
 | C3-rep3 | 821 | 1.236 |
+| C3-l2-rep1 (30 users) | 931 | 1.406 |
+| C3-l2-rep2 (30 users) | 920 | 1.384 |
+| C3-l2-rep3 (30 users) | 911 | 1.382 |
 
-**Tất cả** đều cùng một nguồn: Pod `paymentservice`, binary `/usr/local/bin/pilot-agent` (~78 %) và `/usr/local/bin/envoy`, kết nối tới chính `paymentservice`. Đây là sidecar Istio tự kiểm tra sức khỏe và chuyển tiếp traffic vào ứng dụng. Rule S2 chỉ cho checkout gọi payment, nên khi sidecar của payment kết nối vào payment, rule coi là “ServiceAccount payment gọi payment” và báo vi phạm.
+**Tất cả** (cả ở 30 users) đều cùng một nguồn: Pod `paymentservice`, binary `/usr/local/bin/pilot-agent` (~78 %) và `/usr/local/bin/envoy`, kết nối tới chính `paymentservice`. Đây là sidecar Istio tự kiểm tra sức khỏe và chuyển tiếp traffic vào ứng dụng. Rule S2 chỉ cho checkout gọi payment, nên khi sidecar của payment kết nối vào payment, rule coi là “ServiceAccount payment gọi payment” và báo vi phạm.
 
 Ý nghĩa:
 - Đây là **dương tính giả** (~82 lần/phút), không phải tấn công.
@@ -120,19 +167,20 @@ Bằng chứng: [results-c3-watch-decisions.json](results-c3-watch-decisions.jso
 
 Cả hai lỗi chính thức đều ở **bước kiểm tra trước khi đo**, không chạm phần đo. Tetragon không restart; dọn dẹp sạch. Mỗi lượt chạy lại là lượt mới với mã băm riêng. Kết quả cuối dùng 12 lượt `completed` (3 × 4 điều kiện): 4 lượt rep1 chạy bằng mã v1, các lượt sau chạy bằng v1.1/v1.2. Manifest: [v1](protocol-v1-manifest.json), [v1.1](protocol-v1.1-manifest.json), [v1.2](protocol-v1.2-manifest.json).
 
-Trạng thái lab sau batch: **C2** (Tetragon bật, mesh + 2 guard của run `gd7-cond-*`), không NetworkPolicy, 11/11 Pod Ready.
+Trạng thái lab sau batch L2 (11/12): **C2** (Tetragon bật, mesh + 2 guard của run `gd7-cond-*`), không NetworkPolicy, 11/11 Pod Ready.
 
 ## 6. Giới hạn của kết quả
 
-1. Mỗi điều kiện chỉ 3 lượt và tải nhẹ (2,2 request/s), nên chỉ phân biệt được chênh lệch lớn (Tetragon), không kết luận được chênh lệch nhỏ (mesh, responder) về độ trễ.
+1. Mỗi điều kiện chỉ 3 lượt và tải vừa phải (2,2 và 6,6 request/s), nên chỉ phân biệt được chênh lệch lớn (Tetragon; responder ở 30 users), không kết luận được chênh lệch nhỏ (mesh).
 2. CPU/RAM là trung bình theo Prometheus (bước 15 s) trong 10 phút đo, không phải đỉnh.
 3. Lab 3 VM nhỏ, 1 control plane: số tuyệt đối không áp dụng thẳng cho cluster production.
 4. Độ trễ cross-node mang theo sai lệch đồng hồ giữa các node (đã giới hạn riêng trong `latency_d.py`).
-5. Mức tải 30 users (L2) chưa chạy.
+5. Chưa thử tải đến mức bão hoà; 30 users vẫn chưa làm lab lỗi.
 
 ## 7. Bằng chứng
 
-- Hiệu năng: [results-perf.json](results-perf.json), bảng tự sinh [RESULTS-PERF.md](RESULTS-PERF.md)
+- Hiệu năng 10 users: [results-perf.json](results-perf.json), bảng tự sinh [RESULTS-PERF.md](RESULTS-PERF.md)
+- Hiệu năng 30 users: [results-perf-l2.json](results-perf-l2.json), bảng tự sinh [RESULTS-PERF-L2.md](RESULTS-PERF-L2.md)
 - Khối D: [results-latency-d.json](results-latency-d.json)
 - Khối B: [results-blast.json](results-blast.json)
 - Báo nhầm khi có mesh: [results-c3-watch-decisions.json](results-c3-watch-decisions.json)

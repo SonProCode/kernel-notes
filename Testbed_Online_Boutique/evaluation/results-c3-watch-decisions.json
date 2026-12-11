@@ -2,6 +2,66 @@
   "note": "GD7 block P, C3 (live_s2 watch on meshed lab): every decision grouped by source subject, binary, event type, destination, action. Read-only.",
   "runs": [
     {
+      "run": "gd7-perf-C3-l2-rep1-1796916495735157813",
+      "status": "completed",
+      "decisions_total": 1406,
+      "decisions_in_measure_window": 931,
+      "measure_s": 600.857998572,
+      "stats": {
+        "raw_lines": 391691,
+        "s2_eligible_events": 2187,
+        "violations": 1406,
+        "stale_or_future_abstained": 0,
+        "unknown_identity_abstained": 0,
+        "unprocessed_queue_on_close": 0
+      },
+      "groups": {
+        "paymentservice|/usr/local/bin/pilot-agent|tcp_send|paymentservice|observe": 964,
+        "paymentservice|/usr/local/bin/envoy|tcp_send|paymentservice|observe": 261,
+        "paymentservice|/usr/local/bin/pilot-agent|tcp_connect_attempt|paymentservice|observe": 181
+      }
+    },
+    {
+      "run": "gd7-perf-C3-l2-rep2-1796917679881499653",
+      "status": "completed",
+      "decisions_total": 1384,
+      "decisions_in_measure_window": 920,
+      "measure_s": 600.00173564,
+      "stats": {
+        "raw_lines": 386427,
+        "s2_eligible_events": 2167,
+        "violations": 1384,
+        "stale_or_future_abstained": 0,
+        "unknown_identity_abstained": 0,
+        "unprocessed_queue_on_close": 0
+      },
+      "groups": {
+        "paymentservice|/usr/local/bin/pilot-agent|tcp_send|paymentservice|observe": 943,
+        "paymentservice|/usr/local/bin/envoy|tcp_send|paymentservice|observe": 261,
+        "paymentservice|/usr/local/bin/pilot-agent|tcp_connect_attempt|paymentservice|observe": 180
+      }
+    },
+    {
+      "run": "gd7-perf-C3-l2-rep3-1796926042527891470",
+      "status": "completed",
+      "decisions_total": 1382,
+      "decisions_in_measure_window": 911,
+      "measure_s": 600.030775207,
+      "stats": {
+        "raw_lines": 374703,
+        "s2_eligible_events": 2126,
+        "violations": 1382,
+        "stale_or_future_abstained": 0,
+        "unknown_identity_abstained": 0,
+        "unprocessed_queue_on_close": 0
+      },
+      "groups": {
+        "paymentservice|/usr/local/bin/pilot-agent|tcp_send|paymentservice|observe": 939,
+        "paymentservice|/usr/local/bin/envoy|tcp_send|paymentservice|observe": 262,
+        "paymentservice|/usr/local/bin/pilot-agent|tcp_connect_attempt|paymentservice|observe": 181
+      }
+    },
+    {
       "run": "gd7-perf-C3-rep1-1796878020312947637",
       "status": "completed",
       "decisions_total": 1212,
